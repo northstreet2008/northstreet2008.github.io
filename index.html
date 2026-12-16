@@ -276,23 +276,23 @@ body.in33 #planPair>div:first-child{width:100%}
 #loadingStreet small{font-size:13px;letter-spacing:.2em;color:#e0e4d6}#loadingStreet progress{accent-color:#d9a867;width:min(55vw,270px);height:6px;border:0}
 
 body{overscroll-behavior:none;-webkit-text-size-adjust:100%;height:100vh;height:100dvh}
-body #hView,body #hTips,body #hRun span,body #loftView,body #walkKeys,body #where,body #tourMenu,body #pick4,body #count,body .hSeason,body header,body:not(.fullmap) footer,body #status,body #model>.badge,body #compass,body #keys,body #satNote,body.fullmap footer .bar>*:not(#atlas),body #studyBar,body #walkLine,body #campusBar,body #planPair,body #guide{display:none!important}
 body.fullmap footer{padding:0;position:relative}
+body:not(.fullmap) footer,body #hTips,body #hRun span{display:none!important}
 body.fullmap #route{border:0;border-radius:0}
 body.fullmap footer .bar{position:absolute;z-index:4;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:0}
 body.fullmap #atlas{min-height:44px;min-width:56px;border-radius:24px;padding:0 17px;background:#15272e;color:#ffefc7;border:1px solid #f1c57d99}
-#heroHud .hLocation>div{background:linear-gradient(90deg,#0b1926d4,#102027a1 75%,transparent);padding:7px 30px 7px 29px;border-radius:0 14px 14px 0}
-#heroHud #hSpot{font:600 15px/1.45 'Songti SC',serif;letter-spacing:.11em;margin:0;color:#fff6df}
 #heroHud #hMap{width:clamp(68px,7vw,94px);outline:3px solid #0e202a99;border:1.6px solid #edce8fc4}
 #heroHud #hMenu,#heroHud #hCenter{height:44px;width:44px}
 #heroHud #hMenu svg{width:22px;height:22px}
-#heroHud #hItems{z-index:10;width:min(256px,calc(100vw - 28px));max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));background:#102429f5;padding:10px;border:1px solid #fed38c47;border-radius:16px;overscroll-behavior:contain}
-#hItems .hPlaceGrid,#hItems .walkTools{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-#hItems .hPlaceGrid{padding-bottom:10px;border-bottom:1px solid #ffffff20;margin-bottom:7px}
-#heroHud #hItems button{border:0;border-radius:8px;padding:0 4px;justify-content:center;min-height:43px;box-shadow:none;font-size:14px;font-weight:450;letter-spacing:0}
-#heroHud #hItems .hPlaceGrid button{background:#ffffff10;color:#ffdfa6;font-weight:600}
-#heroHud #hItems .walkTools button{background:transparent;color:#e2eae5}
-#heroHud #hItems button:hover,#heroHud #hItems button:focus-visible{background:#f6d294;color:#12242b}
+#heroHud #hItems{z-index:10;width:min(168px,calc(100vw - 28px));max-height:calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom));background:#102429f5;padding:6px;border:1px solid #fed38c47;border-radius:14px;overscroll-behavior:contain}
+#heroHud #hItems button{border:0;border-radius:9px;padding:0 15px;justify-content:flex-start;gap:13px;min-height:46px;box-shadow:none;font-size:15px;font-weight:500;letter-spacing:.05em;background:transparent;color:#f8f1dd}
+#heroHud #hItems svg{width:19px;height:19px;stroke:#e6c791;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#heroHud #hItems button:hover,#heroHud #hItems button:focus-visible{background:#ffffff1f}
+#sat{cursor:default}
+#street:focus{outline:none}
+#heroHud #hMap{cursor:pointer}
+#heroHud #hJournal+button{margin-top:1px}
+#roomBar button{border-radius:22px;border:1px solid #fff3d36b;color:#fff5da;box-shadow:0 2px 9px #10242944;font-size:14px;min-height:44px;padding:8px 18px}
 #hItems kbd,.touchOnly{display:none}
 #heroHud #hTalkBtn,#heroHud #hNext,#hMoto #leaveRide,#heroHud #hBell,#heroHud #hBrake{min-height:44px;min-width:44px}
 #heroHud #hHow:empty{display:none}
@@ -307,36 +307,22 @@ body.fullmap #atlas{min-height:44px;min-width:56px;border-radius:24px;padding:0 
 #hMoto #leaveRide kbd{display:none}
 #hMoto{bottom:calc(max(var(--hg),env(safe-area-inset-bottom)) + 84px)}
 #heroHud #hMap,#heroHud #hMenu,#hPad,#hRun,#hCenter,#hMoto button{-webkit-tap-highlight-color:transparent}
-#choose,#shops{top:max(9px,env(safe-area-inset-top));bottom:max(9px,env(safe-area-inset-bottom));width:min(398px,calc(100vw - 24px));right:max(12px,env(safe-area-inset-right));border-radius:15px;overscroll-behavior:contain}
-#choose button,#shops button,#clubMenu button,#talkChoices button,#talkExit,#exit,#closeBook,#tableUI button{min-height:42px}
-#points button{font-size:15px}
-#points button span{font-size:17px}
-#choose .row,#shops .row{gap:4px}
-#choose #groups button{padding:6px}
-#points{overflow:visible}
-#groups{flex-shrink:0}
-#query{font-size:16px}
+#talkChoices button,#talkExit,#exit,#closeBook,#tableUI button{min-height:42px}
 #note{max-width:min(92vw,390px);border-radius:17px;padding:19px 22px;color:#f5f0e5}
 #note small{color:#abc3c1;font-size:12px;display:block;border-top:1px solid #ffffff20;padding-top:10px}
 #note p{font-size:15px;line-height:1.9;margin:13px 0}
 #note #exit{background:none;font-size:20px;padding:0;width:42px}
-#clubMenu{width:min(94vw,455px)}
-#clubMenu article div.row:last-child{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:10px}
-#clubMenu article button{font-size:14px;padding:5px}
 body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
 @media (pointer:coarse),(max-width:600px){
  .touchOnly{display:inline}.desktopOnly,#hUse kbd,#talkChoices kbd,#talkExit kbd,#tableUI span{display:none!important}
  #heroHud #hTalkBtn{padding:8px 14px}
  #heroHud #hMap{width:62px}
- #heroHud #hSpot{font-size:14px}
- #heroHud .hLocation>div{padding:6px 21px 6px 28px;max-width:52vw}
  #heroHud #hPad{width:108px}
  #heroHud #hRun{width:63px;height:63px}
  #hInfo{top:calc(max(var(--hg),env(safe-area-inset-top)) + 77px);bottom:auto;max-width:88vw}
  #hInfo #hHow{font-size:12px}
  #heroHud #hNav{top:max(17px,env(safe-area-inset-top))}
  #heroHud #hAct{gap:10px}
- #clubMenu #exit,#clubMenu #closeBook{min-height:44px}
  #tableUI{max-height:32dvh;overflow:auto;flex-wrap:wrap;bottom:max(8px,env(safe-area-inset-bottom))}
 }
 @media (max-height:430px){
@@ -344,10 +330,6 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
  #heroHud #hPad{width:92px}
  #heroHud #hMap{width:54px}
  #heroHud #hRun{width:57px;height:57px}
- #heroHud #hItems{width:min(364px,91vw);padding:8px}
- #heroHud #hItems .hPlaceGrid{grid-template-columns:repeat(4,1fr);margin-bottom:5px;padding-bottom:7px}
- #heroHud #hItems .walkTools{grid-template-columns:repeat(3,1fr)}
- #heroHud #hItems button{font-size:13px}
  #hInfo{top:max(15px,env(safe-area-inset-top));bottom:auto;max-width:45vw}
  #hHow{font-size:12px}
  #hMoto{bottom:calc(max(var(--hg),env(safe-area-inset-bottom)) + 64px)}
@@ -383,79 +365,6 @@ window.streetReady=Promise.all(files.map(name=>getPart(name).catch(()=>getPart(n
  return true
 }).catch(()=>{loadFailure('街区资源未能下载');return false});
 </script>
-<header><div class="row"><h1>襄阳北街</h1><span id="year">北街老校区</span><button id="startNorth" title="从昭明台门洞沿北街走到小北门">▶ 走北街</button></div>
-<nav><button id="heroKey" aria-pressed="false" title="第三人称行走 · V"><svg viewBox="0 0 20 20"><circle cx="10" cy="4" r="3"/><path d="M2 18v-3a8 7 0 0 1 16 0v3z"/></svg>第三人称</button><button id="m0">第一人称</button><button id="m1" class="on">同步对照</button><button id="m2">腾讯原景</button></nav>
-<div class="row"><button class="wide" id="home">昭明台</button><button class="wide" id="north">小北门</button><button class="wide" id="school">三十三中</button><button id="clubsOpen">网吧与球房</button><button id="places">校园 · 小巷 · 街坊</button><button id="inspect">选店铺</button><a id="whole" target="beijie_review">全街对照 ↗</a><a id="album" target="_blank">校巷对照 ↗</a><button id="about">说明</button></div></header>
-<style>
-body.in33:not(.fullmap)>header,body.in33:not(.fullmap)>footer,body.in33 #model>.badge,body.in33 #status,body.in33 #walkKeys,body.in33 #roomBar,body.in33 #compass{display:none!important}
-#campusBar,#studyBar,#walkLine{display:flex;align-items:center;gap:10px;flex:none;background:#152822;color:#e7e7da;padding:10px 17px;border-bottom:1px solid #4c5f54;white-space:nowrap}
-#campusBar{background:#11221f;padding:11px 17px;border-color:#344840}
-#campusBar strong{font:600 20px "Songti SC",serif;letter-spacing:.1em;color:#f6e9c9}
-#campusBar small{font-size:12px;letter-spacing:.12em;color:#b8c7bb}
-#campusBar a,#studyBar a{color:#ccdbd1;text-underline-offset:4px}
-#campusBar button,#studyBar button,#studyBar select,#walkLine button,#rfClose{background:#ffffff08;border:1px solid #ffffff25;font:inherit;color:inherit;border-radius:5px;padding:6px 10px;margin:0;line-height:1.31}
-#campusBar button:hover,#studyBar button:hover,#walkLine button:hover,#rfClose:hover{background:#ffffff1d}
-#studyBar select{background:#142923;max-width:300px}
-#studyBar #sRun{background:#ebc890;color:#202d27;font-weight:600;min-width:94px}#sRun[data-active="1"]{background:#c6dfca!important}
-#studyBar{font-size:13px;gap:7px;background:#243c35;padding:8px 17px}
-#studyBar .line33{margin:0 6px;width:1px;height:22px;background:#ffffff34}
-#campusBar [aria-pressed="true"],#studyBar button[aria-pressed="true"]{color:#d5ead9;background:#395346;border-color:#788c74}
-#campusBar .space33,#studyBar .space33{flex:1}
-#campusBar #sEra{color:#f0d8a6;border-color:#846a42}
-#photoRef:not([hidden]){display:flex;flex-direction:column;flex:0 0 42%;min-height:0;min-width:0;background:#15241f;border-left:1px solid #4a6458}
-.rfHead{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 15px;color:#f4e0af;font-size:14px}
-.rfHead button{font-size:12px!important}
-#rfImg{display:block;flex:1;min-height:0;padding:0;border:0;border-radius:0;background:#101b19;position:relative}
-#rfPic{display:block;object-fit:contain;width:100%;height:100%;position:absolute;inset:0}
-#rfImg:after{content:'点击照片回到机位';position:absolute;bottom:8px;right:9px;color:white;background:#071d1ad6;border-radius:3px;padding:4px 8px;font-size:11px;opacity:0}
-#rfImg:hover:after{opacity:1}
-#rfText{font-size:13px;line-height:1.7;padding:12px 15px 14px;color:#e1e2d8;overflow:auto;max-height:146px}
-#rfText span{font-weight:600;color:#e7c58a;border:1px solid #8b754f;padding:2px 5px;font-size:11px;border-radius:3px;margin-right:7px}
-#rfText a{color:#acd6c6;text-underline-offset:3px;margin-left:6px}
-#walkLine{order:8;font-size:12px;line-height:1.4;gap:12px;padding:8px 16px;border-bottom:0;border-top:1px solid #496359;color:#c2cec0;min-height:39px}
-#where33{color:#f9e7c8;font-weight:bold;font-size:13px}
-#walkProgress{flex:1;position:relative;min-width:50px;background:#314941;height:4px;border-radius:3px;overflow:hidden}
-#progress33{display:block;background:#f3cf8e;width:0;height:100%}
-#status33{color:#f3dcb6}
-#planPair{display:flex;flex:none;order:6;gap:1px;width:100%;height:clamp(145px,27vh,350px);background:#556658;border-top:1px solid #526157}
-#planPair>div{position:relative;width:50%;height:100%;min-width:0;background:#172b25}
-#planPair canvas{width:100%;height:100%;display:block;cursor:pointer}
-#planPair label{position:absolute;top:8px;left:8px;background:#12261fe8;color:#dfebda;border:1px solid #526656;padding:4px 8px;border-radius:4px;font-size:11px;pointer-events:none}
-#planPair[hidden],body:not(.in33) #planPair,body:not(.in33) #walkLine,.playGame #studyBar,.playGame #campusBar,.playGame #photoRef,.playGame #walkLine,.playGame #planPair,.tp #photoRef,.tp #planPair,.tp #walkLine,.tp #studyBar,.tp #campusBar,.fullmap #campusBar,.fullmap #studyBar{display:none!important}
-@media(max-width:1160px){#campusBar,#studyBar{padding:7px 9px;gap:6px;font-size:12px;overflow-x:auto}#studyBar .line33{margin:0 2px}#campusBar small,.omit33{display:none}#campusBar strong{font-size:17px}#walkLine{overflow-x:auto}#studyBar select{max-width:212px}#studyBar button,#studyBar select{padding:6px 7px}}
-@media(max-width:790px){#studyBar{flex-wrap:wrap;gap:4px}#studyBar .line33,#studyBar #sPrev,#studyBar #sNext{display:none}#campusBar strong{font-size:15px}#walkLine{font-size:11px;gap:5px;padding:5px}#rfText{font-size:12px;max-height:92px;line-height:1.55;padding:5px 8px}.rfHead{font-size:12px;padding:5px 8px}#planPair{height:20vh}#planPair label{font-size:9px;padding:2px;left:2px;top:2px}}
-@media(max-width:610px){#campusBar{gap:4px}#campusBar strong{font-size:14px}#studyBar{padding:4px 7px}#studyBar select{max-width:46vw}#campusBar a{font-size:11px}#campusBar button{padding:4px 6px}body.in33 main:has(#photoRef:not([hidden])){flex-direction:column}#photoRef:not([hidden]){flex-basis:40%;display:grid;grid-template-columns:40% 60%;grid-template-rows:34px 1fr}#rfImg{grid-row:1/3}#rfText,.rfHead{grid-column:2}#rfText{grid-row:2;max-height:100%}.rfHead{grid-row:1}#planPair{height:16vh}}
-</style>
-<div id="campusBar"><strong>北街 · 三十三中</strong><small>老校区漫游</small><button id="sEra">早期场地</button><div class="space33"></div><a id="sProof" target="_blank" rel="noopener">看照片与依据 ↗</a><button id="sHero">第三人称</button><button id="sWorld">整个北街</button></div>
-<div id="studyBar"><select id="sLine" aria-label="步行路线"><option>01　校门 → 小卖部 → 厕所</option><option>02　蓝窗楼梯 → 右转进教室</option><option>03　上教学楼 → 教室 → 外廊</option><option>04　院道 → 旗台 → 操场</option></select><button id="sRun">▶ 走一遍</button><button id="sStart" title="回到这条路的第一步">回起点</button><i class="line33"></i><button id="sPrev" aria-label="上一机位">‹</button><select id="sPhoto" aria-label="选择校园地点"></select><button id="sNext" aria-label="下一机位">›</button><button id="sReturn" title="走动后回到所选位置">复位</button><div class="space33"></div><button id="sShow">实拍对照</button><button id="sMap">校园地图</button></div>
-<div id="planPair" hidden><div><canvas id="plan33"></canvas><label>复原平面　·　点标记跳转</label></div><div><canvas id="aerial33"></canvas><label>2010.03　·　同向同尺度</label></div></div>
-<div id="walkLine"><b id="where33">三十三中</b><span id="status33"></span><div id="walkProgress"><i id="progress33"></i></div><span class="omit33">WASD 行走　拖动转头　方向键转身　滚轮变焦　V 切视角</span><span>走动或拖拽可接管镜头</span></div>
-<script>
-(()=>{
- const rows=[["0", "arch", "B01", "石牌坊外", "老照片", "两边柱外都有通道。北街门面以2013年街景为底，2008年的招牌未全部核实。"], ["0", "readgate", "Z03", "从巷口望蓝窗", "实拍线索", "2023年考点横额下可见蓝色窄窗和外挑的电子屏墙。试走时打开铁门，屏幕内容不沿用考试通知。"], ["0", "approach", "T16", "铁门内外", "已认校址", "跨过门槛，往左看蓝窗、外机和白色楼角。右手树荫后面才是转弯的位置。"], ["0", "lanein", "C01", "树与宣传栏", "已认校址", "2013年的门口照片能看清右侧树木和红瓦雨檐。这里是进门后沿同一方向的视线。"], ["0", "gateback", "T03", "回望北街", "已认校址", "原图回望石坊和院门。柏油路据2010年报道，虚线只放在后期。"], ["0", "through", "A02", "从场边望门", "已认校址", "蓝窗、白楼和围墙彩绘的相对次序可见。早期有没有同一幅彩绘仍不清楚。"], ["0", "stepsWest", "A03", "蓝窗和台阶", "已认校址", "看拼图右上角的电子屏和几级灰色踏步。拼图其他格是不同位置。"], ["0", "atriumSteps", "A03", "五级灰阶与扶手", "已认校址", "照片右上的门在屏幕下方。梯级、扶手和侧门独立建模，门后的用途未定。"], ["0", "atriumBack", "A02", "从蓝窗旁回望", "已认校址", "右手近处是外挑的墙和校内展示，正前方是通北街的门。"], ["0", "atriumGate", "T16", "折叠栅门", "布局推定", "从蓝窗下进门，向左绕到楼梯背后。门厅内的转折根据入口净高推定。"], ["0", "atriumSide", "Z03", "综合楼西侧通道", "布局推定", "只开到楼后墙。没有找到可以从这里一直穿到北侧巷子的凭据。"], ["0", "corner", "C01", "右转见小卖部", "回忆推定", "小卖部据校友回忆和旧登记设置。右图只是门内方向的参照，照片没有拍到柜台。"], ["0", "counter", "-", "小卖部柜台", "陈设推定", "店面朝向、冰柜与文具均为年代推想。旧登记能核到校名和北街，不能证明开间、招牌或商品。"], ["0", "downlane", "A01", "树下停车", "已认校址", "2009年报纸提到多处停放。现在按隔栏、车轮和树的位置保留成排自行车，数量为估计。"], ["0", "garden", "T10", "往西侧转角", "实拍线索", "2021年的活动照可以同时看见体育围挡和后面展板的上沿。场地材料按时期区分。"], ["0", "onto", "T08", "两级台阶", "回忆推定", "这张只证实展板旁有一条窄路。台阶在转角之后，位置、长度和约29厘米高差按回忆试排。"], ["0", "sidewalk", "T10", "平台与草脚", "回忆推定", "走在较高的侧道上，左手下方只有窄窄一段草。草地与旗台分开，后期绿色围挡也单独处理。"], ["0", "grass", "T08", "从下方看平台", "回忆推定", "台阶中间另开下场口。草的宽度和下场口没有同期实测，保留为可调整的假设。"], ["0", "publicity", "T08", "贴墙走过展板", "实拍线索", "对照右边白墙的展框和地面的白线。早期暂用旧黑板与木框，绿墙样式见后期。"], ["0", "washsteps", "P30", "低房北面·两侧入口", "实拍线索", "男女标记和八角边框把这里从普通配房中区分出来。入口在墙侧，早年外观为反推。"], ["0", "washlane", "P31", "沿长水池走", "实拍线索", "红檐下面是白砖和花格通气窗。水槽横跨多个窗间，朝操场的一边。"], ["0", "washtaps", "P31", "花格窗与龙头", "实拍线索", "2021年照片中，白砖、花格和长水池在篮架后。蓝架只在后期场景出现。"], ["0", "washcourt", "M28", "红檐房全貌", "实拍线索", "从操场看双层红檐、短面挡墙和后面偏黄的老住宅，核对相对位置。"], ["0", "washsouth", "M07", "西南场角", "已认校址", "红檐矮房在球场边，远处灰楼属于外围住宅。2019年照片用于核实形状，不能直接证明2008年的颜色。"], ["0", "washfront", "P30", "从球场看挡墙", "实拍线索", "原图是竖幅，挡墙位于人群上方。横屏漫游会优先保留建筑。"], ["1", "blue", "A08", "综合楼正面", "已认校址", "窄蓝色玻璃、楼名和红檐取自照片。早期楼顶和窗框颜色为估计。"], ["1", "atriumHall", "A03", "一楼门厅", "布局推定", "入口在蓝玻璃下方。从平台下方左转，绕到楼梯后侧。"], ["1", "atriumCourt", "A04", "天井地面", "布局推定", "天井在蓝窗左后方。A04 仅作内廊样式参考，地点待核。"], ["1", "atriumSky", "A04", "从井底看封顶", "布局推定", "按回忆保留挑空内院，顶上用实心楼板。封顶高度和照明为推定。"], ["1", "atriumStair", "A08", "一楼向蓝窗上梯", "回忆复原", "门在蓝窗下方。按入口净高试排首层两跑，第一跑较长。"], ["1", "blueApproach", "A08", "迎着玻璃上楼", "回忆复原", "用竖向窗带锁定两跑楼梯，图中看不出实际级数。"], ["1", "blueHalf", "A08", "一楼半 · 窗边小平台", "回忆复原", "站在窗前看操场。上行与下行两边只用同一小块平台转身。"], ["1", "blueTurn", "A03", "背对蓝窗上二楼", "布局推定", "上完另一段，右转进入有顶的半露天外廊。"], ["1", "blueLine", "A08", "二楼右转 · 半露天外廊", "回忆复原", "按回忆右转后左侧只有栏杆，外面是露天空间，右侧一排教室靠操场。栏杆样式与柱距是推定。"], ["1", "blueDoor", "B04", "从走廊看进教室", "布局推定", "讲台一侧的前门与后门都可通过。课桌参考老校区照片，班级和房间位置待核。"], ["1", "blueFront", "B05", "沿教室窗边走", "布局推定", "从讲台旁看靠操场的一列窗。桌椅、灯具和风扇的具体位置为推定。"], ["1", "atriumView", "A10", "蓝窗右侧望操场", "布局推定", "站在二楼第一间教室看树和车列。A10 的具体窗口仍待确认。"], ["1", "blueRoom", "T02", "从第二扇门看讲台", "布局推定", "两组木桌之间留出过道。T02 用来核对教室内的陈设，拍摄楼栋未定。"], ["1", "atriumRail", "A04", "二楼环廊 · 对照位", "待核校址", "红柱、白栏和空调参照候选照片，校名牌仅在后期版本试放。"], ["1", "atriumHigh", "A04", "从二楼看天井", "布局推定", "从二楼回看楼下的挑空空间。天井大小和柱距均为推定。"], ["1", "atriumBridge", "A04", "倚栏看下层", "布局推定", "沿着天井旁的栏杆回到楼梯口。"], ["1", "atriumMeeting", "B09", "会议室内望走廊", "布局推定", "2011 年报纸能看到会议桌、门上方的花窗和门外栏杆。房间暂放在二楼左侧。"], ["1", "atriumOffice", "B09", "左侧会议室", "布局推定", "从另一个方向看会议桌。桌椅数量和房间位置为推定。"], ["1", "blueSecond", "A08", "二楼向蓝窗上梯", "回忆复原", "正对玻璃上第一段，走到窗边转身。二楼以上每层两段梯级等长。"], ["1", "blueMid", "A08", "二楼半 · 贴窗转身", "回忆复原", "半层平台紧贴蓝玻璃，从这里能看到楼外。平台暂按约 1.45 米深。"], ["1", "blueBack", "A08", "背对蓝窗上三楼", "回忆复原", "这是同一块半层平台的反向视角。沿右手的梯段上楼。"], ["1", "blueThird", "A08", "三楼右转 · 栏杆与教室", "回忆复原", "背对蓝窗上三楼，左边沿栏杆看室外，右手可从前后两扇门进教室。"], ["1", "blueDesk", "B04", "三楼教室", "布局推定", "从后排向黑板看。窗户与蓝色玻璃右边的外窗共用同一面墙。"], ["2", "turn", "A12", "两段楼的接角", "已认校址", "拼图里能同时看到左边综合楼和右侧的长外廊。两座建筑的结构分别处理。"], ["2", "radio", "A09", "广播室与台阶", "已认校址", "两扇门的高度不同。广播室的用途能在2019年辨认，早年用途尚待核实。"], ["2", "wing", "A16", "主席台和长窗带", "已认校址", "主席台背后的顶层窗带突出于外廊。前景站立的人群不永久建进校园。"], ["2", "D02", "D02", "高窗两侧的低楼", "同景推断", "左端红檐综合楼与居中的高窗之间还有一跨外廊。背面的排窗和空调参考2023年隔街外拍。"], ["2", "trees", "A11", "旗台和长树列", "已认校址", "跑道与长外廊之间是树池、护栏和院道。高平台没有摆在旗台脚下。"], ["2", "learnOut", "B11", "教学楼靠操场一侧", "已认校址", "2011年远处可见红菱形与白色栏板。此机位靠近长楼，查看右段开间。"], ["2", "learnWalk", "B02", "教室门前的外廊", "报载校内", "原报写明在三十三中做宣传。窗栏和立面参考原图，未确认活动在哪间教室外。"], ["2", "learnWindow", "B04", "隔窗看教室", "陈设推定", "窗里窗外是同一个房间。右图确认旧桌椅和班级布置，未指明窗户在楼的哪一面。"], ["2", "learnRoom", "B04", "从后排看黑板", "已认校址", "木桌、课本和窗边座位取自2009年实拍。板书、排数、书包颜色是示意。"], ["2", "learnFront", "B04", "从讲台看后排", "陈设推定", "桌子之间留中间过道。实际班级人数和课桌朝向尚无定论。"], ["2", "officeEast", "A03", "教师备课室", "布局推定", "参考左上角的办公桌、作业本和杯子。办公室挨着楼梯的安排是试排。"], ["2", "learnStair", "T01", "教学楼折返梯", "布局推定", "实拍露出主席台左边一段楼梯。这里是教学楼东段的推定楼梯，位置并未由这张照片证明。"], ["2", "landing", "-", "半层转台", "布局推定", "转过平台后沿另一跑上楼。楼梯梯段和窗洞来自空间推算。"], ["2", "upperWalk", "A10", "二楼朝操场外廊", "布局推定", "看向旗台方向，楼前绿树和跑道边界与地面共用。"], ["2", "upperRoom", "B05", "元旦教室", "已认校址", "联欢时把方凳和木桌挪到两边，参考2009年12月31日的老照片。教室层数、板书为推定。"], ["2", "upperView", "A10", "从外廊俯瞰", "已认校址", "树和旗台应连成一排。原照机位可能在别的开间。"], ["3", "track", "B11", "操场向东", "已认校址", "早年操场以灰色硬地为主。2010年文字另提塑胶篮球场，铺设边界没有可靠定位。"], ["3", "red", "C04", "体育课的红地面", "已认校址", "2015年体育课实拍。要看红地，请切换到后期。"], ["3", "washdrill", "T12", "后期训练篮架", "同景推断", "这一排训练架见于后来的活动照。早期只保留B11中可辨的两块白板，未把蓝架提前到2008年。"]];
- const by=s=>document.getElementById(s),sel=by('sPhoto'),query=new URLSearchParams(location.search);
- let open=false,maps=query.get('maps')==='1';
- const lay=()=>{window.dispatchEvent(new Event('resize'))};
- const onSchool=show=>{document.body.classList.toggle('in33',show);by('sWorld').textContent=show?'整个北街':'返回校内';lay()};
- onSchool(location.hash.includes('snap=')||location.hash.includes('walk33='));
- by('sWorld').onclick=()=>{if(document.body.classList.contains('in33')){window.closeRef();window.halt33?.('');onSchool(false)}else jump(sel.value)};
- by('sHero').onclick=()=>{window.halt33?.('');by('heroKey').click()};
- const late=query.get('school')==='late';
- by('sEra').textContent=(late?'后期 · 红跑道':'约 2008–2011')+' ⇄';
- by('sEra').title='切换早期与后期，保留所选机位';
- by('sEra').onclick=()=>{
-   const u=new URL(location.href);u.searchParams.set('school',late?'early':'late');u.searchParams.set('compare',open?'1':'0');u.searchParams.set('maps',maps?'1':'0');u.hash='snap='+sel.value;location.href=u
- };
- const group=['进校与西侧小路','综合楼','教学楼','操场'].map(title=>{const c=document.createElement('optgroup');c.label=title;sel.append(c);return c});
- for(let [n,k,id,title] of rows)group[n].append(new Option(title,k));
- const ref=()=>{by('photoRef').hidden=!open;by('sShow').setAttribute('aria-pressed',String(open));by('sShow').textContent=open?'收起实拍':'实拍对照';lay()};
- const drawMaps=()=>{by('planPair').hidden=!maps;by('sMap').setAttribute('aria-pressed',String(maps));lay()};
- drawMaps();by('sMap').onclick=()=>{maps=!maps;drawMaps()};
- function render(k,manual=true){
-   let r=rows.find(row=>row[1]===k);if(!r)return;
-   const [n]=r;
-   if(manual){by('sLine').selectedIndex=+n;onSchool(true)}
-   sel.value=k;
 
 
 
@@ -463,47 +372,118 @@ body.in33:not(.fullmap)>header,body.in33:not(.fullmap)>footer,body.in33 #model>.
 
 
 
- }
- window.reviewPose=render;
- function jump(k){
-   window.halt33?.('');
-   if(location.hash==='#snap='+k)window.dispatchEvent(new HashChangeEvent('hashchange'));
-   else location.hash='snap='+k
- }
- window.jump33=jump;
- const move=d=>{jump(rows[(sel.selectedIndex+d+rows.length)%rows.length][1])};
- sel.onchange=()=>{move(0);sel.blur()};by('sPrev').onclick=()=>move(-1);by('sNext').onclick=()=>move(1);by('sReturn').onclick=()=>move(0);
- window.closeRef=()=>{open=false;ref()};
 
- by('sLine').onchange=()=>{by('sLine').blur();window.go33?.(by('sLine').selectedIndex,false)};
- by('sRun').onclick=()=>window.run33?.(by('sLine').selectedIndex);
- by('sStart').onclick=()=>window.go33?.(by('sLine').selectedIndex,false);
- addEventListener('DOMContentLoaded',()=>{
-    by('rfClose').onclick=window.closeRef;by('rfImg').onclick=()=>jump(sel.value);
-    if(by('photoRef').hidden){by('sShow').setAttribute('aria-pressed','false')}
- });
-})();
-</script>
-<main><section id="model" class="pane"><canvas id="street"></canvas><div class="badge">01　立体街区</div><button type="button" class="badge" id="followPeople" title="沿街看看行人和摊主，随时可以停下来走动">▶　跟拍街坊</button><button type="button" class="badge" id="motion" aria-pressed="false" title="暂停或恢复街上的行人 · P">Ⅱ　定格行人</button><div id="loadingZone" hidden>载入校园模型…</div><div id="status"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<main><section id="model" class="pane"><canvas id="street" tabindex="-1"></canvas><div id="loadingZone" hidden>载入中…</div>
 <div id="heroHud" hidden>
  <div class="hLocation">
   <button id="hMap" title="查看地图 · M" aria-label="查看地图"><canvas id="hRadar" width="256" height="256"></canvas></button>
-  <div><div id="hSpot">三十三中</div></div>
+
  </div>
  <div id="hNav">
-  <button id="hView" hidden></button>
-  <button id="hMenu" title="地点与设置" aria-label="地点与设置" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+
+  <button id="hMenu" title="菜单" aria-label="菜单" aria-controls="hItems" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
  </div>
  <div id="hItems" hidden>
+  <button id="hJournal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v18"/><circle cx="13" cy="9" r="2.3"/><path d="M9.7 15q.3-2.7 3.3-2.7t3.3 2.7"/></svg>遇见的人</button>
+  <button id="hHelp"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 1 1 4 2.6c-.9.45-1.2.9-1.2 2M12 17h.01"/></svg>怎么玩</button>
 
-  <div class="hPlaceGrid">
-   <button data-station="108">昭明台</button><button data-station="2">小北门</button>
-   <button data-station="27">三十三中</button><button data-station="22">汇文旧院</button>
-  </div>
-  <div class="walkTools">
-  <button data-target="places">校园小巷</button><button data-target="inspect">找店铺</button>
-  <button data-target="clubsOpen">网吧球房</button><button id="hJournal">遇见的人</button>
-  <button data-target="atlas" class="openMap">地图</button><button id="hHelp">怎么玩</button></div>
+
+
+
+
 
 
 
@@ -522,7 +502,7 @@ body.in33:not(.fullmap)>header,body.in33:not(.fullmap)>footer,body.in33 #model>.
  <div id="hMoto"><button id="hBell" aria-label="按车铃" title="响铃 · B"><svg viewBox="0 0 24 24"><path d="M5 16c2-3 1-5 2-9 2-5 8-5 10 0 1 4 0 6 2 9l1 1H4l1-1M10 20q2 3 4 0M12 2v2"/></svg></button><button id="hBrake">刹车</button><button id="leaveRide">下车 <kbd>E</kbd></button></div>
  <div id="hInfo">
   <div id="hHow"></div>
-  <div id="hTips"><span><kbd>WASD</kbd> 移动</span><span><kbd>Shift</kbd> 跑步</span><span><kbd>E</kbd> 互动</span><span><kbd>J</kbd> 街坊</span><span>滚轮调远近</span><span><kbd>Q</kbd> 回正</span></div>
+
  </div>
  <div id="hAct">
   <button id="hCenter" title="对准主角前方 · Q" aria-label="镜头回正"><svg viewBox="0 0 24 24"><path d="M4 8a9 9 0 1 1 0 8M4 3v6h6"/><path d="M9 15l3-6 3 6-3-1z"/></svg></button>
@@ -532,25 +512,29 @@ body.in33:not(.fullmap)>header,body.in33:not(.fullmap)>footer,body.in33 #model>.
   </button>
  </div>
 </div>
-<div id="tableUI" hidden></div><div id="guide" hidden><button id="cutPrev" class="sceneCut" aria-label="上个镜头">‹</button><span id="guideText"></span><button id="cutNext" class="sceneCut" aria-label="下个镜头">›</button><button id="pauseTour">暂停</button><button id="tourRate">1×</button><button aria-label="退出自动行走" id="endTour">×</button><input type="range" id="distance" min="0" max="1000" step="1" value="0" aria-label="行走位置"></div><div id="roomBar"><button id="review" hidden>对照老照</button><button id="climb" hidden>走上楼 ↑</button><button id="loftView" hidden>换个位置</button><button id="playInside" hidden>体验</button><button id="closeup" hidden>看橱窗</button><button id="door" hidden>进店</button><button id="height">平视行走</button></div><div id="walkKeys"><button data-step="KeyA">←</button><button data-step="KeyW">↑</button><button data-step="KeyS">↓</button><button data-step="KeyD">→</button></div></section>
-<div id="photoRef" hidden><div class="rfHead"><strong id="rfName"></strong><button id="rfClose" type="button">收起 ×</button></div><button id="rfImg" type="button" title="点击复位到建议视角"><img id="rfPic" alt=""></button><div id="rfText"></div></div><section id="pano" class="pane"><canvas id="gl"></canvas><div id="evidence" hidden>
-<img id="pressPhoto" alt="">
-<div class="source"><span>02　2010.02.04 · 疑为飞跃　／　《襄樊晚报》徐勇 摄</span></div>
-<div class="actions"><button class="primary" id="restorePhoto">回到拍照位置</button><button id="cabinet">看移走后</button><button id="nextItem" hidden>下一处参照</button><a id="whichProof" target="_blank">考证与叠图 ↗</a><a id="readNews" target="_blank" rel="noopener">原报 ↗</a></div></div><div id="historical" hidden><img alt="县街口高山墙与两块竖招的历史照片"><span>2010.07.21 · B17 · 中国の風景 / 4travel</span><button id="return13">回到 2013 街景</button></div><div id="photo" class="badge">02　原景载入中</div><a id="orig" target="_blank" rel="noopener">原图 ↗</a></section>
-<span id="compass"></span>
-<aside hidden id="choose"><div class="row"><b>去哪儿</b><a target="_blank">四期航片 ↗</a><button id="closePlace">收起 ×</button></div>
-<div class="row" id="groups"><button id="pick0">三十三中</button><button id="pick1">汇文</button><button id="pick2">支巷</button><button id="pick3">主街</button><button id="pick4">街坊</button></div>
-<p id="where"></p><div id="tourMenu"></div><div id="points"></div></aside>
-<aside hidden id="shops"><div class="row"><b>找店铺</b><a target="_blank">校门店内 ↗</a><button id="dismiss">收起 ×</button></div>
-<input id="query" type="search" placeholder="输入店名" autocomplete="off">
-<div class="row"><button id="east" class="on">东侧</button><button id="west">西侧</button><button id="sideBtn">支巷</button><span id="count"></span></div>
-<div id="listing"></div></aside></main>
-<footer><div class="bar"><select id="road" aria-label="选路线"></select><div class="controls">
-<button id="prev" title="上一机位">‹</button><span id="seq"></span><button id="next" title="下一机位">›</button><button id="play">▶ 巡街</button></div>
-<input id="range" type="range" aria-label="机位" min="0" step="1"><button id="focus" title="跳到当前临近的店面"></button>
-<button class="smallOff" id="snap">对回机位</button><button id="zoom">放大地图</button><button id="atlas">总图</button></div>
-<div id="route"><canvas id="sat"></canvas><div id="satNote">襄阳北街　·　步行路线</div></div>
-<div id="keys"><span>拖动转向　滚轮变焦　WASD 行走　E 进出店　← → 转身　P 定格行人　空格回到机位<span class="wide">　双击门面回到原景</span></span><b id="pos"></b><span class="smallOff">北街往事　·　冬日漫游</span></div></footer>
+<div id="tableUI" hidden></div>
+<div id="roomBar"><button id="door" hidden></button><button id="playInside" hidden></button></div>
+</section></main>
+<footer><div class="bar"><button id="atlas">返回</button></div>
+<div id="route"><canvas id="sat" aria-label="北街地图，箭头指示当前位置和方向"></canvas></div></footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <dialog id="talk" aria-labelledby="talkName" aria-describedby="talkLine">
  <div class="talkTop"><span id="talkName"></span><span id="talkRole"></span><span id="talkVisits"></span>
  <button id="talkExit" aria-label="结束对话" title="结束对话 · Esc">先走了 <kbd>Esc</kbd></button></div>
@@ -558,13 +542,11 @@ body.in33:not(.fullmap)>header,body.in33:not(.fullmap)>footer,body.in33 #model>.
  <div id="talkChoices"></div><div id="talkHint" hidden></div>
 </dialog>
 <dialog id="friends" aria-labelledby="meetTitle"><button id="closeBook">关闭</button><h2 id="meetTitle">遇见的人</h2><p id="meetNote"></p><section id="meetList"></section></dialog>
-<dialog id="clubMenu" aria-label="网吧与球房"></dialog>
 <dialog id="note"><button id="exit" aria-label="关闭">×</button><h2>北街往事</h2>
-<p class="touchOnly">左手拖摇杆行走，右手滑动转向。按住跑步键加速，点左上角看地图。</p>
-<p class="desktopOnly">WASD 行走，拖动鼠标转向，Shift 跑步。按 M 看地图，按 Q 回正。</p>
-<p>走近路人、车子或店门，<span class="touchOnly">点提示</span><span class="desktopOnly">按 E</span>就能互动。<span class="desktopOnly">骑车时按空格刹车，按 E 下车。</span></p>
-<small>街景参考腾讯地图 SOSO 街景及历史影像，场景含推测。人物与故事为虚构，对话仅保存在这台设备上。</small>
-<div hidden><button id="softlight"></button><button id="people"></button><input id="holdEye" type="checkbox"><p id="stats"></p><span id="roomTally"></span><a id="source"></a></div></dialog>
+<p class="touchOnly">左手拖摇杆，右手滑动转向。按住跑步键加速，点左上角看地图。</p>
+<p class="desktopOnly">WASD 行走，鼠标转向，Shift 跑步。M 看地图，Q 回正。</p>
+<p>走近路人或车子，<span class="touchOnly">点提示</span><span class="desktopOnly">按 E </span>就能互动。<span class="desktopOnly">骑车时按空格刹车，按 E 下车。</span>沿楼梯可以走到楼上。</p>
+<small>街景参考腾讯地图 SOSO 街景及历史影像，场景含推测。人物与故事为虚构，对话只保存在这台设备上。</small></dialog>
 
 
 
@@ -577,7 +559,7 @@ body.in33:not(.fullmap)>header,body.in33:not(.fullmap)>footer,body.in33 #model>.
 
 <script>
 // 三十三中老照片复核。早期模式只重建有照片支持的局部年代差异，外围街区仍为2013。
-window.eastEarly=new URLSearchParams(location.search).get('school')!=='late';
+window.eastEarly=true;
 // 2013 版三十三中。复用《三十三中布局.json》的屋顶、跑道、树列及院内通道。
 // 建筑和铺地细节由《三十三中楼群.js》《三十三中校区.js》适配。布置及教室陈设为推测。
 // 统一东向 x，南向 z。以主街的实拍内门代替原版 C05/C11 两端及门楼。
@@ -15159,19 +15141,19 @@ function laneHit(R,a,t){
  if(P)return t>P[2]-.21||a<P[0]+.139||a>P[1]-.139;
  return t<=.4
 }
-function laneVisit(r,outside){
- if(!['L019','L020','L021','L022'].includes(r.id))return false;
- stop();closeList();if(mode!==0)panel(0);
- let [u,t,angle]=({
-  L019:outside?[4.88,-.25,-90]:[1.862,.268,-117],
-  L020:outside?[4.735,-2,0]:[4.735,.65,1],
-  L021:outside?[3.28,-1.77,0]:[3.38,.56,0],
-  L022:[2.5,-2.25,0]
- })[r.id];
- let p=r.pos(u,t);
- x=p.x;z=p.z;eye=1.627;yaw=r.heading+angle;pitch=outside?9:r.id==='L019'?-24:0;fov=r.id==='L019'&&!outside?114:95;inspecting=r;focused=null;dirty=true;
- return true
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 // 粉刷砖砌体。砖的水平缝以 75 mm 为一皮，局部灰缝缺损、老漆风化均固定在墙面坐标。
 // 仅留 JPEG 原始分块的局部牌面。每行是原图机位、法向角、像素边界、四角在单位深度平面的位置。
 // 经纬投影在细分网格上处理；门窗、格栅、墙、纸板和柜体不使用街景投影。
@@ -52737,9 +52719,9 @@ if(typeof makeFly==='function')Object.assign(paths[0].points[79],{x:77.43,z:294.
 if(typeof southApron==='function')[[109.77,460.64],[103.67,460.53],[97.46,460.52],[91.93,460.48],[86.45,460.72],[82.03,460.93]].forEach(([x,z],i)=>Object.assign(paths[11].points[10+i],{x,z}));
 // 侧巷校好路心后才生成双向步行轨迹。
 streetCrowd?.userData.startForks?.();
-function photoAim(p,y,t,f){here(p,y+(p.da||0),t+(p.dp||0),f)}
+
 const optics=buildOptics();
-const cv=$('gl'),paint=()=>{};
+
 
 
 
@@ -52763,17 +52745,19 @@ const cv=$('gl'),paint=()=>{};
 
 const all=paths.flatMap(g=>g.points).filter(p=>p.ready),lists=paths.map((g,k)=>{let a=g.points.filter(p=>p.ready);if(!k||[2,5,7,10,11].includes(k))a.reverse();return a});
 let point=null,x,z,yaw=0,pitch=3,fov=83,mode=0,group=0,seq=0,playing=false,clock=0,stopAt=0,focused=null,current='',loaded='',large=false,atlas=false,turning=false,loading=0;
-let canvas=$('sat'),sat=new Image(),marker=[],keys={},frame=0,pending=null,pool=new Map();
-
+const canvas=$('sat');
+let keys={},frame=0,drag=null,exactFrame=null,landmark='';
 const dir=(a,b)=>Math.atan2(b.x-a.x,a.z-b.z)/rad;
-const label=p=>paths[p.kind].name;
-const lead=(s,c)=>String(s).padStart(c,'0');
-const title=o=>o.id+'　'+(o.name==='?'?'招牌未辨':o.name);
-const fn=id=>'建模源文件/全街2013/素材/'+id+'.jpg';
-// 游览时先显示该站内置的全景小样。原图读到后无缝换上，不改变镜头。
-// 只看三维时不下载或解码相邻站全景。保存、比对和导出的 loaded 标志专指高清原片。
-let quick='',waiting='',shotId=0,badSource=false;
-function photograph(p){current=loaded=p.id;quick=waiting=''}
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -52813,97 +52797,97 @@ function photograph(p){current=loaded=p.id;quick=waiting=''}
 function select(p){
  if(point===p)return;
  point=p;group=p.kind;seq=lists[group].indexOf(p);
- $('road').value=group;$('range').max=lists[group].length-1;$('range').value=seq;
- $('seq').textContent=(seq+1)+' / '+lists[group].length;
- photograph(p);dirty=true
-}
-function here(p,y=false,t=false,f=false){player.jump();if(!$('historical').hidden){$('historical').hidden=true;resize()}towerClear();landmark='';endGuide();closePlaces();eye=2.48;inShop=null;inspecting=null;
- if(!p)return;
- winterLight(p);
- // 只在明确跳到另一日的拍摄时切换窗下织物。步行途中的就近选片不改变场景。
- if(streetCrowd&&p.id&&p.id.startsWith('240410061312')){
-   const dec14=p.id.slice(12,14)==='14';if(dec14!==streetCrowd.userData.dec14)sun.shadow.needsUpdate=true;
-   streetCrowd.userData.dec14=dec14;
- }
- select(p);x=p.x;z=p.z;focused=null;
- if(y!==false)yaw=y;
- if(t!==false)pitch=t;
- if(f!==false)fov=f;
  dirty=true
+
+
 }
-function advance(k,i,face=false){
- let a=lists[k];i=clamp(i,0,a.length-1);let p=a[i];
- let h=a.length>1?dir(a[Math.max(0,i-1)],a[Math.min(a.length-1,i+1)]):0;
- here(p,face?(k?h:0):false,face?2:false,face?83:false)
-}
-paths.forEach((p,k)=>{if(lists[k].length)$('road').add(new Option(p.name+'　'+lists[k].length,k))});
-function stop(){endGuide();playing=false;$('play').textContent='▶ 巡街';$('play').classList.remove('on')}
-function autoplay(){player.off();endGuide();closePlaces();
- if(playing){stop();return}
- if(seq>=lists[group].length-1)advance(group,0,true);
- playing=true;clock=performance.now();$('play').textContent='Ⅱ 暂停';$('play').classList.add('on')
-}
-$('road').onchange=e=>{stop();advance(+e.target.value,0,true)};
-$('range').oninput=e=>{stop();advance(group,+e.target.value)};
-$('play').onclick=autoplay;
-function step(i){stop();advance(group,seq+i)}
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('snap').onclick=()=>{stop();here(point)};
-$('school').onclick=()=>{stop();closeList();photoAim(paths[0].points[27],87,5,86)};
-$('about').onclick=()=>{stop();$('note').showModal()};$('exit').onclick=()=>$('note').close();
+$('exit').onclick=()=>$('note').close();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const crowdClock=streetCrowd?.userData;
 let crowdPause=matchMedia('(prefers-reduced-motion: reduce)').matches,streetFrame=0;
-$('motion').onclick=()=>{if(tour?.r?.key==='portrait'){$('pauseTour').click();return}crowdPause=!crowdPause;switches();dirty=true};
-function switches(){
- $('motion').hidden=!streetCrowd?.visible||!crowdClock?.setTime;
- $('motion').textContent=crowdPause?'▶　恢复行走':'Ⅱ　定格行人';
- $('motion').setAttribute('aria-pressed',String(crowdPause));
- for(const [id,label,v] of [['softlight','细部阴影',optics.enabled],['people','街上行人',!!streetCrowd?.visible]]){
-  $(id).setAttribute('aria-pressed',String(v));$(id).textContent=label+'　'+(v?'开':'关');
- }
-}
-$('softlight').onclick=()=>{optics.flip(!optics.enabled);switches()};
-$('people').onclick=()=>{if(tour?.r?.key==='portrait')endGuide();if(streetCrowd)streetCrowd.visible=!streetCrowd.visible;sun.shadow.needsUpdate=true;dirty=true;switches()};switches();
-$('roomTally').textContent='模型里有 '+rooms.filter(o=>o.use==='shop').length+' 处设有出入口或柜台的空间。';
-$('stats').textContent='共 '+all.length+' 个漫游点，北街主线 '+lists[0].length+' 个，近街支路 '+(all.length-lists[0].length)+' 个。主街划分为 '+stores.length+' 段立面，另列 '+DATA.sideLabels.length+' 条支巷招牌或可读字样。';
-function panel(i){i=0;if(i!==0){player.off();window.closeRef?.()}$('historical').hidden=true;if(activity)finishActivity();endGuide();closePlaces();
- mode=i;[0,1,2].forEach(j=>$('m'+j).classList.toggle('on',i===j&&!player.active));
- if(i!==0&&point&&waiting===point.id)photograph(point,true);
- $('model').hidden=i===2;$('pano').hidden=i===0;if(typeof paperUI==='function')paperUI();resize()
-}
-for(let i=0;i<=2;i++)$('m'+i).onclick=()=>{player.off();panel(i)};
-const indexRows=[...stores,...DATA.sideLabels];
-if(typeof makeOcean==='function'&&byShop.has('巷201R--2.15-0')){
- const label=indexRows.find(q=>q.id==='L134');
- if(label)label.name='玛米玛卡 · 儿童乐园';
- indexRows.push({k:12,seq:7,slot:201,side:'R',id:'巷201R--2.15-0',name:'哒嘀哒'})
-}
-for(let [id,k,seq,yaw,name]of [
-  ['L121',11,6,85.21,'SPAR 雅斯 · 横跨衣之汇和旁铺'],
-  ['L122',11,7,59.22,'不二家美食城 · 楼梯入口'],
-  ['L123',11,8,58.83],['L124',11,9,64.48],['L125',11,9,26.41],
-  ['L135',12,9,258.17],['L136',12,11,241.24],['L137',12,13,285.38],['L138',12,13,233.74],
-  ['巷204R--2.62-0',12,10,254.63],['巷206R--2.71-0',12,12,283.45]
-]){
- const r=byShop.get(id);if(!r)continue;
- let row=indexRows.find(a=>a.id===id);
- if(!row){row={id,side:'R',k,seq};indexRows.push(row)}
- row.yaw=yaw;row.name=name||r.name
-}
-$('home').onclick=()=>{stop();closeList();here(paths[0].points[106],180,10,82)};
-$('north').onclick=()=>{stop();closeList();here(paths[0].points[3],0,11,86)};
-function goStore(o){
- if(!o)return;
- stop();
- if(venueInfo[o.id]&&byShop.get(o.id)?.loft){placeDoor(byShop.get(o.id));return}
- const aimID={L073:'F07',L133:'H17',L134:'H19','巷201R--2.15-0':'H18',W001:'H04',W003:'H02',W052:'T14',W053:'T14',W054:'T04',W056:'T13',E023:'F10'};
- let selected=DATA.clubCams?.find(c=>c.id===aimID[o.id]);
- if(selected){let {k,i,yaw,pitch,fov}=selected;photoAim(paths[k].points[i],yaw,pitch,fov);focused=o;closeList();return}
- if(o.k){photoAim(paths[o.k].points[o.seq],o.yaw,1,94);focused=o;closeList();return}
- let p=paths[0].points[o.n],s=o.s==='E'?1:-1,zz=(o.a+o.b)*.5;
- let h=dir(p,{x:X(zz)+s*(5.95+o.d),z:zz});
- here(p,h,Math.min(10,(o.h/2-2.48)*8),clamp(24+Math.atan((o.b-o.a)/12)*2/rad,64,105));focused=o;closeList()
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 let eye=2.48,inShop=null,inspecting=null;
 function indoorRoom(){
  if(upper)return upper;
@@ -52914,420 +52898,425 @@ function indoorRoom(){
  }
  return null
 }
-function targetRoom(){
- if(upper)return upper;
- const r=indoorRoom();
- if(r)return r;
- if(zoneAt(x,z)>=0)return null;
- if(!player.active&&inspecting)return inspecting;
- if(!player.active&&focused){let q=byShop.get(focused.id);return q?.use==='shop'?q:null}
- let best=null,min=16;
- for(let r of nearProp){
-  if(r.use!=='shop')continue;
-  let [a,b]=r.local(x,z);
-  if(b>.05)continue;
-  let co=Math.cos((yaw-r.heading)*rad);
-  if(co<=.06)continue;
-  let p=r.pos(r.door,0),dx=p.x-x,dz=p.z-z,w=Math.sin(yaw*rad),q=Math.cos(yaw*rad);
-  let u=Math.abs(dx*q+dz*w),L=Math.hypot(dx,dz);
-  if(player.active&&(L>4.15||u>1.75||dx*w-dz*q<=0))continue;
-  if(u<Math.max(1.21,r.w*.53)&&L+u*3<min){best=r;min=L+u*3}
+let passage=null;
+function threshold(r=indoorRoom()){
+ if(upper||activity||passage||atlas||zoneAt(x,z)>=0)return;
+ let best;
+ for(const shop of r?[r]:nearProp){
+   if(shop.use!=='shop'||shop.loft||!Number.isFinite(shop.door))continue;
+   const [u,t]=shop.local(x,z);
+   if(Math.abs(u-shop.door)>.59||Math.abs(t)>1.32||(!r&&t>.05))continue;
+   const p=shop.pos(shop.door,r?-.78:.63),dx=p.x-x,dz=p.z-z,d=Math.hypot(dx,dz);
+   if(!Number.isFinite(d)||d<.2||d>=2.1||(best&&d>=best.d))continue;
+   if((dx*Math.sin(yaw*rad)-dz*Math.cos(yaw*rad))<d*.40)continue;
+   // 检查整段通道。门口有货架或墙体时不提供跨门提示。
+   let clear=true;
+   const n=Math.ceil(d/.065);
+   for(let k=1;k<=n;k++)if(blocked(x+dx*k/n,z+dz*k/n)){clear=false;break}
+   if(clear)best={shop,p,d,out:!!r}
  }
  return best
 }
-function visit(r=targetRoom(),outside=false){player.jump();landmark='';
- if(!r)return;
- stop();closeList();
- if(mode!==0)panel(0);
- if(doorVisit(r,outside))return;
- if(typeof laneVisit==='function'&&laneVisit(r,outside))return;
- const p=r.pos(r.door,outside?-1.13:Math.min(r.d*.21,.56));
- x=p.x;z=p.z;eye=1.624;
- const aim=r.pos(clamp(r.door+(r.w*.5-r.door)*.66,.22,r.w-.22),r.d*.61);
- yaw=outside?r.heading:dir(p,aim);pitch=outside?5:-6.1;fov=outside?90:98;inspecting=r;
- focused=null;dirty=true
+function useDoor(shop){
+ if(!player.active||player.busy)return;
+ const step=threshold();
+ if(!step||step.shop!==shop)return;
+ passage={...step.p,remaining:1.8};dirty=true
 }
-function upClose(r=targetRoom()){landmark='';
- if(!r||r.use!=='shop')return;
- stop();closeList();towerClear();if(mode!==0)panel(0);
- if(typeof laneVisit==='function'&&laneVisit(r,true))return;
- let wide=Math.max(1.93,Math.min(4.25,r.w*.66));
- if(!r.main)wide=Math.min(2.3,wide);
- const mid=r.door*.45+r.w*.275,aim=r.pos(mid,.52);
- let pos;
- const sign=r.door>r.w*.65?1:-1;
- streamRooms(aim.x,aim.z,true);
- search:for(let offset of [sign,-sign,0])for(let q of [1,.81,.62,.5]){
-  let u=mid+offset*Math.min(wide*.69,r.w*.33),p=r.pos(u,-wide*q);
-  if(!blocked(p.x,p.z)){pos=p;break search}
- }
- const p=pos||r.pos(r.door,-.56);
- x=p.x;z=p.z;eye=1.62;yaw=dir(p,aim);pitch=3;fov=89;focused=null;inspecting=r;dirty=true
-}
-$('closeup').onclick=()=>upClose();
-$('door').onclick=()=>visit(targetRoom(),!!indoorRoom());
-$('height').onclick=()=>{eye=eye<2?2.48:1.63;dirty=true};
-for(let k of document.querySelectorAll('[data-step]')){
- k.onpointerdown=e=>{endGuide();landmark='';closePlaces();e.preventDefault();k.setPointerCapture(e.pointerId);keys[k.dataset.step]=true};
- k.onlostpointercapture=k.onpointerup=k.onpointercancel=()=>{keys[k.dataset.step]=false}
-}
+$('door').onclick=()=>useDoor(threshold()?.shop);
 
-function near(){
- let s=Math.sin(yaw*rad)>0?'E':'W',t=z-Math.cos(yaw*rad)*clamp(Math.abs((X(z)+(s==='E'?5.95:-5.95)-x)/(Math.sin(yaw*rad)||.001)),0,16);
- return Math.abs(X(z)-x)>8?null:stores.find(o=>o.s===s&&t>=o.a&&t<o.b)
-}
-$('focus').onclick=()=>goStore(focused||near());
-let side='E';
-const thumbs=new IntersectionObserver(items=>{
- for(let it of items)if(it.isIntersecting){small(it.target);thumbs.unobserve(it.target)}
-},{root:$('listing'),rootMargin:'120px'});
-function small(c){
- let o=indexRows[c.dataset.i],g=c.getContext('2d'),s=o.s==='E'?1:-1;
- if(o.plate){
-  const img=pic('牌面/'+o.plate+'.jpg').image;
-  if(!img?.width){setTimeout(()=>{if(c.isConnected)small(c)},300);return}
-  const h=c.width/img.width*img.height;g.drawImage(img,0,(c.height-h)/2,c.width,h);return
- }
- if(o.k){
-  let img=pic('L'+lead(o.slot>>5,2)).image;
-  if(!img?.width){setTimeout(()=>{if(c.isConnected)small(c)},300);return}
-  g.drawImage(img,(o.slot%4*2+(o.side==='R'?0:1))*img.width/8,(o.slot%32>>2)*img.height/8,img.width/8,img.height/8,32,0,152,138);return
- }
- let size=Math.min(c.width/(o.b-o.a),c.height/o.h);
- for(let i=Math.floor((o.a+144)/36);i*36-144<o.b;i++){
-  let lo=i*36-144,a=Math.max(o.a,lo),b=Math.min(o.b,lo+36),img=pic(o.s+lead(i,2)).image;
-  if(!img?.width){setTimeout(()=>{if(c.isConnected)small(c)},300);return}
-  g.drawImage(img,(s>0?a-lo:lo+36-b)/36*img.width,(1-o.h/10)*img.height,(b-a)/36*img.width,o.h/10*img.height,(c.width-size*(o.b-o.a))/2+size*(s>0?a-o.a:o.b-b),(c.height-size*o.h)/2,(b-a)*size,o.h*size)
- }
-}
-function list(s){
- side=s;const q=$('query').value.trim().toLowerCase(),e=$('listing');e.replaceChildren();thumbs.disconnect();
- $('east').classList.toggle('on',s==='E');$('west').classList.toggle('on',s==='W');
- let nearBtn=null,best=Infinity;
- $('sideBtn').classList.toggle('on',s==='L');
- indexRows.forEach((o,i)=>{
-  if(!o.name||o.name==='?')return;if((!q&&(o.k?"L":o.s)!==s)||(q&&!matchStore(o,q)))return;
-  let btn=document.createElement('button'),thumb=document.createElement('canvas'),txt=document.createElement('span'),a=document.createElement('b');
-  thumb.width=216;thumb.height=138;thumb.dataset.i=i;txt.textContent=o.k?paths[o.k].name:(o.s==='E'?'北街东侧':'北街西侧');a.textContent=o.name==='?'?'招牌未辨':o.name;
-  txt.append(a);btn.append(thumb,txt);btn.onclick=()=>goStore(o);e.append(btn);thumbs.observe(thumb);
-  let d=o.k?Math.hypot(paths[o.k].points[o.seq].x-x,paths[o.k].points[o.seq].z-z):Math.abs((o.a+o.b)/2-z);if(d<best){best=d;nearBtn=btn}
- });
- $('count').textContent=e.children.length+' 段'+(q?' · 全部匹配':'');
- if(nearBtn&&!q){nearBtn.classList.add('active');nearBtn.scrollIntoView({block:'center'})}else e.scrollTop=0
-}
-function closeList(){closePlaces();$('shops').hidden=true;thumbs.disconnect()}
-$('inspect').onclick=()=>{closePlaces();if(!$('shops').hidden)return closeList();stop();$('shops').hidden=false;$('query').value='';list(group?'L':focused?.s||near()?.s||'E')};
-$('dismiss').onclick=closeList;
-$('east').onclick=()=>{$('query').value='';list('E')};$('sideBtn').onclick=()=>{$('query').value='';list('L')};$('west').onclick=()=>{$('query').value='';list('W')};$('query').oninput=()=>list(side);
-// 校园和支巷机位均使用原漫游相机。自动行走用连续世界坐标，不以全景贴面冒充步行画面。
-const districtViews=[
- [{name:'北街看牌坊',x:60.83,z:-1.45,yaw:90,pitch:6},...east.views],
- west.views,[...alleys.views,...(crossings.views||[])],[...street.views,...[['W081','夹巷对面的院门'],['W086','藏亭 · 木柱与翘角'],['W120','北街 126 号'],['E087','卷帘与木格窗']].map(([id,name])=>{
- let r=byShop.get(id),p=r.pos(r.w*.5,0),q={x:X(p.z),z:p.z-1.81};
- return {name,...q,yaw:dir(q,p),pitch:id==='E087'?14:8}
-})],
- [
- {
-  "id": "turn",
-  "name": "昭明台前 · 迎面来的人",
-  "x": 81.84,
-  "z": 462,
-  "yaw": 6,
-  "pitch": -3,
-  "fov": 75,
-  "beat": 0
- },
- {
-  "id": "candy",
-  "name": "海洋网吧楼下 · 糖葫芦",
-  "x": 81.21,
-  "z": 439.68,
-  "yaw": -153,
-  "pitch": -7,
-  "fov": 71,
-  "beat": 0
- },
- {
-  "id": "balloon5",
-  "name": "雅斯门口 · 彩色气球",
-  "x": 118.856,
-  "z": 470.409,
-  "yaw": 34,
-  "pitch": -12,
-  "fov": 68,
-  "beat": 0.293
- },
- {
-  "id": "flying",
-  "name": "县街口 · 看店招的人",
-  "x": 73.132,
-  "z": 305.782,
-  "yaw": -34,
-  "pitch": -7,
-  "fov": 68,
-  "beat": 3
- },
- {
-  "id": "streetp",
-  "name": "新街口 · 小摊边交谈",
-  "x": 68.75,
-  "z": 157.666,
-  "yaw": 173,
-  "pitch": -10,
-  "fov": 63,
-  "beat": 3.42
- },
- {
-  "id": "desk2",
-  "name": "橱窗前 · 红色推车",
-  "x": 67.19,
-  "z": 101.47,
-  "yaw": 37,
-  "pitch": -15,
-  "fov": 71,
-  "beat": 0.214
- },
- {
-  "id": "colonnade",
-  "name": "彩票店前 · 黄雨伞",
-  "x": 64.078,
-  "z": 88.402,
-  "yaw": 42,
-  "pitch": -9,
-  "fov": 82,
-  "beat": 0.7
- },
- {
-  "id": "study",
-  "name": "放学路上 · 书包和书",
-  "x": 66.51,
-  "z": 30.78,
-  "yaw": -7,
-  "pitch": -11,
-  "fov": 69,
-  "beat": 2
- },
- {
-  "id": "rideb",
-  "name": "牌坊后 · 粉色电动车",
-  "x": 78.053,
-  "z": 4.215,
-  "yaw": 164,
-  "pitch": -11,
-  "fov": 65,
-  "beat": 0
- },
- {
-  "id": "closeTalk",
-  "name": "三十三中 · 檐下小凳",
-  "x": 65.88,
-  "z": -2.82,
-  "yaw": 45,
-  "pitch": -15,
-  "fov": 71,
-  "beat": 0.28
- },
- {
-  "id": "gait2d",
-  "name": "校门外 · 两人同行",
-  "x": 62.71,
-  "z": 6.051,
-  "yaw": -118,
-  "pitch": -11,
-  "fov": 79,
-  "beat": 0.451
- },
- {
-  "id": "studentsX",
-  "name": "星饮 · 背书包的顾客",
-  "x": 65.999,
-  "z": 4.138,
-  "yaw": 131,
-  "pitch": -10,
-  "fov": 79,
-  "beat": 0.112
- },
- {
-  "id": "maker7",
-  "name": "老北街烧饼 · 揉面",
-  "x": 67.65,
-  "z": 8.247,
-  "yaw": 101,
-  "pitch": -11,
-  "fov": 68,
-  "beat": 1.21
- },
- {
-  "id": "gate",
-  "name": "石坊旁 · 回望校门",
-  "x": 64.143,
-  "z": -0.57,
-  "yaw": 87,
-  "pitch": 6,
-  "fov": 96,
-  "beat": 0
- },
- {
-  "id": "trike2",
-  "name": "竹影下 · 红三轮",
-  "x": 56.95,
-  "z": -101.273,
-  "yaw": -60,
-  "pitch": -16,
-  "fov": 79,
-  "beat": 2
- },
- {
-  "id": "snap",
-  "name": "临汉门前 · 留张合影",
-  "x": 55.908,
-  "z": -142.816,
-  "yaw": -23,
-  "pitch": -7,
-  "fov": 77,
-  "beat": 0.32
- },
- {
-  "id": "camera",
-  "name": "小北门 · 银色相机",
-  "x": 53.298,
-  "z": -146.193,
-  "yaw": 135,
-  "pitch": -8,
-  "fov": 74,
-  "beat": 0
- },
- {
-  "id": "crown",
-  "name": "小北门 · 城墙下",
-  "x": 61.19,
-  "z": -130.496,
-  "yaw": -13,
-  "pitch": 7,
-  "fov": 83,
-  "beat": 2
- }
-]
-];
-const entrance=[[60.78,-1.45],[70.37,-1.45],[78.79,-1.45],[81,-1.45]];
-const eastFull=entrance.concat(east.route),toClass=entrance.concat(east.classRoute||[]);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const groups=['三十三中','汇文旧院','支巷','主街','街坊'];
-const m2d=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
-let tour=null,placeTab=0,landmark='',tourRate=1;
-function makeTrail(name,points,groupNo,key,end){
- const rows=points.filter((p,i)=>i===0||m2d(p,points[i-1])>.02);
- const at=[0];for(let i=1;i<rows.length;i++)at[i]=at[i-1]+m2d(rows[i-1],rows[i]);
- let length=at.at(-1);
- function sample(s){
-  s=clamp(s,0,length);
-  let j=1;while(j<at.length-1&&s>at[j])j++;
-  let a=rows[j-1],b=rows[j],k=(s-at[j-1])/(at[j]-at[j-1]);
-  return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]
- }
- return {key,name,groupNo,rows,length,sample,end}
-}
-const points=k=>paths[k].points.map(p=>[p.x,p.z]);
-const afterGate=points(4),northSpur=afterGate.slice(20),southSpur=afterGate.slice(0,19).reverse();
-// 沿主街石条走，不用有横向跳点的拍摄轨迹做行走中线。城门内外与街上共用碰撞体。
-const fromSouth=[[81.77,477.09],[81.78,472.18],[81.82,465.09],[81.88,458.56],[82.064,452.59]];
-for(let iz=451;iz> -155;iz-=2){
- const x=(X(iz-3)+2*X(iz)+X(iz+3))*.25;
- fromSouth.push([x,iz]);
-}
-fromSouth.push([58.60,-156.9],[58.60,-161.24]);
-const streetNotes=[
- [470,'昭明台门洞'],[457,'岗亭与两条横街'],[434,'海洋网吧 · 运动店转角'],[403,'星饮 · 台球室楼梯'],[374,'三福与薯格'],[339,'森马 · 疯狂烤翅'],[312,'街角服装店'],[300,'县街 · 飞跃网吧'],[286,'棉帝 · 小亭'],[263,'麻辣香锅与蓝门'],[229,'谭木匠一带'],[213,'爱购橱窗'],[195,'石坊 · 新80撞球帮'],[181,'邮储银行'],[151,'新街双亭'],[123,'舞韵舞蹈楼下'],[101,'临街旧铺'],[83,'夹巷和福利彩票'],[60,'藏亭与广场'],[27,'书店与午托站'],[8,'老北街烧饼'],[-12,'三十三中牌坊'],[-35,'汇文旧院 · 北街112号'],[-55,'良友超市'],[-82,'台球巷与中北小区'],[-112,'孔明超市'],[-131,'北街126号'],[-149,'小北门广场'],[-999,'临汉门 · 北门锁钥']
-];
-const streetLabel=z=>streetNotes.find(r=>z>=r[0])[1];
-const streetLooks=[
- [476,0,1],[463,0,3],[451,-32,6],[442,-26,9],[432,4,2],[426,27,5],[415,18,4],
- [407,-19,4],[393,-39,6],[381,-6,1.3],[368,27,5],[356,13,2],[345,-30,4],[334,12,6],
- [322,4,3],[313,44,5],[307,36,4],[300,-18,3.5],[293,-23,5],[286,10,3],[280,35,4],[269,7,3],
- [257,41,6],[249,36,3],[240,3,1.5],[227,26,6],[218,10,4],[214,-17,5],[207,-48,7],[202,-37,7],
- [195,12,5],[187,7,2],[173,41,3],[166,31,2],[153,-31,4],[146,-37,5],[133,4,3],[116,29,5],[101,9,3],
- [91,36,3],[84,18,4],[78,-37,4],[71,-49,6],[64,-9,3],[50,23,4],[33,12,3],[25,-23,3],
- [15,4,4],[6.2,55,6],[.15,72,8],[-5.4,38,9],[-13,-12,6],[-20,-51,5],[-24.34,-65,6],[-30,-22,5],
- [-45,26,5],[-58,9,3],[-67,-21,4],[-77,16,5],[-92,32,4],[-106,-12,4],[-112,-39,7],[-122,8,3],
- [-135,3,10],[-143,0,15],[-150,0,10],[-154,0,3],[-161,0,1]
-];
-function alongStreet(r,s,b){
- const [s0,s1]=[r.sample(s-5.3),r.sample(s+5.3)];
- const f=Math.atan2(s1[0]-s0[0],s0[1]-s1[1])/rad;
- let i=1;while(i<streetLooks.length-1&&streetLooks[i][0]>b)i++;
- let a=streetLooks[i-1],v=streetLooks[i],t=clamp((a[0]-b)/(a[0]-v[0]),0,1);
- t=t*t*(3-2*t);
- let glance=a[1]+(v[1]-a[1])*t,p=a[2]+(v[2]-a[2])*t;
- if(r.key==='streetBack'){
-   glance*=b>443||b< -142?0:-.83;
-   if(b>432)p=3+13*Math.exp(-(((b-452)/14)**2));
-   if(b< -138)p=2
- }
- return [f+glance,p]
-}
-const trails=[
- makeTrail('穿过牌坊 · 走到操场',eastFull,0,'east',east.views[1]),
- makeTrail('从北街走进教室',toClass,0,'class',east.views[2]),
- makeTrail('绕过草坪 · 主楼到食堂',west.route,1,'west',west.views[7]),
- makeTrail('牌坊背巷 · 经中北小区口回街',[[60.7,-1.45],[65.33,-1.56],[66.316,-2.63],[67.09,-3.343],[68.44,-3.576],[68.974,-3.887],[69.395,-4.491],[69.896,-4.614],[72.91,-4.591],[77.98,-4.56],[78.95,-5.6],...northSpur,[79.35,-60.68],[62.13,-60.68],[58,-60.68],[58,-54]],2,'backnorth'),
- makeTrail('牌坊背巷 · 南行至新街',[[60.7,-1.45],[66.17,-1.42],[67.45,1.5],[72.9,1.5],[78.23,1.5],...southSpur,[88.98,179.8],[74.2,179.8],[66.11,179.8]],2,'backsouth'),
- makeTrail('经夹巷拱门回北街',[[79.98,66.5],[80.35,86.08],[80.8,95.24],[78.32,95.19],[74.7,95.19],[72.46,95.74],[66.26,95.75],[61.33,95.75]],2,'arch'),
- makeTrail('西巷子 · 中北小区',[...points(2),[58,-60.68],...points(3)],2,'cross'),
- makeTrail('马王庙街 · 县街',[...points(7).slice(0,-1),[67.954,306.485],points(7).at(-1),...points(8)],2,'county'),
- makeTrail('昭明台 · 走到小北门',fromSouth,3,'street'),
- makeTrail('小北门 · 走回昭明台',fromSouth.slice().reverse(),3,'streetBack'),
- makeTrail('昭明台前 · 从安踏走到军翔',[[52.4,460.6],[63.91,460.272],[75.16,460.18],[79.87,460.07],[82.21,460.09],[86.87,460.09],[92.04,460.09],[101.74,460.362],[110.21,460.549]],3,'plaza'),
- makeTrail('从校门穿过南巷 · 夹巷回街',[[60.75,-1.39],[69.1,-1.43],[73.15,-1.43],[78.64,-1.35],...afterGate.slice(10,19).reverse(),[80.79,93.31],[80.36,95.16],[78.33,95.19],[74.63,95.2],[72.33,95.69],[66.27,95.76],[61.36,95.75]],2,'loop'),
- makeTrail('新街花园 · 两亭与花架',[[66.137,161.43],[69.591,161.996],[74.815,161.43],[79.11,161.52],[80.488,161.744],[80.534,164.31],[80.821,166.714],[84.836,166.754],[86.138,169.02],[86.85,170.02]],2,'garden')
-];
-// 这七段沿用实拍路心，自动行走和步行使用相同的阻挡。只在能辨认的地点转头。
-const streetWalks=[
- [1,'临汉门 · 沿内环路向东','ring',[[3,36,5],[8,18,3],[13,-45,7],[14,-56,11],[16,32,1],[19,13,5],[24,-22,4]]],
- [5,'新街 · 从东口到绿亭','newlane',[[2,18,3],[4,-32,4],[6,32,1],[8,49,7],[10,34,3]]],
- [6,'西侧背巷 · 转弯到花园旁','gardenwest',[[3,29,4],[6,-22,4],[11,-23,4],[16,27,4],[21,36,5],[25,-32,2]]],
- [9,'马王庙街南侧 · 穿廊看双梯','staircourt',[[1,19,4],[4,-28,3],[7,32,4],[10,56,3],[13,-6,3],[14,29,4],[15,83,5],[16,16,4],[17,0,3],[18,16,7],[19,0,3]]],
- [10,'东侧支路 · 沿街看转角','eastshops',[[1,16,3],[4,-27,3],[8,33,6],[10,-29,7]]],
- [11,'昭明台东 · 过红门到正街','eastwall',[[1,18,3],[4,-37,4],[7,-12,4],[10,25,6],[11,-43,10],[13,-34,9]]],
- [12,'昭明台西 · 从墙根走入街巷','westwall',[[2,-46,11],[4,-32,7],[6,31,3],[9,16,3],[11,-25,5]]]
-];
-for(const [k,name,key,looks]of streetWalks){
- const row=points(k),r=makeTrail(name,row,2,key);
- const s=[0];for(let j=1;j<row.length;j++)s.push(s[j-1]+m2d(row[j-1],row[j]));
- r.k=k;r.gaze=looks.map(([i,a,p])=>[s[i],a,p]);trails.push(r)
-}
-function byStation(r,s,face){
- let yaw=0,p=0;
- for(let [d,m,k] of r.gaze){
-  let a=Math.exp(-(((s-d)/(Math.abs(m)>58?6.85:5.014))**2));
-  yaw+=m*a;p+=(k-2)*a
- }
- return [face+yaw,2+p]
-}
+const streetLabel=z=>z>447?'昭明台':z< -135?'小北门':'北街';
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const nearestStation=(a,b)=>all.reduce((p,q)=>Math.hypot(q.x-a,q.z-b)<Math.hypot(p.x-a,p.z-b)?q:p);
 function zoneAt(a,b){
  if(a<46.67&&a> -141&&b> -55.45&&b<18.7)return 1;
  if(a>85&&a<202&&b> -20&&b<60)return 0;
  return -1
 }
-function closePlaces(){$('choose').hidden=true}
-function addAction(placeholder,text,cta,fn){
- let b=document.createElement('button'),s=document.createElement('span');s.textContent=cta;b.append(document.createTextNode(text),s);
- b.onclick=fn;$(placeholder).append(b)
-}
-function showPlaces(tab){
- if(atlas)toggleAtlas(false);
- stop();closeList();placeTab=tab;$('choose').hidden=false;
- for(let j=0;j<5;j++)$('pick'+j).classList.toggle('on',j===tab);
- $('tourMenu').replaceChildren();$('points').replaceChildren();
- const places=[
-   ['石牌坊','校门','外廊','教室','操场','','后场'],
-   ['校门','院道','弧形草坪','旗杆','主楼','篮球场','','食堂','']
- ];
- const seen=new Set();
- districtViews[tab].forEach((q,j)=>{
-   let name=places[tab]?.[j]??q.name.replace(/（推测）|（推定）|\b20\d\d\b/g,'').split(' · ')[0];
-   if(!name||seen.has(name))return;seen.add(name);
-   addAction('points',name,'›',()=>jumpTo(q,tab))
- });
 
 
 
@@ -53338,192 +53327,202 @@ function showPlaces(tab){
 
 
 
- $('choose').scrollTop=0
-}
-$('places').onclick=()=>$('choose').hidden?showPlaces(placeTab):closePlaces();
-$('closePlace').onclick=closePlaces;
-for(let j=0;j<5;j++)$('pick'+j).onclick=()=>showPlaces(j);
-function preparePlace(tab){
- towerClear();
- if(atlas)toggleAtlas(false);
- stop();closePlaces();closeList();keys={};focused=null;inspecting=null;landmark='';placeTab=tab;
- if(mode!==0)panel(0)
-}
-function jumpTo(q,tab){
- if(!q)return;
- if(tab===4)player.off();else player.jump();
- preparePlace(tab);select(nearestStation(q.x,q.z));
- x=q.x;z=q.z;schoolY=east.floorAt(x,z,q.floor||0);yaw=q.yaw;pitch=q.pitch??4;fov=q.name.includes('A33')?112:tab<=1?85:81;eye=1.63;
- if(tab===4&&crowdClock){
-   winterLight(point);
-   eye=1.625;fov=q.fov;
-   streetCrowd.visible=true;streetCrowd.userData.dec14=point.id.slice(12,14)==='14';
-   crowdPause=matchMedia('(prefers-reduced-motion: reduce)').matches;
-   crowdClock.rewind(q.beat);streetFrame=performance.now();switches()
- }
- landmark=q.name;dirty=true
-}
-// 街坊跟拍和自由漫游共用相机、动作及模型。镜头剪辑只改变机位和人物时间。
-const portraitGuide=(()=>{
- const views=districtViews[4],order=['turn','balloon5','candy','flying','streetp','desk2','colonnade','study','gait2d','gate','closeTalk','studentsX','maker7','rideb','pass','trike2','snap','camera','crown'];
- const secs={turn:5.25,candy:5,gate:4.5,rideb:3.875,pass:7.875,studentsX:5.5,gait2d:4.5,camera:3.75,crown:6.75,study:4.75,maker7:6,snap:5};
- const poses=order.map(id=>id==='pass'?{...views.find(r=>r.id==='rideb'),id:'pass',name:'牌坊后巷 · 擦肩而过',x:77.537,z:13.61,yaw:8,beat:3.617}:views.find(r=>r.id===id));
 
- const ease=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x));
- const focus=(x,z,u,v)=>Math.atan2(u-x,z-v)*180/Math.PI;
- let length=0;
- const clips=poses.map(q=>{
-  const begin=length,duration=secs[q.id]||4.75;
-  length+=duration;return {q,begin,duration}
- });
- const reel={key:'portrait',rows:[],length};
- function framing(q,id,time,t,env){
-   const k=.72*ease(t)+.28*t;
-   let {x,z,yaw,pitch,fov}=q;
-   const pan={turn:[-5,3,2,-5],candy:[6,-3,4,-2],flying:[-4,6,1,-5],desk2:[-6,4,-1,-9],balloon5:[3,-4,2,-6],gate:[-3,6,6,-3],closeTalk:[5,-1,1,-9],study:[-1,2,3,-9],streetp:[-3,5,1,-3],maker7:[4,-3,-3,-7],studentsX:[-10,6,4,-3],colonnade:[5,-5,2,1],trike2:[8,-6,5,-6],snap:[4,-2,2,-9],camera:[2,-4,2,-9],crown:[-10,10,-7,-5]}[id];
-   if(pan){yaw+=pan[0]*(1-k)+pan[1]*k;pitch+=pan[2]*(1-2*k);fov+=pan[3]*k}
-   if(id==='rideb'||id==='pass'||id==='gait2d'){
-      const r=id!=='gait2d',actors=env.snapshot(time);
-      const rider=env.actors.find(o=>o.a[4]==='ride'&&o.a[5]===23);
-      const track=r?actors.filter(a=>a[0]===rider?.i):actors.filter(a=>[177,178].includes(a[0]));
-      if(!track.length)return q;
-      const u=track.reduce((sum,a)=>sum+a[1],0)/track.length,v=track.reduce((sum,a)=>sum+a[3],0)/track.length;
-      const d=Math.hypot(x-u,z-v);
-      yaw=focus(x,z,u,v)+(r?-4:-3)*Math.sin(t*Math.PI);
-      pitch=-Math.atan2(r?.721:.718,d)*180/Math.PI;
-      fov=r?71+40*ease((4.15-d)/2.8):77-14*k
-   }
 
-   return {x,z,yaw,pitch,fov}
- }
- function update(s,force=false){
-  let j=clips.findIndex(v=>s<v.begin+v.duration);
-  if(j<0)j=clips.length-1;
-  const {q,begin,duration}=clips[j];
-  const local=Math.min(duration-1/24,Math.max(0,s-begin)), time=local+(q.beat||0);
-  if(force||tour.clip!==j){
-   select(nearestStation(q.x,q.z));winterLight(point);
-   crowdClock.dec14=point.id.slice(12,14)==='14';crowdClock.rewind(time);
-   landmark=q.name;eye=1.625;tour.clip=j;
-   $('guideText').textContent=(j+1)+' / '+clips.length+'　'+q.name.split(' · ').at(-1);
-   $('guideText').title=q.name;
-   streamRooms(q.x,q.z,true)
-  }
-  crowdClock.setTime(time);
-  const p=framing(q,q.id,time,local/(duration-1/24),crowdClock);
-  x=p.x;z=p.z;yaw=p.yaw;pitch=p.pitch;fov=p.fov;
-  $('distance').value=Math.round(1000*s/length);
-  tour.s=s;dirty=true;
-  if(s>=length){tour.paused=true;$('pauseTour').textContent='重看'}
- }
- function begin(id='turn',held=false){
-  if(!crowdClock?.snapshot)return;
-  player.off();preparePlace(4);
-  $('guide').hidden=false;document.body.classList.add('guideMode','portrait');
-  $('distance').setAttribute('aria-label','街坊跟拍进度');$('endTour').setAttribute('aria-label','退出跟拍');
-  $('pauseTour').textContent=held?'继续':'暂停';streetCrowd.visible=true;crowdPause=false;
-  tour={r:reel,s:0,clip:-1,paused:held};switches();streetFrame=performance.now();
-  const pick=clips.find(c=>c.q.id===id)||clips[0];
-  update(pick.begin,true)
- }
- function shift(d){
-  if(tour?.r!==reel)return;
-  const idx=(tour.clip+d+clips.length)%clips.length;
-  $('pauseTour').textContent=tour.paused?'继续':'暂停';update(clips[idx].begin,true)
- }
- return {begin,update,shift,reel}
-})();
-$('followPeople').onclick=()=>portraitGuide.begin();
-$('cutPrev').onclick=()=>portraitGuide.shift(-1);
-$('cutNext').onclick=()=>portraitGuide.shift(1);
 
-function endGuide(){
- if(!tour)return;
- if(tour.r.key==='portrait'){
-   document.body.classList.remove('portrait');
-   $('distance').setAttribute('aria-label','行走位置');$('endTour').setAttribute('aria-label','退出自动行走');
-   $('guideText').removeAttribute('title');streetFrame=performance.now();
-   if(tour.paused)crowdPause=true;switches()
- }
- tour=null;$('guide').hidden=true;document.body.classList.remove('guideMode');dirty=true
-}
-function beginTrail(r){
- if(!r)return;player.off();
- preparePlace(r.groupNo);
- winterLight(r.k?paths[r.k].points[0]:['backsouth','backnorth','arch','loop','county','cross','garden'].includes(r.key)?9.76:13.47);
- tour={r,s:0,paused:false,held:0};
- if(streetCrowd){
-   streetCrowd.userData.dec14=!['backsouth','backnorth','arch','loop'].includes(r.key);sun.shadow.needsUpdate=true
- }
- $('guide').hidden=false;document.body.classList.add('guideMode');
- $('pauseTour').textContent='暂停';applyTrail(r,0)
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const angleDiff=(a,b)=>((b-a)%360+540)%360-180;
-function applyTrail(r,s){
- let [a,b]=r.sample(s);
- let [l,u]=r.sample(s-1.25),[h,k]=r.sample(s+1.72);
- let face=Math.atan2(h-l,u-k)/rad,up=2.6;
- if(r.key==='west'){
-  // 草坪、主楼和球场段使用原校园路线的观察目标，转弯时小幅提前转头。
-  const p=west.route,rows=DATA.hui.route;
-  let i=0,dist=Infinity;
-  for(let j=0;j<p.length;j++){let e=m2d([a,b],p[j]);if(e<dist){i=j;dist=e}}
-  const angle=j=>{let [a,b,x,y,z]=rows[j];return Math.atan2(x-a,b-z)/rad};
-  let j=Math.min(i+1,p.length-1),m=Math.max(i-1,0);
-  const t=clamp((m2d([a,b],p[m])-m2d([a,b],p[j]))/Math.max(.1,m2d(p[m],p[j]))*.5+.5,0,1);
-  const next=angle(m)+angleDiff(angle(m),angle(j))*t;
-  face+=angleDiff(face,next)*.72;
-  up=4+21*Math.exp(-(((a+43)/5)**2+((b+24)/6)**2))+3*Math.exp(-((a+28)**2/700))
- }
- if(r.key==='east'){
-  if(a>111&&b>5){face+=32*Math.min(1,(a-111)/20);up=6}
-  if(a>148&&b<18){face+=19;up=9}
- }
- if(r.gaze)[face,up]=byStation(r,s,face);
- if(r.venue)[face,up]=traceLounge(r,s,face,up);
- if(r.key==='arch')up=4;
- if(r.key==='street'||r.key==='streetBack')[face,up]=alongStreet(r,s,b);
- if(r.key==='county'){
-   const peek=Math.exp(-(((a-112.95)/7.174)**2));face+=61*peek;up-=8*peek
- }
- if(r.key==='plaza'){
-   face+=-47+112*Math.exp(-(((a-81.36)/7.69)**2));up=3+7*Math.exp(-(((a-81.72)/9)**2));
- }
- if(r.end&&r.key!=='east'){
-  const end=clamp((s-r.length+2.45)/2.45,0,1);
-  face+=angleDiff(face,r.end.yaw)*end;up+=(r.end.pitch-up)*end
- }
- x=a;z=b;eye=1.63;fov=85;
- let steady=tour&&s>0&&s<r.length&&Math.abs(s-tour.s)<.55;
- yaw=steady?yaw+angleDiff(yaw,face)*.315:face;pitch=steady?pitch+(up-pitch)*.32:up;
- if(tour){tour.s=s;$('distance').value=Math.round(s/r.length*1000);$('guideText').textContent=(r.venue?venueInfo[r.venue.id].short:r.key==='street'||r.key==='streetBack'?streetLabel(b):r.key==='plaza'?'昭明台前':r.k?r.name.split(' · ')[0]:groups[r.groupNo])+'　'+Math.round(s)+' / '+Math.round(r.length)+' m'}
- let station=nearestStation(a,b);
- if(station!==point&&Math.hypot(a-station.x,b-station.z)+.33<Math.hypot(a-point.x,b-point.z))select(station);
- dirty=true
-}
-function tourFrame(dt){
- if(!tour||tour.paused)return;
- const {r,s}=tour;
- if(r.key==='portrait'){
-   if(!document.hidden&&!$('note').open&&!$('clubMenu')?.open)portraitGuide.update(Math.min(r.length,s+dt*tourRate));
-   return
- }
- if(r.key==='west'&&!west.ready()){west.start();return}
- let t=Math.min(r.length,s+dt*tourRate*venueSpeed(r,s));
- const [a,b]=r.sample(t);
- if(routeBlocked(r,t,a,b)){tour.paused=true;$('guideText').textContent='前方有障碍，可手动行走';$('pauseTour').textContent='继续';return}
- applyTrail(r,t);
- if(t===r.length&&r.venue){endGuide();return}
- if(t===r.length){tour.paused=true;$('guideText').textContent='已到达 · 可自由行走';$('pauseTour').textContent='重走'}
-}
-$('pauseTour').onclick=()=>{
- if(!tour)return;
- if(tour.s>=tour.r.length){if(tour.r.key==='portrait')portraitGuide.begin();else beginTrail(tour.r);return}
- tour.paused=!tour.paused;$('pauseTour').textContent=tour.paused?'继续':'暂停'
-};
-$('tourRate').onclick=()=>{tourRate=tourRate===1?2:tourRate===2?4:1;$('tourRate').textContent=tourRate+'×'};
-$('endTour').onclick=endGuide;
-$('distance').oninput=()=>{if(!tour)return;let at=tour.r.length*(+$('distance').value)/1000;if(tour.r.key==='portrait'){portraitGuide.update(at,true);if(tour.paused)$('pauseTour').textContent=at>=tour.r.length?'重看':'继续';return}streamRooms(...tour.r.sample(at),true);applyTrail(tour.r,at);if(tour.paused)$('pauseTour').textContent=at>=tour.r.length?'重走':'继续'};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -53536,19 +53535,19 @@ const venueInfo={
  W055:{short:'新80撞球帮',place:'街心石坊 · 买买街旁',level:3,shot:[0,63,-83,9,78],action:'打一局',sid:'T01',alias:'八十 八零 新八零撞球馆 80撞球帮 八零撞球帮 撞球 台球 桌球 买买街 台球室 80台球 80撞球'}
 };
 let upper=null,activity=null;
-// 2010 年 2 月报纸中的那一刻。只重新装入飞跃这一间房，原建筑、楼梯与相机一直共用。
-function setFebruary(r,visible){
- if(!r||r.id!=='L072'||!!r.feb2010===!!visible)return;
- r.feb2010=!!visible;
- if(r.active)r.level=-2;
- streamX=streamZ=Infinity;
- dirty=true;
-}
-function towerClear(){
- if(activity)finishActivity(false);
- reviewPaper=false;compareItem=null;setFebruary(upper,false);
- upper=null
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 function onStairs(v,u,t,pad=.0){
  const [a,b,c,d]=v.stairs;
  return u>a+pad&&u<b-pad&&t>c-.015&&t<d+.006
@@ -53575,7 +53574,7 @@ function venueStep(nx,nz){
  if(r){
   let [u,t]=r.local(nx,nz),[a,b,c,d]=r.loft.stairs,[ou,ot]=r.local(x,z);
   if(t<=c+.013&&onStairs(r.loft,ou,ot)&&ot<=c+.22){
-    if(u>a+.135&&u<b-.135&&!blocked(nx,nz)){setFebruary(r,false);upper=null;reviewPaper=false;compareItem=null;}
+    if(u>a+.135&&u<b-.135&&!blocked(nx,nz)){upper=null;}
     else return false;
   }else{
    if(upperHit(r,u,t)||Math.abs(floorY(r,u,t)-floorY(r,ou,ot))>.22)return false;
@@ -53597,139 +53596,17 @@ function venueStep(nx,nz){
  }
  x=nx;z=nz;return true
 }
-function venueCabin(r,n=0,early=false){
- if(!r?.loft)return;
- player.jump();preparePlace(3);endGuide();
- let v=r.loft.views[clamp(n,0,r.loft.views.length-1)]||r.loft.views[0];
- let [title,u,t,y,p,f]=v,a=r.pos(u,t);
- let [k,i]=venueInfo[r.id].shot;select(paths[k].points[i]);
- setFebruary(r,early);
- x=a.x;z=a.z;upper=r;eye=v[6]??1.63;yaw=r.heading+y;pitch=p;fov=f||88;dirty=true;
- streamRooms(x,z,true)
+// 主角必须站在楼上的球台或电脑旁边。离开小游戏时回到原来站立处。
+function canPlay(r){
+ if(!r||r!==upper||activity||atlas||player.busy)return false;
+ const [u,t]=r.local(x,z);
+ if(onStairs(r.loft,u,t))return false;
+ const table=r.loft.table;
+ if(table)return Math.hypot(Math.max(0,Math.abs(u-table.x)-table.halfX),Math.max(0,Math.abs(t-table.z)-table.halfZ))<1.35;
+ const ocean=r.id==='W002';
+ return Math.hypot(u-(ocean?-4.09:6.64),t-(ocean?7.56:7.54))<1.55
 }
-function placeDoor(r){
- const v=venueInfo[r.id];if(!v)return;
- if(atlas)toggleAtlas(false);stop();closeList();closePlaces();panel(1);
- let [k,i,a,p,f]=v.shot;
- photoAim(paths[k].points[i],a,p,f);focused=indexRows.find(o=>o.id===r.id);dirty=true
-}
-function findVenue(n){
- const s=(n||'').toLowerCase().replace(/[ ·　\-]/g,'');
- return Object.keys(venueInfo).find(id=>s===id.toLowerCase()||s&&venueInfo[id].alias.toLowerCase().split(' ').includes(s))
-}
-function matchStore(o,q){
- const s=q.trim().toLowerCase().replace(/[ ·　\-]/g,'');
- return (title(o)+' '+(venueInfo[o.id]?.alias||'')).toLowerCase().replace(/[ ·　\-]/g,'').includes(s)
-}
-function pathVenue(r){
- const v=r.loft,[l,h,f,k]=v.stairs,mid=(l+h)/2;
- const approach=({
-  W002:[[81.76,446.4]],
-  W055:[[68.623,208.724],[64.42,206.872],[62.45,206.26]],
-  L072:[[74.83,306.42],[82.35,306.62],[87.06,306.41]]
- })[r.id];
- let rows=approach.map(p=>[...p]);
- const local=(u,t)=>{let p=r.pos(u,t);return [p.x,p.z]};
- let front=r.id==='W055'?-7.2:r.id==='W002'?-3.48:-4.29;
- rows.push(local(r.door,front),local(r.door,-1.05),local(mid,f));
- let foot=rows.length-1;
- rows.push(local(mid,k));
- let top=rows.length-1;
- for(let [u,t] of v.walk||[])rows.push(local(u,t));
- let trail=makeTrail(venueInfo[r.id].short+' · 从街上走进大厅',rows,3,'up'+r.id);
- const lengthTo=(end)=>rows.slice(1,end+1).reduce((sum,p,i)=>sum+m2d(rows[i],p),0);
- Object.assign(trail,{venue:r,foot:lengthTo(foot),top:lengthTo(top)});
- return trail
-}
-const stairRoutes=clubs.map(pathVenue);
-trails.push(...stairRoutes);
-function routeBlocked(r,t,a,b){
- if(!r.venue)return blocked(a,b);
- if(t>=r.foot-.008){let [u,k]=r.venue.local(a,b);return upperHit(r.venue,u,k)}
- return blocked(a,b)
-}
-function traceLounge(tr,s,angle,up){
- const room=tr.venue;
- upper=s>=tr.foot-.008?room:null;
-// 各路线上转头的时机由门口、扶手尽头和桌间过道的位置决定。全程仍用脚下的连续坐标。
- const timed={
-   W002:[[0,-62,16],[2.49,-65,11],[4.7,-88,7],[6.31,-90,6],[9.39,-90,22],[14.9,-90,23],[16.19,-103,15],[17.88,-177,0],[19.35,-209,-7],[21.82,-194,-8],[23.32,-188,-8],[25.58,-270,-20]],
-   L072:[[0,66,15],[5,63,19],[9.23,60,20],[12.13,47,15],[15.25,9,9],[17.8,0,5],[20.72,0,24],[23.71,0,26],[25.21,12,10],[26.29,50,-3],[27.78,85,-6],[29.28,92,-8],[31.11,80,-9],[33.21,51,-9],[35.1,-18,-7],[36.12,-40,-7]],
-   W055:[[0,-77,11],[3.7,-72,13],[7.15,-66,12],[10.86,-85,16],[14.9,-90,7],[17.78,-90,3],[20.4,-90,19],[27.74,-90,22],[29.77,-95,14],[31.17,-132,4],[32.66,-182,-5],[34.52,-219,-11],[36.74,-222,-13],[38.48,-250,-9],[40.41,-252,-9],[42.52,-236,-8],[43.08,-237,-8]]
- }[room.id];
- // 相邻关键点之间使用带斜率限制的三次曲线，视线自然地先于拐角转动。
- let j=timed.findIndex(o=>o[0]>s);
- if(j<1)return timed.at(-1).slice(1);
- const value=k=>{
-   const first=timed[j-1],last=timed[j],D=last[0]-first[0],t=clamp((s-first[0])/D,0,1);
-   const slope=i=>(timed[i+1][k]-timed[i][k])/(timed[i+1][0]-timed[i][0]);
-   const tangent=i=>{if(!i||i===timed.length-1)return 0;let v=slope(i-1),w=slope(i);return v*w<=0?0:2*v*w/(v+w)};
-   return first[k]+(last[k]-first[k])*t*t*(3-2*t)+D*t*(1-t)*((1-t)*tangent(j-1)-t*tangent(j))
- };
- return [value(1),value(2)]
-}
-function venueSpeed(tr,s){
- if(tr.key==='street'||tr.key==='streetBack'){
-   let z=tr.sample(s)[1];
-   return 3.79-1.53*Math.max(...[470,447,305,208,74,1,-23,-151].map(v=>Math.exp(-(((z-v)/9.23)**2))))
- }
- if(!tr.venue)return tr.key==='class'&&s>50?1.5:2.72;
- let ramp=clamp(Math.min(s-tr.foot+2,tr.top+2-s)/2,0,1);
- let walking=2.33-.67*ramp;
- if(s>tr.top-1.25)walking=1.41;
- if(s>tr.length-3.1)walking=1.13;
- return walking
-}
-function approachVenue(r){
- if(!r)return;
- let tr=stairRoutes.find(t=>t.venue===r);
- if(tr)beginTrail(tr)
-}
-function exitVenue(r){
- towerClear();preparePlace(3);endGuide();
- let p=r.pos(r.door,-1.68);
- x=p.x;z=p.z;eye=1.63;yaw=r.heading+180;pitch=0;fov=91;focused=null;inspecting=null;
- select(nearestStation(x,z));dirty=true
-}
-function doorVisit(r,outside){
- if(!r?.loft)return false;
- if(outside||upper)exitVenue(r);
- else venueCabin(r);
- return true
-}
-function clubHash(hash){
- if(hash.get('scene')==='F10'){openPaper(hash.get('removed')!=='1');return}
- let key=hash.get('hall')||hash.get('activity')||hash.get('venue'),r=byShop.get(key);
- if(r?.loft){
-  if(hash.has('item')&&materialRefs[r.id]){openMaterial(r,Number(hash.get('item'))||0);return}
-  if(hash.has('venue'))placeDoor(r);else venueCabin(r,Number(hash.get('view'))||0);
-  if(hash.has('activity'))startActivity(r);
- }
-}
-function clubDetail(R){
- let r=upper||(R?.loft?R:null);
- if(!r&&focused&&venueInfo[focused.id])r=byShop.get(focused.id);
- if(!r?.loft)r=null;
- const locked=!!tour||!!activity;
- $('climb').hidden=locked||!r||!!upper;
- $('playInside').hidden=locked||!upper;
- $('loftView').hidden=locked||!upper;
- if(r&&upper){
-  const info=venueInfo[r.id],v=upper.loft,[u,t]=upper.local(x,z),climbing=onStairs(v,u,t);
-  $('closeup').hidden=true;$('door').hidden=locked;$('height').hidden=true;
-  $('door').textContent='回街上 E';
-  $('status').textContent=info.short+' · '+(climbing?'楼梯':info.level+' 楼')+' · 推测复原';
-  $('playInside').textContent=info.action;
-  if(upper.feb2010)$('status').textContent='飞跃 · 2010.02.04　报纸场景推测';
-  if(loaded===current)$('photo').textContent='02　附近街景 · 2013 年室外';
- }else if(r&&mode!==2&&!locked){$('climb').textContent='走上楼 ↑';$('door').textContent='到大厅 E';$('door').hidden=false}
- if(tour?.r?.venue||activity){$('door').hidden=true;$('height').hidden=true;$('closeup').hidden=true}
- if(upper||inShop?.loft)$('model').classList.add('indoors');else $('model').classList.remove('indoors')
-}
-
-// 拍摄位置只控制漫游相机。原图留在右栏，左侧始终由同一组三维几何实时绘制。
-// 异店照片只供比对器物，避免跨店照片与 2010 现场混淆。
-const materialRefs={};
+$('playInside').onclick=()=>startActivity(upper);
 
 
 
@@ -53742,8 +53619,6 @@ const materialRefs={};
 
 
 
-let compareItem=null;
-function usePlate(){}
 
 
 
@@ -53756,82 +53631,216 @@ function usePlate(){}
 
 
 
-function openMaterial(r,index=0){
- const options=materialRefs[r?.id];
- if(!options||!Number.isInteger(index)||!options[index])return;
- const [i,file,cap,link]=options[index];
- venueCabin(r,i);
- compareItem={id:r.id,index,i};
- usePlate(r.id+'-'+index,file,cap,link,venueInfo[r.id].sid[0]+i);
- $('nextItem').textContent='下一处参照 '+(index+1)+'/'+options.length;
- panel(1);paperUI();dirty=true
-}
-$('nextItem').onclick=()=>{if(compareItem&&upper)openMaterial(upper,(compareItem.index+1)%materialRefs[upper.id].length)};
-let reviewPaper=false;
-const reviewing=()=>!!(upper&&((reviewPaper&&upper.id==='L072')||compareItem?.id===upper.id)&&mode===1&&!activity);
-function paperUI(){
- const show=!!reviewing();
- if($('evidence').hidden===show){
-  $('evidence').hidden=!show;
-  document.body.classList.toggle('in2010',show);
-  resize()
- }
- $('review').hidden=!!activity||!!tour||!upper||!(upper.id==='L072'||materialRefs[upper.id]);
- const reviewLabel=show?'全屏走动':upper?.id==='L072'?'对照老照':'器物参照';if($('review').textContent!==reviewLabel)$('review').textContent=reviewLabel;
- const there=upper?.id==='L072'&&reviewPaper&&mode!==2;
- const modelBadge=$('model').querySelector('.badge');
- let badge=there?(upper.feb2010?'01　飞跃 · 2 月 4 日现场推测':'01　飞跃 · 移走机柜后的推测'):show&&compareItem?'01　'+venueInfo[upper.id].short+' · 推测布置':'01　立体街区';
- if(modelBadge.textContent!==badge)modelBadge.textContent=badge;
- const y=there?'2010 · 02':x>81&&x<204&&z>-24&&z<64?'校区推定':'2013 · 12';
- if($('year').textContent!==y)$('year').textContent=y;
- if(there&&!activity){
-  const txt=upper.feb2010?'看移走后':'看当天机柜';
-  if($('cabinet').textContent!==txt)$('cabinet').textContent=txt;
- }
- if(upper&&venueInfo[upper.id]){
-   const k=venueInfo[upper.id].sid[0]+(compareItem?.id===upper.id?compareItem.i:'');
-   const album=$('album');if(album.dataset.ref==='proof-'+k)return;
-   album.href='北街·三处室内考证.html#'+k;
-   album.textContent='室内考证 ↗';album.title='原片、出处和建模依据';
-   album.dataset.ref='proof-'+k
- }
-}
-function openPaper(visible=true){
- const r=byShop.get('L072');
- if(!r?.loft?.views[7])return;
- venueCabin(r,7,visible);
- reviewPaper=true;
- usePlate('F','图证/F-20100204.jpg','2010.02.04 · 疑为飞跃　／　《襄樊晚报》徐勇 摄','','F');
- panel(1);
- paperUI();dirty=true
-}
-$('restorePhoto').onclick=$('pressPhoto').onclick=()=>compareItem?openMaterial(upper,compareItem.index):openPaper(!!upper?.feb2010);
-$('review').onclick=()=>{
- if(reviewing()){panel(0);paperUI()}
- else if(reviewPaper||compareItem){panel(1);paperUI()}
- else if(materialRefs[upper?.id]){
-  const v=upper.loft.views,ref=materialRefs[upper.id];let j=0,min=Infinity;
-  for(let a=0;a<ref.length;a++){let i=ref[a][0],p=upper.pos(v[i][1],v[i][2]),d=Math.hypot(p.x-x,p.z-z);if(d<min){min=d;j=a}}
-  openMaterial(upper,j)
- }
- else openPaper(true)
-};
-$('cabinet').onclick=()=>{
- if(!reviewing()||compareItem)return;
- const r=upper,toggle=!r.feb2010;
- setFebruary(r,toggle);
- // 再放回机柜时，如玩家正站在它的位置，先复位到校准点。
- if(toggle&&upperHit(r,...r.local(x,z))){openPaper(true);return}
- streamRooms(x,z,true);dirty=true
-};
 
-$('climb').onclick=()=>{let r=targetRoom();approachVenue(r?.loft?r:byShop.get(focused?.id))};
-$('playInside').onclick=()=>{if(upper)startActivity(upper)};
-$('loftView').onclick=()=>{if(!upper)return;let v=upper.loft.views;
- let best=0,min=Infinity;for(let i=0;i<v.length;i++){let p=upper.pos(v[i][1],v[i][2]),d=Math.hypot(p.x-x,p.z-z);
- if(d<min){min=d;best=i}}
- venueCabin(upper,(best+1)%v.length)
-};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 function finishActivity(restore=true){
@@ -53842,10 +53851,11 @@ function finishActivity(restore=true){
  keys={};drag=null;resize();dirty=true;
 }
 function startActivity(r){
- if(!r?.loft)return;
- if(activity)finishActivity();
- if(upper!==r)venueCabin(r);
- if(atlas)toggleAtlas(false);panel(0);stop();closeList();keys={};drag=null;
+ if(!canPlay(r))return;
+ player.cancel();keys={};drag=null;
+
+
+
  let view=$('tableUI');view.replaceChildren();view.hidden=false;document.body.classList.add('playGame');resize();
  let a=activity={prev:{x,z,yaw,pitch,fov,eye},room:r};
  let button=(text,fn,cls='')=>{let el=add('button',text);el.className=cls;el.onclick=fn;return el};
@@ -54221,26 +54231,6 @@ function cueRoom(a,r,button,add){
 }
 
 
-function showVenues(){
- if(activity)finishActivity();
- stop();closeList();keys={};drag=null;
- const m=$('clubMenu');
- m.replaceChildren();
- const add=(p,tag,text,cls='')=>{let e=document.createElement(tag);e.textContent=text;e.className=cls;p.appendChild(e);return e};
- const btn=(p,word,cb,cls='')=>{let b=add(p,'button',word,cls);b.onclick=()=>{m.close();cb()}};
- const title=add(m,'div','','row');
-  add(title,'h2','网吧与球房');
- btn(title,'关闭 ×',()=>{});
-
-
- Object.keys(venueInfo).forEach((id,i)=>{
-  let info=venueInfo[id],r=byShop.get(id);
-  if(!r?.loft)return;
-  let el=add(m,'article',''),head=add(el,'div','','row');
-  add(head,'b',info.short);add(head,'small',info.place);
-  let bar=add(el,'div','','row');
-  btn(bar,'到门口',()=>placeDoor(r));btn(bar,'进店',()=>venueCabin(r));
-  btn(bar,info.action,()=>{venueCabin(r);startActivity(r)},'go')
 
 
 
@@ -54250,78 +54240,95 @@ function showVenues(){
 
 
 
- });
- if(!m.open)m.showModal();
-}
-$('clubsOpen').onclick=showVenues;
-$('clubMenu').onclick=e=>{if(e.target===$('clubMenu')){let r=e.target.getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}}
-
-// 地图与上层视图的点沿用实际门、墙和家具坐标。
-function markShops(g,at,w,h){
- g.save();
- let boxes=[];
- for(let id of ['W002','L072','W055']){
-   const r=byShop.get(id);if(!r?.loft)continue;
-   const p=r.pos(r.door,0),[u,v]=at(p.x,p.z);
-   if(u<5||u>w-5||v<4||v>h-5)continue;
-   let s=venueInfo[id].short;
-   g.font=(w>610?'bold 12px':'11px')+' sans-serif';
-   if(w<650)s=({'W002':'海洋','L072':'飞跃','W055':'新80'})[id];
-   const width=g.measureText(s).width+15,U=clamp(u,width/2+3,w-width/2-3),V=clamp(v+(v<h*.22||id==='L072'?1:-1)*(atlas?55:h>138?51:38),12,h-12);
-   if(boxes.some(([a,b])=>Math.abs(a-U)<width+4&&Math.abs(b-V)<21))continue;
-   boxes.push([U,V]);
-   g.strokeStyle='#83d8bd';g.lineWidth=1;
-   g.beginPath();g.moveTo(u,v);g.lineTo(U,V);g.stroke();g.fillStyle='#8dfbd6';
-   g.beginPath();g.arc(u,v,3,0,7);g.fill();
-   g.fillStyle='#113b38';g.beginPath();g.roundRect(U-width/2,V-10,width,20,4);g.fill();g.stroke();
-   g.fillStyle='#d6ffec';g.textAlign='center';g.textBaseline='middle';g.fillText(s,U,V);
-   marker.unshift({p:{ready:true,club:r},u:U,v:V,off:1,extent:width/2})
- }
- g.restore()
-}
-function loftMini(g,w,h){
- if(!upper||atlas||w<570||h<90)return;
- let q=upper.loft,room=upper,views=q.views;
- g.save();
- let A=Math.min(390,w*.38),B=h-10,X=6,Y=5;
- g.fillStyle='#11252af2';g.strokeStyle='#44676a';g.beginPath();g.roundRect(X,Y,A,B,6);g.fill();g.stroke();
- let [l,r,f,k]=q.bounds,D=Math.min((B-22)/(k-f),(A*.54-6)/(r-l));
- const view=(u,t)=>[X+A*.265+(u-(l+r)/2)*D,Y+B/2+((k+f)/2-t)*D];
- function fill(a,b,c,d,col,stroke){
-  let [x,z]=view(a,b);
-  g.fillStyle=col;g.fillRect(x,z,c*D,d*D);
-  if(stroke){g.strokeStyle=stroke;g.strokeRect(x,z,c*D,d*D)}
- }
- fill(l,k,r-l,k-f,'#385152','#94b2a8');
- for(let b of (room.feb2010?[...q.blocks,...q.febBlocks]:q.blocks)){
-   if(!Array.isArray(b))continue;
-   let [u,t,z,d]=b;
-   fill(u-z/2,t+d/2,z,d,'#192f34','#628180')
- }
- let [a,b,c,d]=q.stairs;
- fill(a,d,b-a,d-c,'#b99053');
- for(let k=c;k<d;k+=.53)fill(a,k,b-a,.07,'#61492d');
- for(let [i,[name,u,t]]of views.entries()){
-   let [x,z]=view(u,t);
-   const press=room.id==='L072'&&i===7;
-   g.fillStyle=press?'#ffcf80':'#94e6c8';g.beginPath();g.arc(x,z,press?3.4:2.6,0,7);g.fill();
-   marker.unshift({u:x,v:z,p:{ready:true,room,i}})
- }
- const [u,t]=room.local(x,z);
- const [px,py]=view(u,t);
- g.save();g.translate(px,py);g.rotate((yaw-room.heading)*rad-Math.PI/2);
- g.fillStyle='#ffde9c88';g.beginPath();g.moveTo(0,0);g.arc(0,0,19,-fov*rad/2,fov*rad/2);g.fill();
- g.fillStyle='#ff7f4a';g.strokeStyle='#fff';g.beginPath();g.arc(0,0,3.7,0,7);g.fill();g.stroke();g.restore();
- let x0=X+A*.54,y0=Y+Math.min(B*.21,27);
- g.textAlign='left';g.fillStyle='#f4d49c';g.font='bold 13px sans-serif';g.fillText(venueInfo[room.id].short,x0,y0);
- g.font='11px sans-serif';g.fillStyle='#eee';g.fillText(venueInfo[room.id].level+' 楼 · 模拟布置',x0,y0+19);
- g.fillStyle='#a8cdc7';g.fillText('绿点切换视角',x0,y0+39);if(B>120)g.fillText(room.id==='L072'?'黄点 · 2010 报纸':'黄条为楼梯',x0,y0+57);
- g.restore()
-}
 
 
-if($('startNorth'))$('startNorth').onclick=()=>beginTrail(trails.find(r=>r.key==='street'));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function drawTown(g){
   g.save();g.lineJoin='round';g.lineCap='round';
   function shape(poly,color,stroke='#597475'){
@@ -54351,189 +54358,210 @@ function drawTown(g){
 function paintMap(){
  const g=canvas.getContext('2d'),r=Math.min(2,devicePixelRatio),w=canvas.clientWidth,h=canvas.clientHeight;
  if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){canvas.width=w*r;canvas.height=h*r}
- g.setTransform(r,0,0,r,0,0);g.fillStyle='#334244';g.fillRect(0,0,w,h);marker=[];
- const follow=zoneAt(x,z)>=0||!!tour;
- const a=atlas?[...all,{x:-142,z:0}]:lists[group],bounds=(key,fn)=>fn(...a.map(p=>p[key])),xlo=bounds('x',Math.min),xhi=bounds('x',Math.max),zlo=bounds('z',Math.min),zhi=bounds('z',Math.max);
- const upright=atlas&&h>w*1.08;const zoom=upright?Math.min(h/(zhi-zlo+105),w/(xhi-xlo+46)):atlas?Math.min(w/(zhi-zlo+76),h/(xhi-xlo+69)):follow?Math.min(large?3.55:1.82,h/(large?46:85),w/136):large?Math.min(3.5,w/218,h/122):Math.min(w/(zhi-zlo+56),h/(xhi-xlo+54),3.2);
- const centX=!atlas&&(follow||large)?x:(xlo+xhi)/2,centZ=!atlas&&(follow||large)?z:(zlo+zhi)/2;
- let at=(x,z)=>upright?[w/2+(x-centX)*zoom,h/2+(z-centZ)*zoom]:[w/2+(centZ-z)*zoom,h/2+(x-centX)*zoom];
- g.save();
- g.translate(w/2,h/2);if(upright)g.transform(zoom,0,0,zoom,-centX*zoom,-centZ*zoom);else g.transform(0,zoom,-zoom,0,centZ*zoom,-centX*zoom);
+ if(!w||!h)return;
+ const upright=h>w,px=34,py=46;
+ const left=-150,right=226,north=-181,south=513;
+ const zoom=upright?Math.min((w-px)/(right-left),(h-py)/(south-north)):Math.min((w-px)/(south-north),(h-py)/(right-left));
+ const midX=(left+right)/2,midZ=(north+south)/2;
+ const at=(a,b)=>upright?[w/2+(a-midX)*zoom,h/2+(b-midZ)*zoom]:[w/2+(midZ-b)*zoom,h/2+(a-midX)*zoom];
+ g.setTransform(r,0,0,r,0,0);g.fillStyle='#203539';g.fillRect(0,0,w,h);
+ g.save();g.translate(w/2,h/2);if(!upright)g.rotate(Math.PI/2);g.scale(zoom,zoom);g.translate(-midX,-midZ);
  drawTown(g);g.restore();
+ g.fillStyle='#0e202b70';g.fillRect(0,0,w,h);
+ g.lineJoin=g.lineCap='round';
+ for(let k=lists.length-1;k>=0;k--){
+   g.beginPath();for(let p of lists[k])g.lineTo(...at(p.x,p.z));
+   g.strokeStyle='#12242bbd';g.lineWidth=k?4:7;g.stroke();
+   g.strokeStyle=k?'#8db2ae':'#e6be7e';g.lineWidth=k?1.8:3.5;g.stroke()
+ }
+ g.textAlign='center';g.textBaseline='middle';g.font='600 14px system-ui';
+ for(const [name,side,point] of [['小北门',-1,paths[0].points[0]],['昭明台',1,paths[0].points[109]]]){
+   const [a,b]=at(point.x,point.z);
+   const X=clamp(a-(upright?0:side*45),40,w-40),Y=clamp(b+(upright?side*28:-29),18,h-18);
+   g.fillStyle='#11262ee6';g.beginPath();g.roundRect(X-34,Y-14,68,28,9);g.fill();
+   g.fillStyle='#f6e5c4';g.fillText(name,X,Y+1)
+ }
 
 
 
- g.fillStyle='#0c161e61';g.fillRect(0,0,w,h);
- g.lineJoin='round';g.lineCap='round';
- for(let k of [...lists.keys()].sort((i,j)=>(i===group)-(j===group))){
-  let pts=lists[k];g.strokeStyle=k===group?'#ffd286':'#98e5de';g.lineWidth=k===group?2.5:1.7;
-  g.beginPath();for(let p of pts)g.lineTo(...at(p.x,p.z));g.stroke();
-  for(let p of pts){
-   let [u,v]=at(p.x,p.z);if(u<0||u>w||v<0||v>h)continue;marker.push({u,v,p});g.fillStyle=g.strokeStyle;g.beginPath();g.arc(u,v,k===group?2.55:1.95,0,6.284);g.fill();
-  }
- }
- function traceRoute(rows,color,width){
-  if(!rows.length)return;
-  g.beginPath();for(let p of rows)g.lineTo(...at(...p));g.strokeStyle=color;g.lineWidth=width;g.stroke()
- }
- if(atlas||follow||large){
-  g.save();
-  for(let r of west.polys){g.beginPath();for(let p of r)g.lineTo(...at(...p));g.closePath();g.strokeStyle='#ffeacc88';g.lineWidth=.8;g.stroke()}
-  g.setLineDash([4,3]);for(let r of trails.slice(0,3))traceRoute(r.rows,'#e8f4b7',1.8);
-  for(let r of trails)if(['backnorth','backsouth','arch','garden'].includes(r.key))traceRoute(r.rows,'#ffb192',1.65);
-  if(tour)traceRoute(tour.r.rows,'#ffb969',2.7);
-  g.restore();
-  if(!upright)for(let i=0;i<2;i++)for(let [j,q]of districtViews[i].entries()){
-   let [u,v]=at(q.x,q.z);
-   if(u<2||v<2||u>w-2||v>h-2)continue;
-   marker.push({p:{ready:true,q,i},u,v});g.fillStyle='#ffb76e';g.fillRect(u-2.75,v-2.75,5.5,5.5);
-   if(i===0?[2,3,5].includes(j):[4,6,7].includes(j)){
-    let name=([[2,'教室'],[3,'操场'],[5,'后场']].find(o=>o[0]===j&&i===0)||[[1,'院道'],[4,'主楼'],[6,'篮球场'],[7,'食堂']].find(o=>o[0]===j&&i===1))?.[1];
-    g.font='11px sans-serif';let L=g.measureText(name).width+10;
-    let Y=clamp(v+(j%2?16:-16),10,h-11);g.fillStyle='#172923e8';g.fillRect(u-L/2,Y-9,L,18);g.textAlign='center';g.fillStyle='#ffdfa0';g.fillText(name,u,Y+4);
-    marker.push({p:{ready:true,q,i},u,v:Y,off:1})
-   }
-  }
- }
- let last=-Infinity,last2=-Infinity;g.font='500 12px "PingFang SC",sans-serif';g.textAlign='center';
- if(!upright)for(let [j,name,off]of [[109,'昭明台',1],[100,'南段',-1],[81,'县街口',1],[62,'荆州古治',-1],[57,'新街',1],[43,'背巷门洞',-1],[32,'楚北津戍',1],[27,'三十三中',1],[22,'汇文旧院',-1],[16,'西巷子',-1],[0,'小北门',1]]){
-  let p=paths[0].points[j],[u,v]=at(p.x,p.z);if(u<-10||u>w+10||v<3||v>h-3)continue;
-  let W=g.measureText(name).width+14;
-  u=clamp(u,W/2,w-W/2);if((off===1?last:last2)>u-W/2-4)continue;
-  if(off===1)last=u+W/2;else last2=u+W/2;
-  v=clamp(v+off*26,11,h-11);g.fillStyle='#0e191ee9';g.fillRect(u-W/2,v-10,W,20);g.fillStyle='#fff1cc';g.fillText(name,u,v+4);
-  marker.push({u,v,p,off:1})
- }
- if(atlas){
-  if(w>610){
-   let occupied=[];
-   for(let [k,seq,off]of [[1,4,1],[2,2,1],[3,8,1],[4,13,1],[5,4,1],[6,4,-1],[7,3,-1],[8,10,1],[9,9,-1],[10,3,1],[11,3,1],[12,6,-1]]){
-    let p=paths[k].points[seq],[u,v]=at(p.x,p.z);let name=paths[k].name.replace(' · ',' '),width=g.measureText(name).width+14;
-    u=clamp(u,width/2+5,w-width/2-5);v+=off*24;
-    while(occupied.some(([a,b,c])=>Math.abs(a-u)<(c+width)*.5+3&&Math.abs(v-b)<23))v+=off*24;
-    v=clamp(v,13,h-15);occupied.push([u,v,width]);
-    g.fillStyle='#122723e6';g.fillRect(u-width/2,v-10,width,20);g.fillStyle='#b2fff5';g.fillText(name,u,v+4);
-    marker.push({u,v,p,off:1})
-   }
-  }
 
 
 
- }
- if(!upright)markShops(g,at,w,h);
- else {
-   g.font='600 13px system-ui';g.textAlign='center';g.textBaseline='middle';
-   for(let [j,word,off,dv] of [[0,'小北门',0,-24],[22,'汇文旧院',-1,-11],[27,'三十三中',1,8],[43,'背巷',1,0],[57,'新街',-1,0],[62,'荆州古治',1,0],[81,'县街口',-1,0],[109,'昭明台',0,22]]){
-     let p=paths[0].points[j],[u,v]=at(p.x,p.z),width=g.measureText(word).width+20;
-     let a=clamp(u+off*67,5+width/2,w-5-width/2),b=clamp(v+dv,21,h-21);
-     g.beginPath();g.moveTo(u,v);g.lineTo(a,b);g.lineWidth=1;g.strokeStyle='#f8cf87';g.stroke();
-     g.fillStyle='#13242b';g.beginPath();g.roundRect(a-width/2,b-14,width,28,7);g.fill();g.strokeStyle='#f8cf8766';g.stroke();
-     g.fillStyle='#ffe6b6';g.fillText(word,a,b);marker.unshift({p,u:a,v:b,extent:width/2+4,off:1})
-   }
-   g.textBaseline='alphabetic'
- }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  let [u,v]=at(x,z);g.save();g.translate(u,v);g.rotate(yaw*rad-(upright?Math.PI/2:0));g.fillStyle='#ffda867c';g.beginPath();g.moveTo(0,0);g.arc(0,0,29,-rad*fov/2,rad*fov/2);g.fill();
- g.fillStyle='#ff774b';g.strokeStyle='#fff';g.lineWidth=1.8;g.beginPath();g.moveTo(11,0);g.lineTo(-7,6.2);g.lineTo(-4,0);g.lineTo(-7,-6.2);g.closePath();g.fill();g.stroke();g.restore();loftMini(g,w,h)
+ g.fillStyle='#ff774b';g.strokeStyle='#fff';g.lineWidth=1.8;g.beginPath();g.moveTo(11,0);g.lineTo(-7,6.2);g.lineTo(-4,0);g.lineTo(-7,-6.2);g.closePath();g.fill();g.stroke();g.restore()
 }
-canvas.onclick=e=>{
- let t=canvas.getBoundingClientRect(),score=Infinity,pick;
- for(let {p,u,v,off,extent}of marker){let a=Math.abs(e.clientX-t.left-u),b=Math.abs(e.clientY-t.top-v),d=off&&a<(extent||24)&&b<15?0:p.club?Infinity:Math.hypot(a,b);
- if(d<score&&p.ready){score=d;pick=p}}
- if(score<22){if(pick.club){placeDoor(pick.club);return}if(pick.room){if(pick.room.id==='L072'&&pick.i===7)openPaper();else venueCabin(pick.room,pick.i);return}if(pick.q){jumpTo(pick.q,pick.i);return}if(atlas)toggleAtlas(false);stop();if(pick.kind!==group)advance(pick.kind,lists[pick.kind].indexOf(pick),true);else here(pick)}
-};
-function toggleAtlas(v){if(v)player.cancel();
- atlas=v;document.body.classList.toggle('fullmap',v);$('atlas').classList.toggle('on',v);$('atlas').textContent=v?'返回':'地图';stop();closeList();resize()
+function toggleAtlas(v){
+  if(v)player.cancel();
+  atlas=v;document.body.classList.toggle('fullmap',v);
+  resize();(v?$('atlas'):$('street')).focus({preventScroll:true})
 }
-$('atlas').onclick=()=>toggleAtlas(!atlas);
-for(let id of ['home','north','inspect','school','m0','m1','m2','zoom','play'])$(id).addEventListener('click',()=>{if(atlas)toggleAtlas(false)},true);
-$('zoom').onclick=()=>{large=!large;$('zoom').textContent=large?'路线全图':'放大地图';dirty=true};
-let drag;
-for(let el of [cv,$('street')]){
- el.onpointerdown=e=>{if(activity){activity.point?.(e,'down');return}landmark='';endGuide();el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch,e.pointerId]};
- el.onpointermove=e=>{if(activity){activity.point?.(e,'move');return}
- if(!drag||drag[4]!==e.pointerId)return;
- let m=fov/el.clientWidth;
- inspecting=null;yaw=drag[2]+(drag[0]-e.clientX)*m;pitch=clamp(drag[3]+(e.clientY-drag[1])*m,-74,79);dirty=true;focused=null
- };
- el.onpointerup=el.onpointercancel=e=>{if(activity)activity.point?.(e,'up');drag=null};
- el.onwheel=e=>{e.preventDefault();if(activity)return;if(tour?.r?.key==='portrait')endGuide();fov=clamp(fov+e.deltaY*.052,30,124);dirty=true};
- el.ondblclick=e=>{if(activity||upper)return;
- let v=el.getBoundingClientRect(),h=yaw+Math.atan((2*(e.clientX-v.left)/v.width-1)*Math.tan(fov*rad/2))/rad;
- let orig=yaw;yaw=h;let o=near();yaw=orig;if(o)goStore(o)
- }
+$('atlas').onclick=()=>toggleAtlas(false);
+for(const [name,phase] of [['pointerdown','down'],['pointermove','move'],['pointerup','up']]){
+ $('street').addEventListener(name,e=>activity?.point?.(e,phase))
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 addEventListener('keydown',e=>{
- if($('clubMenu')?.open)return;
+
  if(activity){if(e.key==='Escape'||e.key==='e'||e.key==='E'){e.preventDefault();finishActivity()}else if(activity.key)activity.key(e);return}
- if(e.key==='Escape'){player.cancel();endGuide();closeList();if(atlas)toggleAtlas(false)}
+ if(e.key==='Escape'){player.cancel();if(atlas)toggleAtlas(false);return}
  if(e.target.tagName==='INPUT'&&e.target.type==='search'||$('note').open||e.metaKey||e.ctrlKey)return;
  if(player.key(e)){e.preventDefault();return}
- if(e.code==='KeyP'&&!e.altKey){if(!e.repeat&&mode!==2&&!atlas&&streetCrowd?.visible)$('motion').click();e.preventDefault();return}
- if(e.code==='KeyE'&&(zoneAt(x,z)<0||inShop)){if(!e.repeat&&!atlas&&mode!==2)$('door').click();e.preventDefault();return}
- if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','Space','BracketLeft','BracketRight'].includes(e.code))return;
- if(/^(Key[WASD]|Arrow)/.test(e.code)){endGuide();landmark='';closePlaces()}
- e.preventDefault();keys[e.code]=true;
- if(e.code==='Space')$('snap').click();if(e.code==='BracketLeft')step(-1);if(e.code==='BracketRight')step(1)
+ if(e.code==='Space'){e.preventDefault();return}
+ if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight'].includes(e.code))return;
+ e.preventDefault();keys[e.code]=true
+
+
+
+
+
 });
 addEventListener('keyup',e=>keys[e.code]=false);addEventListener('blur',()=>keys={});
 let CW,CH;
 function resize(){
- let el=mode===2?cv:$('street'),w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);
- const cameraMatch=east?.schoolCameras?.[$('sPhoto')?.value];
- if(cameraMatch&&mode===0&&!player.active&&!$('photoRef').hidden&&!activity&&document.body.classList.contains('in33')){
-    const ratio=cameraMatch[6]/cameraMatch[7];w=Math.min(w,h*ratio);h=w/ratio;$('street').style.objectFit='contain'
- }
- else if(typeof reviewing==='function'&&reviewing()){h=w*(compareItem?840/1344:536/800);$('street').style.objectFit='contain'}
- else if(!$('historical').hidden){h=.7*w;$('street').style.objectFit='contain'}
- else $('street').style.objectFit='';
+ const el=$('street'),w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);
+
+
+
+
+
+
+
  CW=w;CH=h;renderer.setSize(w,h,false);
- cv.width=Math.floor(w*renderer.getPixelRatio());cv.height=Math.floor(h*renderer.getPixelRatio());dirty=true
+ dirty=true
 }
 addEventListener('resize',resize);new ResizeObserver(resize).observe(document.querySelector('main'));
-const series=new Map();
-for(const p of [...(DATA.schoolCams||[]),...(DATA.clubCams||[])]){
- const node=paths[p.k].points[p.i];
- if(!series.has(node.id))series.set(node.id,[]);
- series.get(node.id).push(p);
-}
-// 每个方向按拍摄点索引回到四向图；支路沿原始采集方向，不随列表倒序翻转。
-let exactFrame;
-const streetTangent=new Map(lanes.map(p=>[p.group+'-'+p.seq,p.a]));
-function albumAt(){
- const review=$('whole');
- if(review&&point){
-   const k=point.kind,i=point.seq,bearing=k?(streetTangent.get(k+'-'+i)??0):0;
-   const u=((Math.round((yaw-(point.da||0)-bearing)/90)%4)+4)%4;
-   const still=exactFrame&&point.id===exactFrame.p&&Math.abs(yaw-exactFrame.y)<.01&&Math.abs(pitch-exactFrame.t)<.01&&Math.abs(fov-exactFrame.f)<.01&&Math.hypot(x-point.x,z-point.z)<.01;
-   const scene=still?exactFrame.key:k?'K'+k+'_'+i+'FRBL'[u]:String(i)+'UENW'[u];
-   if(review.dataset.key!==scene){
-    review.dataset.key=scene;review.href='北街·全街逐段对照.html'+(scene?'#'+scene:'');
-    review.title=scene?'对照相邻机位的原景、原模型和新版':'查看整条北街的三栏对照';
-   }
- }
- let picks=series.get(current),view=null,score=Infinity;
- if(picks)for(let p of picks){
-  let delta=Math.abs(((yaw-(point.da||0)-p.yaw+5400+180)%360)-180);
-  let e=delta+.51*Math.abs(pitch-(point.dp||0)-p.pitch)+.061*Math.abs(fov-p.fov);
-  if(e<score){score=e;view=p}
- }
- if(upper&&venueInfo[upper.id])return;
- let club=upper||(tour?.r?.venue);
- const isClub=!!club||!!(view&&DATA.clubCams?.includes(view)),id=club?venueInfo[club.id].sid:view?.id||'';
- if($('album').dataset.ref!==id){
-   $('album').dataset.ref=id;
-   $('album').href=(isClub?'北街·海洋飞跃与撞球帮.html':'三十三中·2013同机位精修.html')+(id?'#'+id:'');
-   $('album').title=view?'同一机位 · '+view.name:'查看学校周围的原照与模型';
-   $('album').textContent=id?id+' 对照 ↗':'校巷对照 ↗'
- }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function draw(){
- insidePlace();
- if(typeof paperUI==='function')paperUI();
+
+
  if(activity?.update)activity.update();
  if(activity&&player.active)player.suspend();
- albumAt();
+
  let tx=Math.tan(fov*rad/2),ty=tx*CH/CW;
  if(mode!==2&&!atlas){
  camera.aspect=CW/CH;camera.fov=2*Math.atan(ty)/rad;camera.updateProjectionMatrix();
@@ -54545,288 +54573,298 @@ function draw(){
  else{camera.position.set(x,(activity?.height??eye)+floor,z);camera.rotation.y=-yaw*rad;camera.rotation.x=pitch*rad;}
  lightAt(x,z);optics.render()
  }
- if(mode!==0&&!atlas&&(loaded===current||quick===current))paint(tx,ty);
- if(!player.active||atlas)paintMap();
- $('compass').textContent=['北','东北','东','东南','南','西南','西','西北'][(Math.round((yaw-30)/45)%8+8)%8]+' '+lead((Math.round(yaw-30)%360+360)%360,3)+'°';
- let dz=Math.hypot(x-point.x,z-point.z),o=focused||near();
- $('status').textContent=dz>.15?'距漫游点 '+dz.toFixed(1)+' m':(focused?title(o):label(point)+'　·　'+(group?'支路':'主街')+' '+lead(seq+1,3));
- const R=targetRoom();
- $('closeup').hidden=!R||!!inShop;
- $('door').hidden=!R;$('door').textContent=inShop?'出店  E':'进店  E';
- $('door').title=R?.name||'';$('height').textContent=eye>2?'人眼高度':'街景高度';
- $('height').hidden=!!inShop;
- if(inShop)$('status').textContent=(inShop.name==='?'?'商铺':inShop.name)+' · 室内推测';
- else if(R&&eye<2)$('status').textContent=R.name==='?'?'商铺':R.name;
- let zone=zoneAt(x,z);
- if(!inShop&&(zone>=0||landmark&&mode===0)){
-  $('status').textContent=(landmark||groups[zone])+(zone>=0?' · 推测复原':'');
-  if(zone>=0){$('door').hidden=$('closeup').hidden=true;$('height').hidden=true}
- }
- $('loadingZone').hidden=!(zone===1&&!west.ready());
- if(quick===current&&loaded!==current)$('photo').textContent='02　腾讯街景小样　'+(badSource?'高清原片未读到':'高清载入中');
- else if(loaded===current)$('photo').textContent=zone>=0?'02　附近街道原景 · 无校园内街景':'02　腾讯街景　2013.12.'+current.slice(12,14);
- $('pos').textContent='机位 '+point.id.slice(-7)+'　·　水平视角 '+Math.round(fov)+'°';
- clubDetail(R);
- if(player.active&&!activity){
-   if(R&&!inShop&&!$('door').hidden&&R.name&&R.name!=='?')$('door').textContent='进入 '+R.name+(matchMedia('(pointer:coarse)').matches?'':'  E');
-   if(matchMedia('(pointer:coarse)').matches&&!$('door').hidden)$('door').textContent=$('door').textContent.replace(/\s+E$/,'');player.locationLabel();player.interactions()
- }
- if(!$('historical').hidden){
-   $('status').textContent='2013 模型 · 估计 2010 年拍摄方向';
-   $('album').dataset.ref='B17';$('album').href='北街·海洋飞跃与撞球帮.html#past';$('album').textContent='跨年对照 ↗';$('album').title='B17 与县街口';
- }
- $('focus').textContent=o?title(o):label(point);$('focus').disabled=!o
-}
-// 同一个走路控制器。停靠点用地面坐标，未指定的朝向由前后段切线给出。
-const insidePaths=()=>{
- const front=[
-  [80.1,-1.45,'readgate',90,5],[84.92,-1.45,'approach',90,4],[88.7,-1.26,'lanein',89,2],
-  [95.17,-.887,'stepsWest',86,4],[100.27,-.558,null,110,1],
-  [103.222,.471,'corner',166,2],[103.64,3.725,null,213,3],[103.589,5.668,'counter',264,0,1.35],
-  [101.366,5.686,null,274,-6,1.61],[103.39,5.75,null,218,-2],
-  [104.163,7.092,'downlane',179,-6],[104.17,11.2,null,119,-4],[106.52,12.472,'park',93,0],
-  [113.99,14.088,'garden',109,3],[118.169,15.91,null,131,-7],[120.594,17.285,'onto',180,-12,1.06],
-  [120.582,21.525,'sidewalk',171,-11],[120.483,23.792,null,146,-16],
-  [120.449,26.819,'washsteps',183,-5],[120.507,29.317,null,181,-8],
-  [120.473,31.619,null,197,1,1.1],[121.962,33.931,'washsteps',213,2],[123.324,35.279,null,196,0],
-  [123.517,38.298,'washlane',222,-6],[124.792,40.477,'washtaps',267,-6,1.5]
- ];
- const named=(pts,marks)=>pts.map(([a,b],i)=>[a,b,...(marks[i]||[])]);
- const ring=east.atriumRoute;
- const study=named(east.studyRoute,{
-   0:['learnOut',6,9],1:['learnWindow',-50,3],2:['learnWalk',-24,0],4:['learnFront',72,-5,1.1],
-   5:[null,97,-6],6:['learnRoom',-83,-4,1.69],7:['learnWalk',137,-1],8:[null,88,-1],9:[null,40,-1],10:[null,88,-1],
-   11:['learnStair',8,11,.68],12:['landing',-38,1],13:[null,-166,12],14:[null,-167,4],15:[null,-101,-1],
-   16:['upperWalk',-72,0],17:[null,1,4],18:['upperRoom',-82,-5,1.74],19:[null,178,-4],
-   20:['upperWalk',-103,-2],21:['upperView',-139,-12,1.76]});
- const field=[[87.671,-1.32,'lanein',87,2],[98.75,-.86,null,86,4],
-    [108.875,2.68,'through',95,4],[115.94,4.25,'blue',89,8],[121.35,5.25,'trees',114,0],
-    [130.67,6.28,'park',94,2],[141.63,8.04,'trees',99,2],[150.21,9.418,'trees',127,1],
-    [155.61,9.702,'radio',88,3],[161.92,11.435,null,43,2],[165.08,12.298,'radio',5,1,1.38],
-    [164.27,14.578,null,-55,1],[164.15,19.83,'turn',-60,6],[162.34,27.2,'wing',-26,13],
-    [161.36,37.79,'wing',5,10,1.57],[156.1,39.01,'D02',-27,8],[151.837,39.64,'turn',-43,10,1.38],
-    [143.16,34.671,'washcourt',-100,6],[144.53,37.516,'track',-199,3],[150.56,37.927,null,86,2,1.6]];
- // 红跑道时期的黄黑护栏只在相邻两树之间留通道。
- if(!window.eastEarly){
-   field[9]=[163.311,12.187,'radio',16,1,1.38];
-   field[10]=[163.217,14.578,null,-55,1]
- }
- return [front,ring,study,field]
-};
-let iw33=null,iwPause=false;
-function insidePlace(){
- if(!document.body.classList.contains('in33'))return;
- let name=landmark||'院内散步';
- const layer=schoolY>=3.55?'二楼':schoolY>.55?'楼梯':'一楼';
- if(x<79)name='北街 · 牌坊与后巷';
- else if(x<88.2)name='三十三中 · 内门';
- else if(x>104.34&&x<144.8&&-z+.15724*Math.max(x-125.4,0)>1.72&&z> -23.5&&(x<=125.45||schoolY>2)&&(x<=115.72||-z+.15724*Math.max(x-125.4,0)<=10.54)){
-    let f=[.21,3.68,7.41,11.14,14.87],b=[2.72,5.545,9.275,13.005],onStair=x>=112.86&&x<115.68&&z>=-8.6,
-        i=f.findIndex(v=>Math.abs(schoolY-v)<.15),j=b.findIndex(v=>Math.abs(schoolY-v)<.04),
-        lev=i>=0?'一二三四五'[i]+'楼':j>=0?'一二三四'[j]+'楼半':'楼梯',
-        n=-z+.15724*Math.max(0,x-125.4),type=n>10.42&&x<115.72?'天井':onStair&&schoolY>.39?'蓝窗':n>8.6?(x>115.52&&i>0?'半露天外廊':'走廊'):x>=115.88?'教室':x<112.86&&i===1?'会议室':i>0?'楼梯口':'门厅';
-    name='综合楼 · '+type+' · '+lev;
- }
- else if(x>175.37&&x<198&&z<9&&z> -4&&schoolY>=.20)name='教学楼 · '+layer;
- else if(x>98.3&&x<104.33&&z>1.45&&z<9.05)name='右转 · 小卖部（推定）';
- else if(x>115.2&&x<128.92&&z>30.1&&z<48.5)name='操场西南 · 红檐厕所';
- else if(x>119.42&&x<121.32&&z>18.05&&z<29.98&&schoolY>.16)name='侧道 · 平台高 '+Math.round(100*(schoolY-.122))+' cm（估）';
- else if(x>117.3&&x<125.6&&z>15.99&&z<29.994)name='平台下 · 跑道边';
- else if(x<106.61&&z<10)name='校门内 · 柏油院道';
- else if(x>155.31&&x<175.6&&z>1&&z<13.07)name='教学楼 · 主席台前';
- else if(z>10&&z<54&&x>120)name='操场';
- else if(x<122.8&&z>5)name='树下 · 停车带';
- else if(x>144.8&&z<15.2)name='教学楼前';
- else if(x<144.8)name='综合楼前';
- $('where33').textContent=name;
- if(!$('planPair').hidden)drawInsideMaps();
-}
-function halt33(label='自行走动'){
- iw33=null;iwPause=false;$('sRun').dataset.active=0;$('sRun').textContent='▶ 走一遍';
- $('status33').textContent=label;if(!label)$('progress33').style.width='0';
- dirty=true
-}
-window.halt33=halt33;
-function setRoute(i,go=true){
- halt33('');
- const a=insidePaths()[i],pt=a[0];
- player.off();endGuide();preparePlace(0);panel(0);
- window.eastSchoolOpen=true;
- document.body.classList.add('in33');$('sWorld').textContent='整个北街';$('sLine').selectedIndex=i;
- x=pt[0];z=pt[1];schoolY=east.floorAt(x,z,0);eye=1.607;
- select(nearestStation(x,z));fov=83;yaw=pt[3]??0;pitch=pt[4]??0;landmark='';
- iw33={i,a,idx:0,distance:0,fromYaw:yaw,fromPitch:pitch,wait:0,stage:0,total:0};
- for(let k=1;k<a.length;k++)iw33.total+=Math.hypot(a[k][0]-a[k-1][0],a[k][1]-a[k-1][1]);
- window.reviewPose(pt[2],false);
- iwPause=!go;syncWalk33();resize();dirty=true;
-}
-function syncWalk33(){
- const u=iw33;if(!u)return;
- $('sRun').textContent=iwPause?(u.idx||u.distance?'▶ 继续':'▶ 走一遍'):'Ⅱ 暂停';
- $('sRun').dataset.active=iwPause?0:1;
- $('status33').textContent=(iwPause?(u.distance?'暂停 · ':'起点 · '):'步行 · ')+Math.round(u.distance)+' / '+Math.round(u.total)+' m';
- $('progress33').style.width=(100*u.distance/u.total)+'%';
-}
-window.go33=setRoute;
-window.run33=i=>{if(!iw33||iw33.i!==i)setRoute(i);else{iwPause=!iwPause;syncWalk33()}};
-function insideTourTick(dt){
- let w=iw33;if(!w||iwPause)return;
- if(player.active||mode!==0||atlas||activity||tour){halt33('');return}
- const a=w.a,i=w.idx,q=a[i],r=a[i+1];
- if(!r){$('progress33').style.width='100%';halt33('已到终点 · 可接着走');return}
- const delta=(from,to)=>((to-from+5400+180)%360)-180;
- const smooth=u=>u*u*(3-2*u);
- const heading=(j)=>Math.atan2(a[j+1][0]-a[j][0],a[j][1]-a[j+1][1])/rad;
- const headingTo=heading(i);
- let look=r[3]??(a[i+2]?headingTo+delta(headingTo,heading(i+1))*.46:headingTo);
- const vAngle=r[4]??0;
- let wait=q[5]??0;
- if(w.wait<wait){w.wait+=dt;return}
- const u=Math.hypot(r[0]-q[0],r[1]-q[1]);
- const speed=schoolY>.49?1.46:(w.i===1||w.i===2?1.68:w.i===3?2.97:2.11);
- const duration=Math.max(.35,u/speed,Math.abs(delta(w.fromYaw,look))/83,Math.abs(w.fromPitch-vAngle)/45);
- let p=w.stage,pp=Math.min(1,p+dt/duration),v=smooth(pp);
- const steps=Math.max(1,Math.ceil(u*(pp-p)/.038));
- for(let k=1;k<=steps;k++){
-   const f=p+(pp-p)*k/steps;
-   if(!venueStep(q[0]+(r[0]-q[0])*f,q[1]+(r[1]-q[1])*f)){
-     halt33('前面有障碍 · 可改为手动行走');return
-   }
- }
- w.stage=pp;w.distance+=u*(pp-p);
- yaw=w.fromYaw+delta(w.fromYaw,look)*v;pitch=w.fromPitch+(vAngle-w.fromPitch)*v;
- if(pp>=1){
-   w.idx++;w.fromYaw=yaw;w.fromPitch=pitch;w.wait=0;w.stage=0;
-   if(r[2]&&$('sPhoto').value!==r[2])window.reviewPose(r[2],false);
- }
- dirty=true;syncWalk33()
-}
-for(const t of ['pointerdown','wheel'])$('street').addEventListener(t,()=>{if(iw33)halt33()},{capture:true,passive:true});
-addEventListener('keydown',e=>{
- if(e.target?.tagName==='SELECT'||!document.body.classList.contains('in33'))return;
- if(iw33&&/^(Arrow|Key[WASDV]|Escape)/.test(e.code))halt33();
- if(!player.active&&e.code==='Space'&&e.target?.tagName!=='BUTTON'){
-    e.stopImmediatePropagation();e.preventDefault();if(!e.repeat)window.run33($('sLine').selectedIndex)
- }
-},true);
-addEventListener('hashchange',()=>halt33(''),true);
+ if(atlas){paintMap();return}
+ $('loadingZone').hidden=!(zoneAt(x,z)===1&&!west.ready());
+ $('model').classList.toggle('indoors',!!upper||!!inShop?.loft);
+ const door=player.busy?null:threshold(inShop);
+ $('door').hidden=!door;
+ if(door)$('door').textContent=(door.out?'出门':'进门')+(matchMedia('(pointer:coarse)').matches?'':'  E');
+ const ready=canPlay(upper);
+ $('playInside').hidden=!ready;
+ if(ready)$('playInside').textContent=(upper.loft.table?'打一局':'上机')+(matchMedia('(pointer:coarse)').matches?'':'  E');
+ if(player.active&&!activity)player.interactions()
 
-// 两张图共用同一组米制坐标。建筑轮廓直接取模型实际多边形，不能另画一份。
-const yardImage=new Image();
-yardImage.onload=()=>dirty=true;
 
-const schoolPins=[
- ['approach','内门',-12,-14],['counter','小卖部',-17,18],['atriumRail','天井',-17,-12,110.32,-14.12],['blueMid','蓝窗梯',-14,14,114.27,-2.43],['blueRoom','教室',18,-13,126,-5.55],
- ['park','车列',0,-9,113.14,8.12],['flag','旗台',3,10,153.34,13.36],
- ['sidewalk','台地',-22,.1],['washsteps','厕所',-16,14,118.5,39.5],['radio','广播室',11,-9,165.65,4.43],
- ['learnRoom','教学楼',-4,-14],['learnStair','楼梯',18,11],['track','操场',0,1,158,29.83]
-];
-function drawInsideMaps(){
- const footprint=east.plan33;
- if(!footprint)return;
- for(let id of ['plan33','aerial33']){
-   const el=$(id),w=el.clientWidth,h=el.clientHeight;if(!w||!h)continue;
-   const ctx=el.getContext('2d'),r=Math.min(2,devicePixelRatio);
-   if(el.width!==Math.round(w*r)||el.height!==Math.round(h*r)){el.width=Math.round(w*r);el.height=Math.round(h*r)}
-   const dz=Math.min(w/150,h/87),originX=w*.5-dz*131,originZ=h*.5-dz*17.5;
-   const pt=(a,b)=>[originX+dz*a,originZ+dz*b];
-   ctx.setTransform(r,0,0,r,0,0);ctx.lineJoin='round';ctx.lineCap='round';
-   const poly=(arr,col,stroke='',width=1,close=true)=>{
-     ctx.beginPath();for(let a of arr)ctx.lineTo(...pt(a[0],a[1]));
-     if(close)ctx.closePath();if(col){ctx.fillStyle=col;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
-   };
-   const rect=(a,b,W,H,col,s)=>poly([[a,b],[a+W,b],[a+W,b+H],[a,b+H]],col,s);
-   ctx.fillStyle='#1b2c27';ctx.fillRect(0,0,w,h);
-   if(id==='aerial33'&&yardImage.naturalWidth){
-     ctx.drawImage(yardImage,...pt(57,-26),148*dz,87*dz);rect(57,-26,148,87,'#10161132');
-   }else{
-     rect(57,-26,148,87,'#c9c2ac');
-     ctx.save();ctx.beginPath();ctx.rect(...pt(57,-26),148*dz,87*dz);ctx.clip();
-     rect(57,-26,9,87,'#908974');rect(77,-26,4,87,'#ac9e86');
-     for(let i=0;i<2;i++)for(let j=0;j<6;j++)rect(i?65:68,-24+j*14,9,12,'#ad9f88','#c2b9a4');
-     for(let b of footprint.buildings){
-       let use=b.kind==='school'||b.id==='C04';
-       poly(b.poly,use?'#846953':b.kind==='service'?'#9d937e':'#b0a898','#f7efd2',.69)
-     }
-     rect(107.27,-17.42,6.14,6.459,'#d1c4a6','#faf1dd');
-     rect(112.86,-7.18,2.82,5.46,'#6a9eb3','#c8e3ea');
-     rect(115.95,35.6,5.4,10,'#b34a4f','#f9b8aa');rect(97.86,3.04,3.09,5.39,'#a54e31');
-     rect(119.5,18.14,1.614,11.68,'#766a5e');rect(121.16,19,.64,9.3,'#66793b');
-     const F=footprint.field;
-     ctx.save();ctx.translate(...pt(F.x,F.z));ctx.rotate(F.angle);
-     ctx.beginPath();ctx.roundRect(-F.length*dz/2,-F.width*dz/2,F.length*dz,F.width*dz,F.width*dz/2);ctx.fillStyle=window.eastEarly?'#a59e88':'#984e3e';ctx.fill();
-     for(let j of [.24,1.2,2.15]){ctx.beginPath();ctx.roundRect((-F.length/2+j)*dz,(-F.width/2+j)*dz,(F.length-2*j)*dz,(F.width-2*j)*dz,(F.width/2-j)*dz);ctx.strokeStyle='#f4e9cd';ctx.lineWidth=.52;ctx.stroke()}
-     if(!window.eastEarly){ctx.fillStyle='#526d44';ctx.fillRect(-24*dz,-12*dz,48*dz,24*dz)}
-     ctx.restore();
-     for(let [u,v] of footprint.trees){ctx.beginPath();ctx.arc(...pt(u,v),1.173*dz,0,Math.PI*2);ctx.fillStyle='#567049';ctx.fill()}
-     ctx.restore()
-   }
-   const route=iw33?.a||insidePaths()[$('sLine').selectedIndex];
-   poly(route,null,'#2c261cbb',3.7,false);poly(route,null,'#ffda83',1.74,false);
-   const hit=[];
-   const marks=schoolPins.map(([k,t,dx,dy,b,c])=>{const q=east.schoolCameras[k];let [u,v]=pt(b??q[0],c??q[1]);return {k,t,dx,dy,u,v}});
-   const sm=dz<2.28;
-   for(let {k,t,dx,dy,u,v} of marks){
-     if(sm&&!['counter','atriumRail','washsteps','learnRoom','track','approach'].includes(k))continue;
-     let tx=u+dx*(sm?.62:1),ty=Math.max(8,Math.min(h-8,v+dy));
-     ctx.font=(sm?'10':'11')+'px "PingFang SC",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-     let len=ctx.measureText(t).width+7;
-     if(w<306&&t==='内门')continue;
-     ctx.strokeStyle='#fff8dc';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(tx,ty);ctx.stroke();
-     ctx.fillStyle='#fef2be';ctx.beginPath();ctx.arc(u,v,2.2,0,Math.PI*2);ctx.fill();
-     ctx.fillStyle='#0f2725db';ctx.beginPath();ctx.roundRect(tx-len*.5,ty-7,len,14,3);ctx.fill();
-     ctx.fillStyle='#fff4d8';ctx.fillText(t,tx,ty+.5);hit.push([tx,ty,len,k])
-   }
-   el.hits=hit;
-   let [cx,cy]=pt(x,z);
-   ctx.save();ctx.translate(cx,cy);ctx.rotate(yaw*rad-pi2inside);
-   let half=fov*rad*.5;
-   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,Math.max(22,12*dz),-half,half);ctx.closePath();
-   ctx.fillStyle='#59f3ea5e';ctx.fill();ctx.strokeStyle='#cefff4';ctx.lineWidth=1;ctx.stroke();
-   ctx.fillStyle='#163832';ctx.beginPath();ctx.arc(0,0,6.5,0,6.3);ctx.fill();
-   ctx.fillStyle='#65ffe8';ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-4,4.7);ctx.lineTo(-2,0);ctx.lineTo(-4,-4.7);ctx.fill();ctx.restore();
-   ctx.font='10px system-ui';ctx.fillStyle='#d0dcd1';ctx.textAlign='right';ctx.fillText('10 m',w-10,h-20);ctx.fillRect(w-10*dz-10,h-11,10*dz,2)
- }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
-const pi2inside=Math.PI*.5;
-for(const key of ['plan33','aerial33']){
- const a=$(key);a.onclick=e=>{
-  const {left,top}=a.getBoundingClientRect(),m=a.hits?.find(([u,v,l])=>Math.abs(e.clientX-left-u)<l/2+3&&Math.abs(e.clientY-top-v)<11);if(m)window.jump33(m[3]==='flag'?'trees':m[3])
- }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function tick(t){
  requestAnimationFrame(tick);
  let dt=Math.min(.07,(t-frame)/1000);frame=t;
- if(playing&&waiting===current)photograph(point,true);
- if(playing&&t-clock>1950&&(loaded===current||quick===current)){
- if(seq>=lists[group].length-1)stop();else{advance(group,seq+1);clock=t}
- }
- tourFrame(dt);
- insideTourTick(dt);
+
+
+
+
+
+
  if(activity?.frame)activity.frame(dt);
  if(player.active)player.move(dt,t);
- else{
- let turn=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);
- let front=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
- let right=(keys.KeyD?1:0)-(keys.KeyA?1:0);
- if(turn||front||right){if(!$('historical').hidden){$('historical').hidden=true;panel(0)}endGuide();landmark='';closePlaces()}
- if(turn){inspecting=null;yaw+=turn*dt*84;dirty=true;focused=null}
- if(front||right){
- stop();focused=null;inspecting=null;
- const step=dt*(inShop?1.56:keys.ShiftLeft||keys.ShiftRight?7:3.1)/Math.hypot(front,right),co=Math.cos(yaw*rad),si=Math.sin(yaw*rad);
- let dx=(si*front+co*right)*step,dz=(-co*front+si*right)*step;
- for(let i=0;i<4;i++){venueStep(x+dx/4,z);venueStep(x,z+dz/4)}
- if(eye>2&&!$('holdEye').checked)eye=1.63;
- let best=point,dist=Math.hypot(point.x-x,point.z-z);
- for(let p of all){let d=Math.hypot(p.x-x,p.z-z);if(d+.28<dist){best=p;dist=d}}
- select(best);dirty=true
- }
- }
- // 光看街道时仅重画三维窗。原景、卫星和说明保持不动。
- const traffic=tour?.r?.key!=='portrait'&&!crowdPause&&streetCrowd?.visible&&crowdClock?.setTime&&!document.hidden&&
-   (!window.test||window.test.live)&&!atlas&&mode!==2&&!activity&&!upper&&!inShop&&!tour?.paused&&
-   !$('note').open&&!$('clubMenu')?.open&&$('historical').hidden;
+ const traffic=!crowdPause&&streetCrowd?.visible&&crowdClock?.setTime&&!document.hidden&&
+   !atlas&&!activity&&!upper&&!inShop&&!$('note').open;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  const animate=traffic&&(dirty||t-streetFrame>=32);
  if(animate)crowdClock.setTime(crowdClock.seconds()+Math.min(.105,Math.max(0,(t-streetFrame)/1000)));
  if(!traffic||animate)streetFrame=t;
@@ -54834,16 +54872,16 @@ function tick(t){
  if(document.getElementById('loadingStreet')){window.streetStep();document.getElementById('loadingStreet').remove()}
  else if(animate&&crowdClock.nearCount){crowdClock.focus(x,z);optics.render()}
 }
-// 旧照只作为相机参照。相机一旦移动就继续漫游，场景和房屋完全沿用 2013 年几何。
-function showCorner(){
- const r=byShop.get('L072'),p=paths[0].points[83];
- if(!r?.loft)return;
- preparePlace(3);panel(1);here(p,23.73,14.03,35.31);
- x=72.39;z=318.50;eye=1.65;
- $('historical').hidden=false;resize();focused=indexRows.find(s=>s.id==='L072');
- streamRooms(x,z,true);dirty=true
-}
-$('return13').onclick=()=>{placeDoor(byShop.get('L072'))};
+
+
+
+
+
+
+
+
+
+
 
 // 街坊是为北街创作的虚构人物。编号只映射到场景的角色序号，和照片中的人无关。
 // 对话只使用传入的个人存档和在场信息。这里不负责界面、按键和保存。
@@ -55260,7 +55298,8 @@ function buildStreetPlay(){
    const face=atan2(px-car.x,car.z-pz),D=hypot(px-car.x,pz-car.z);
    const offsets=[0,.36,-.36,.73,-.73,1.27,-1.27,pi/2,-pi/2];
    function pick(a,b,orient,n=5){
-     if(!onPavement(a,b))return;
+     if(hypot(a-px,b-pz)>1.75||!onPavement(a,b))return;
+     for(let k=1;k<8;k++)if(blocked(px+(a-px)*k/8,pz+(b-pz)*k/8))return;
      for(let ad of orient){
        if(!freeAt(a,b,ad))continue;
        for(let h of [ad,ad+pi]){
@@ -55421,7 +55460,7 @@ function buildStreetPlay(){
    function push(o,bike){
      if(abs(o.x-x)>3||abs(o.z-z)>3)return;
      const dx=o.x-x,dz=o.z-z,r=hypot(dx,dz);
-     if(r>(bike?2.43:2.6)||r<.15)return;
+     if(r>(bike?1.74:2.6)||r<.15)return;
      const dot=(dx*sin(yaw*rad)-dz*cos(yaw*rad))/r;
      if(dot<-.28&&r>1.38||!freeSight(o))return;
      const value=r*.64+(1-dot)*1.48-(bike ? .085 : 0)-(o.id===2 ? .24 : 0);
@@ -55437,10 +55476,10 @@ function buildStreetPlay(){
    const hidden=paused()||conversation||inShop||upper||activity;
    hudKey.hidden=true;$('hHint').hidden=true;
    if(hidden){target=null;return}
-   if(current){$('door').hidden=$('climb').hidden=true;return}
+   if(current){$('door').hidden=true;return}
    const t=performance.now(),before=target;
    focusList=findTargets();
-   const door=$('door').hidden?null:targetRoom();
+   const door=$('door').hidden?null:threshold()?.shop;
    if(door&&focusList.length){
      const d=door.pos(door.door,0),v=dist(d);
      const lateral=abs((d.x-x)*cos(yaw*rad)+(d.z-z)*sin(yaw*rad));
@@ -55465,9 +55504,9 @@ function buildStreetPlay(){
      return
    }
    $('door').hidden=true;
-   if(!target.door)$('climb').hidden=true;
+
    const {obj,bike}=target;
-   const text=target.door?'进入'+(obj.name&&obj.name!=='?'?obj.name.slice(0,12):'店铺'):bike?'骑'+obj.name:'和'+profile(obj).name+'聊天';
+   const text=target.door?'进门':bike?'骑'+obj.name:'和'+profile(obj).name+'聊天';
    remind(text);hudKey.hidden=false;
    $('hNext').hidden=focusList.length<2;
    $('hUse').classList.toggle('cycling',bike);
@@ -55534,9 +55573,10 @@ function buildStreetPlay(){
  function use(){
    if(!active||paused()||activity)return;
    if(current){dismount();return}
+   if(canPlay(upper)){startActivity(upper);return}
    if(target&&!inShop){
      const p=target.obj;
-     if(target.door){visit(p);return}
+     if(target.door){useDoor(p);return}
      if(dist(p)<=2.78&&freeSight(p)){
        if(target.bike)mount(p);else if(p.visible)openTalk(p);
        return
@@ -55547,7 +55587,7 @@ function buildStreetPlay(){
  function journal(){
    cancel();const list=$('meetList');list.replaceChildren();
    const records=Object.values(saved.people).sort((a,b)=>b.last-a.last);
-   $('meetNote').textContent=(records.length?'认识了 '+records.length+' 位街坊。点名字看最近的对话。':'走近街坊按 E 聊天，第一位可以去三十三中牌坊前找。')+(persistent?' 记忆留在当前浏览器。':' 本次关闭后记录会丢失。');
+   $('meetNote').textContent=(records.length?'认识了 '+records.length+' 位街坊。点名字看最近的对话。':'和街坊聊过天，就能在这里翻看对话。')+(persistent?' 记忆留在当前浏览器。':' 本次关闭后记录会丢失。');
    for(const person of records){
      const row=document.createElement('details'),title=document.createElement('summary');
      const b=document.createElement('b'),role=document.createElement('span'),count=document.createElement('small');
@@ -55646,7 +55686,7 @@ function buildStreetPlay(){
 
 
  const play=buildStreetPlay();
- const paused=()=>play.modal||atlas||!$('choose').hidden||!$('shops').hidden||menuOpen()||$('note').open||$('clubMenu').open||sleeping||document.hidden;
+ const paused=()=>play.modal||atlas||menuOpen()||$('note').open||sleeping||document.hidden;
  function tip(how,ms=4200){
    $('hHow').textContent=how;tipUntil=performance.now()+ms;clearTip=false;$('hInfo').classList.remove('quiet')
  }
@@ -55655,7 +55695,7 @@ function buildStreetPlay(){
    freeMouse=false;
  }
  function zero(){
-   keys={};pad=null;runId=null;look=null;stickX=stickY=0;turnBack=false;
+   keys={};passage=null;pad=null;runId=null;look=null;stickX=stickY=0;turnBack=false;
    vx=vz=speed=0;stick.classList.remove('active');run.classList.remove('active');
    knob.style.transform='none';drag=null
  }
@@ -55668,18 +55708,18 @@ function buildStreetPlay(){
    if(!active)return;
    play.leave();active=false;release();zero();menu(false);hero.root.visible=false;
    document.body.classList.remove('tp');hud.hidden=true;
-   $('heroKey').setAttribute('aria-pressed','false');$('m0').classList.toggle('on',mode===0);
+
    fov=oldFOV;pitch=oldPitch;eye=1.63;
    sun.shadow.needsUpdate=true;dirty=true;resize()
  }
  function on(){
    if(active||activity||!crowdClock?.createHero)return;
    if(atlas)toggleAtlas(false);
-   stop();closeList();panel(0);zero();
+   zero();
    if(!hero){hero=crowdClock.createHero();scene.add(hero.root)}
    active=true;hero.root.visible=true;play.enter();
    hud.hidden=false;document.body.classList.add('tp');
-   $('heroKey').setAttribute('aria-pressed','true');$('m0').classList.remove('on');
+
    oldFOV=clamp(fov,62,98);oldPitch=clamp(pitch,-16,14);
    teleport=true;eye=1.63;focused=inspecting=null;landmark='';exactFrame=null;
    $('hInfo').classList.add('quiet');clearTip=true;
@@ -55806,7 +55846,13 @@ function buildStreetPlay(){
    }
    if(play.riding){play.ride(dt,right,front,sprint);return}
    const top=inShop?(upper?2.05:1.7):sprint?5.1:2.12;
-   const s=sin(yaw*rad),c=cos(yaw*rad),tx=(front*s+right*c)*top,tz=(right*s-front*c)*top;
+   const s=sin(yaw*rad),c=cos(yaw*rad);
+   let tx=(front*s+right*c)*top,tz=(right*s-front*c)*top;
+   if(passage){
+     const dx=passage.x-x,dz=passage.z-z,d=hypot(dx,dz);
+     if(right||front||d<.085||(passage.remaining-=dt)<=0)passage=null;
+     else{const rate=min(1.57,d*7)/d;tx=dx*rate;tz=dz*rate}
+   }
    const gain=1-Math.exp(-dt*(right||front?16:28));
    vx+=(tx-vx)*gain;vz+=(tz-vz)*gain;
    if(hypot(vx,vz)<.036)vx=vz=0;
@@ -55927,26 +55973,26 @@ function buildStreetPlay(){
    g.beginPath();g.arc(nx,ny,20,0,Math.PI*2);g.fillStyle='#11242a';g.fill();
    g.textAlign='center';g.font='bold 24px system-ui';g.fillStyle='#ffda94';g.fillText('N',nx,ny+9)
  }
- function locationLabel(){
-   let zone=zoneAt(x,z),text;
-   if(inShop)text=inShop.name&&inShop.name!=='?'?inShop.name:'店内';
-   else if(zone>=0)text=groups[zone];
-   else if(x>71&&x<85&&abs(z)<17)text='牌坊后巷';
-   else if(group&&abs(x-X(z))>5.9)text=label(point);
-   else if(abs(z)<10)text='三十三中';
-   else if(z> -39&&z< -16)text='汇文旧院';
-   else text=streetLabel(z);
-   if($('hSpot').textContent!==text)$('hSpot').textContent=text
- }
- function toggle(){active?off():on()}
+
+
+
+
+
+
+
+
+
+
+
+
  function cancel(){
    if(!active)return;
    play.still();zero();menu(false);release()
  }
  function key(e){
-  if(e.code==='KeyV'&&!e.altKey)return true
+
   if(!active)return false;
-  if(e.code==='Escape'){closePlaces();return true}
+  if(e.code==='Escape')return true;
   if(e.code==='KeyQ'&&!atlas){if(!e.repeat)center();return true}
   if(e.code==='KeyM'){if(!e.repeat){cancel();toggleAtlas(!atlas)}return true}
   if(!paused()){
@@ -55959,36 +56005,29 @@ function buildStreetPlay(){
   if(paused()&&/^(Key[WASDE]|Arrow|Shift|Space)/.test(e.code))return true;
   return false
  }
- $('heroKey').onclick=toggle;$('hView').onclick=off;$('hCenter').onclick=center;
+ $('hCenter').onclick=center;
  $('hMenu').onclick=()=>menu(!menuOpen());$('hMap').onclick=()=>{cancel();toggleAtlas(true)};
- $('hHelp').onclick=()=>{cancel();$('about').click()};
- for(let b of $('hItems').querySelectorAll('[data-target]'))b.onclick=()=>{cancel();$(b.dataset.target).click()};
- for(let b of $('hItems').querySelectorAll('[data-station]'))b.onclick=()=>{
-   const n=+b.dataset.station;cancel();
-   here(paths[0].points[n],({2:0,22:-90,27:90,108:0})[n],0,86)
- };
+ $('hHelp').onclick=()=>{cancel();$('note').showModal()};
+
+
+
+
+
  window.addEventListener('blur',()=>{sleeping=true;cancel()});window.addEventListener('focus',()=>{sleeping=false});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()});
- return {get active(){return active},on,off,key,cancel,move,cameraPose,locationLabel,
+ return {get active(){return active},on,off,key,cancel,move,cameraPose,get busy(){return paused()||play.riding||!!activity},
     interactions:play.ui,
-    jump(){if(active){play.reset();teleport=true;zero()}},
+
     suspend(){if(active&&hero.root.visible){cancel();hero.root.visible=false;sun.shadow.needsUpdate=true}},
     inspect(){return{...play.inspect(),active,x,z,heading,tilt,yaw,arm,desired,odometer,speed,blockedCamera,opacity:hero?.root.children[0].material.opacity,locked:lock(),padConnected}}
  }
 })();
 
 
-function followLink(){
- player.off();
- if(atlas)toggleAtlas(false);
- towerClear();stop();closeList();keys={};inspecting=null;
- let hash=new URLSearchParams(location.hash.slice(1)||'hero=1'),start=all.find(p=>p.id===hash.get('id'));
- exactFrame=null;
- const follow=!!crowdClock?.createHero;
- if(follow)panel(0);
- if(hash.has('id'))$('holdEye').checked=true;
-if(hash.has('shop')&&indexRows.find(o=>o.id===hash.get('shop')))goStore(indexRows.find(o=>o.id===hash.get('shop')));
-else if(start)photoAim(start,+hash.get('yaw')||0,clamp(Number(hash.get('pitch')??3),-74,79),clamp(Number(hash.get('fov')??85),30,124));
-else photoAim(paths[0].points[27],87,5,86);
+const spawn=paths[0].points[27];
+winterLight(spawn);
+if(streetCrowd&&spawn.id?.startsWith('240410061312'))streetCrowd.userData.dec14=spawn.id.slice(12,14)==='14';
+select(spawn);x=spawn.x;z=spawn.z;yaw=87;pitch=5;fov=86;
+player.on();
 
 
 
@@ -55997,38 +56036,49 @@ else photoAim(paths[0].points[27],87,5,86);
 
 
 
-if($('clubMenu').open&&!hash.has('venues'))$('clubMenu').close();
-if(start&&hash.get('poi')&&venueInfo[hash.get('poi')])focused=indexRows.find(o=>o.id===hash.get('poi'));
-if(hash.has('venues'))showVenues();
 
 
-window.eastSchoolOpen=hash.has('snap')||!hash.toString()||hash.has('walk33');
-if(!window.eastSchoolOpen&&document.body.classList.contains('in33')){document.body.classList.remove('in33');$('sWorld').textContent='返回校内';resize()}
-if(follow)player.on();
 
-if(hash.has('place')){const [g,i]=hash.get('place').split('-').map(Number);if(g>=0&&g<4&&Number.isInteger(i))jumpTo(districtViews[g]?.[i],g)}
-const snapID=hash.get('snap')||(!hash.toString()?'blueSecond':'');
-if(snapID && Object.hasOwn(east.schoolCameras||{},snapID)){
- const [px,pz,h,a,t,f,w,l,name]=east.schoolCameras[snapID];
- jumpTo({x:px,z:pz,yaw:a,pitch:t,name,floor:east.schoolCameras[snapID][9]||0},0);
- eye=h;fov=f;landmark=name;dirty=true;
- if(($('photoRef').hidden&&new URLSearchParams(location.search).get('compare')!=='1')&&['D02','wing','washfront','radio','washtaps','washdrill','blue','turn'].includes(snapID)){
-    if(snapID==='washfront')pitch=-2;
-    if(snapID==='radio'||snapID==='washtaps')pitch=-1;
-    fov=Math.min(102,Math.max(f,(snapID==='D02'?77:82)))
- }
- window.reviewPose?.(snapID);
-}
-const visitID=hash.get('room')||hash.get('close'),entry=byShop.get(visitID);
-if(entry?.use==='shop'){
- let label=indexRows.find(q=>q.id===entry.id);
- if(label)goStore(label);
- else select(all.reduce((best,q)=>Math.hypot(q.x-entry.px,q.z-entry.pz)<Math.hypot(best.x-entry.px,best.z-entry.pz)?q:best));
- if(hash.has('room'))visit(entry);else upClose(entry)
-}
-}
-addEventListener('hashchange',followLink);
-followLink();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

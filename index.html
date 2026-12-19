@@ -406,6 +406,7 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
 #loadingStreet progress::-webkit-progress-value{background:#f4d49b;transition:width .17s}
 #loadingStreet progress::-moz-progress-bar{background:#f4d49b}
 #loadingStreet small{letter-spacing:.075em;line-height:1.65}
+#streetProgress:not([hidden]) + #streetTip{display:none}
 #wxError{max-width:min(85vw,330px);font-size:14px;line-height:1.75;color:#c2d3ce}
 #retryBoot{margin:17px auto 0;padding:9px 24px;min-height:44px;color:#14282d;background:#f7dca5;border:0;border-radius:24px}
 </style></head>
@@ -502,7 +503,7 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
   'use strict';
   var doc=document, id=function(k){return doc.getElementById(k)};
   var shell=id('loadingStreet'),tip=id('streetTip'),bar=id('streetProgress'),help=id('wxError'),advice=id('wxAdvice'),retry=id('retryBoot');
-  var cfg={"engine":"walk-398d053ef8.js","packs":[{"file":"lane-660e1c69e8.bin","bytes":861183},{"file":"lane-75daf2ab10.bin","bytes":845405},{"file":"lane-6ade39e9bf.bin","bytes":845346},{"file":"lane-637d98993e.bin","bytes":845606}]}, local=location.protocol==='file:', ua=navigator.userAgent||'';
+  var cfg={"engine":"walk-0d443c79b5.js","packs":[{"file":"lane-660e1c69e8.bin","bytes":861183},{"file":"lane-75daf2ab10.bin","bytes":845405},{"file":"lane-6ade39e9bf.bin","bytes":845346},{"file":"lane-637d98993e.bin","bytes":845606}]}, local=location.protocol==='file:', ua=navigator.userAgent||'';
   var phone=window.streetLight=/iPhone|iPad|iPod|Android|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua))||(window.matchMedia&&matchMedia('(pointer:coarse),(max-width:650px),(max-height:470px)').matches);
   var wx=/MicroMessenger/i.test(ua), apple=/iPhone|iPad|iPod|Macintosh/.test(ua);
   var parts=window.streetParts={}, last=Date.now(),finished=false,failed=false,mark=0,requests=[], readyEngine=false, loaded=[],packSize=0, active=0,retries=0;

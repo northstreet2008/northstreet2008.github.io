@@ -326,6 +326,38 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
  #hMoto{bottom:calc(max(var(--hg),env(safe-area-inset-bottom)) + 64px)}
  body.tp #roomBar{bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 302px)}
 }
+#streetLetter{--paper:#fff8e8;box-sizing:border-box;width:min(430px,92vw);max-width:none;max-height:90vh;max-height:var(--letter-height,90vh);overflow:auto;max-height:min(90dvh,var(--letter-height,90dvh));margin:auto;background:#12272cf7;color:var(--paper);border:1px solid #d8be8b79;border-radius:18px;padding:19px 22px 21px;box-shadow:0 16px 60px #09131673;overscroll-behavior:contain;line-height:1.5}
+#streetLetter:not([open]){display:none}
+#letterMask{position:fixed;inset:0;background:#08161b78;z-index:100000;touch-action:none}
+#streetLetter.fallback[open]{display:block;position:fixed;inset:0;z-index:100001;height:fit-content}
+#streetLetter::backdrop{background:#08161b78}
+#streetLetter [hidden]{display:none!important}
+#streetLetter #letterHead,#letterWhere,#letterActions{display:flex;align-items:center;gap:9px}
+#streetLetter #letterHead{margin:0 0 5px;padding:0;background:none;border:0;height:auto;justify-content:space-between}
+#streetLetter h2{font:600 23px/1.4 "Songti SC",STSong,serif;color:var(--paper);letter-spacing:.06em}
+#streetLetter button{min-height:43px;padding:0 16px;border-radius:10px;box-shadow:none;font-size:15px;font-weight:500;line-height:1.4;cursor:pointer;letter-spacing:.03em}
+#streetLetter button:focus-visible,#streetLetter textarea:focus-visible{outline:2px solid #dcb879;outline-offset:2px}
+#streetLetter #letterClose,#streetLetter #letterHere{background:none;border:0;color:#d2dbd8}
+#streetLetter #letterClose{width:43px;font-size:26px;padding:0;margin:-6px -9px -6px 0}
+#letterWhere{color:#f6cd8e;min-height:27px;margin-bottom:13px;font-size:15px}
+#letterWhere svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;flex-shrink:0}
+#letterWhere strong{font-weight:500;overflow-wrap:anywhere}
+#streetLetter #letterHere{margin-left:auto;min-height:31px;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:0 1px;flex:none}
+#letterPaper{padding:12px 14px 8px;border-radius:10px;background:var(--paper);color:#253738}
+#streetLetter textarea{display:block;box-sizing:border-box;width:100%;background:var(--paper);border:0;color:#223734;resize:none;line-height:1.7;font-size:16px;font-family:inherit;padding:0;user-select:text;-webkit-user-select:text;touch-action:auto}
+#streetLetter textarea::placeholder{color:#73776f;opacity:1}
+#streetLetter #letterMessage{outline:none;background:repeating-linear-gradient(transparent 0 26.2px,#273b3717 26.2px 27.2px)}
+#letterPaper:focus-within{box-shadow:0 0 0 2px #efc685}
+#letterCount{display:block;text-align:right;font-size:12px;color:#677572;font-variant-numeric:tabular-nums}
+#letterHint,#letterStatus{font-size:13px;line-height:1.6;margin:12px 0;color:#c0d1cf}
+#letterStatus{margin:12px 0 0;color:#ffe0a5}
+#letterStatus:empty{display:none}
+#letterActions{margin-top:14px}
+#letterActions button{flex:1;background:#1c383f;border:1px solid #c9dec94d;color:var(--paper);font-size:15px}
+#letterActions button.primary{background:#f2cf99;color:#152e30;font-weight:600;border-color:#f2cf99}
+#letterActions button:disabled{opacity:.52;cursor:default}
+#streetLetter #letterFallback{margin-top:8px;border-radius:8px;font-size:16px;padding:8px}
+@media(max-height:465px){#streetLetter{padding:12px 17px;max-height:var(--letter-height,96vh);max-height:min(96dvh,var(--letter-height,96dvh))}#streetLetter h2{font-size:19px}#letterMessage{height:55px}#letterHint,#letterActions,#letterWhere{margin:6px 0}#letterPaper{padding:7px 12px}#letterCount{line-height:1.1}}
 </style><style>
 #loadingStreet{padding:24px;line-height:1.6}
 #loadingStreet progress{height:6px;appearance:none;-webkit-appearance:none;background:#5d706f;border-radius:4px;overflow:hidden}
@@ -347,6 +379,7 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
  </div>
  <div id="hItems" hidden>
   <button id="hJournal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v18"/><circle cx="13" cy="9" r="2.3"/><path d="M9.7 15q.3-2.7 3.3-2.7t3.3 2.7"/></svg>遇见的人</button>
+  <button id="hFeedback"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>给北街留言</button>
   <button id="hHelp"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 1 1 4 2.6c-.9.45-1.2.9-1.2 2M12 17h.01"/></svg>怎么玩</button>
  </div>
  <button id="hPad" type="button" aria-label="方向摇杆，按住拖动行走" title="拖动摇杆移动">
@@ -388,12 +421,36 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
 <p class="desktopOnly">WASD 行走，鼠标转向，Shift 跑步。M 看地图，Q 回正。</p>
 <p>走近路人或车子，<span class="touchOnly">点提示</span><span class="desktopOnly">按 E </span>就能互动。<span class="desktopOnly">骑车时按空格刹车，按 E 下车。</span>沿楼梯可以走到楼上。</p>
 <small>街景参考腾讯地图 SOSO 街景及历史影像，场景含推测。人物与故事为虚构，对话只保存在这台设备上。</small></dialog>
+<dialog id="streetLetter" aria-labelledby="letterTitle">
+  <form id="letterForm" autocomplete="off">
+    <div id="letterHead">
+      <h2 id="letterTitle">给北街留言</h2>
+      <button type="button" id="letterClose" aria-label="关闭留言">×</button>
+    </div>
+    <div id="letterWhere">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+      <strong id="letterPlace"></strong>
+      <button type="button" id="letterHere" hidden>改为此处</button>
+    </div>
+    <div id="letterPaper">
+      <textarea id="letterMessage" aria-label="留言内容" rows="4" maxlength="500" placeholder="你记得这里以前是什么样？哪家店、哪条巷子，或者游戏里遇到的问题，都可以写下来。"></textarea>
+      <span id="letterCount">0 / 500</span>
+    </div>
+    <p id="letterHint"></p>
+    <div id="letterActions">
+      <button type="button" id="letterCopy">复制留言</button>
+      <button type="submit" id="letterSend" hidden>发给作者</button>
+    </div>
+    <p id="letterStatus" role="status" aria-live="polite"></p>
+    <textarea id="letterFallback" aria-label="长按全选并复制" readonly hidden rows="3"></textarea>
+  </form>
+</dialog>
 <script>
 (function(){
   'use strict';
   var doc=document, id=function(k){return doc.getElementById(k)};
   var shell=id('loadingStreet'),tip=id('streetTip'),bar=id('streetProgress'),help=id('wxError'),advice=id('wxAdvice'),retry=id('retryBoot');
-  var cfg={"engine":"walk-c4e89de84f.js","packs":[{"file":"lane-660e1c69e8.bin","bytes":861183},{"file":"lane-75daf2ab10.bin","bytes":845405},{"file":"lane-6ade39e9bf.bin","bytes":845346},{"file":"lane-637d98993e.bin","bytes":845606}]}, local=location.protocol==='file:', ua=navigator.userAgent||'';
+  var cfg={"engine":"walk-cdfc8b48f0.js","packs":[{"file":"lane-660e1c69e8.bin","bytes":861183},{"file":"lane-75daf2ab10.bin","bytes":845405},{"file":"lane-6ade39e9bf.bin","bytes":845346},{"file":"lane-637d98993e.bin","bytes":845606}]}, local=location.protocol==='file:', ua=navigator.userAgent||'';
   var phone=window.streetLight=/iPhone|iPad|iPod|Android|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua))||(window.matchMedia&&matchMedia('(pointer:coarse),(max-width:650px),(max-height:470px)').matches);
   var wx=/MicroMessenger/i.test(ua), apple=/iPhone|iPad|iPod|Macintosh/.test(ua);
   var parts=window.streetParts={}, last=Date.now(),finished=false,failed=false,mark=0,requests=[], readyEngine=false, loaded=[],packSize=0, active=0,retries=0;

@@ -352,12 +352,53 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
 #letterHint,#letterStatus{font-size:13px;line-height:1.6;margin:12px 0;color:#c0d1cf}
 #letterStatus{margin:12px 0 0;color:#ffe0a5}
 #letterStatus:empty{display:none}
+#letterAttachment{display:flex;align-items:center;gap:5px;margin-top:12px;border-radius:11px;border:1px dashed #e4c4907a;background:#fce1a009}
+#letterAttachment.attached{border:1px solid #ecce9959;background:#203b3e}
+#streetLetter #letterChoose,#streetLetter #letterRemove{background:none;border:none;color:#f9d69f;text-align:left}
+#streetLetter #letterChoose{min-width:0;flex:1;display:flex;align-items:center;gap:12px;justify-content:flex-start;padding:10px 12px;min-height:60px}
+#streetLetter #letterRemove{flex:none;padding:0 11px;font-size:14px;color:#f4e2cb}
+#letterChoose:disabled,#letterRemove:disabled{opacity:.6;cursor:default}
+#letterIcon{display:flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:8px;background:#ffcb831a}
+#letterIcon svg{height:23px;width:23px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#letterThumb{width:65px;height:51px;object-fit:contain;background:#0e2026;border-radius:5px;flex:none}
+#letterFileTitle{font-weight:600}
+#letterFileInfo{display:block;min-width:0}
+#letterFileDetails,#letterOptional{font-size:12px;color:#c0d2cf;font-weight:400;letter-spacing:0}
+#letterFileDetails{display:block;margin-top:3px;line-height:1.5}
+#letterOptional{margin-left:9px;color:#f4e6cd}
+#letterHint{font-size:13px}
+#streetLetter #letterPaper textarea{min-height:54px}
+#streetLetter #letterActions button{padding:0 6px}
+@media(max-width:355px){#streetLetter{padding:14px}#streetLetter #letterChoose{gap:8px;padding:8px}#letterThumb{width:50px;height:45px}#letterAttachment{gap:0}}
+@media(max-height:555px){#streetLetter #letterMessage{height:55px}#streetLetter #letterChoose{padding:5px 9px;min-height:46px}#letterThumb{height:41px;width:50px}#letterAttachment{margin-top:6px}#letterIcon{width:32px;height:32px}#letterFileDetails{margin:0}#letterPaper{position:relative}#letterCount{position:absolute;bottom:4px;right:8px}#streetLetter #letterPaper textarea{padding-right:48px}}
 #letterActions{margin-top:14px}
 #letterActions button{flex:1;background:#1c383f;border:1px solid #c9dec94d;color:var(--paper);font-size:15px}
 #letterActions button.primary{background:#f2cf99;color:#152e30;font-weight:600;border-color:#f2cf99}
 #letterActions button:disabled{opacity:.52;cursor:default}
 #streetLetter #letterFallback{margin-top:8px;border-radius:8px;font-size:16px;padding:8px}
 @media(max-height:465px){#streetLetter{padding:12px 17px;max-height:var(--letter-height,96vh);max-height:min(96dvh,var(--letter-height,96dvh))}#streetLetter h2{font-size:19px}#letterMessage{height:55px}#letterHint,#letterActions,#letterWhere{margin:6px 0}#letterPaper{padding:7px 12px}#letterCount{line-height:1.1}}
+#heroHud #hLetterQuick{height:44px;min-width:86px;gap:7px;padding:0 16px 0 14px;background:#f6d29a;color:#142d30;border:1px solid #fff0cc;box-shadow:0 1px 0 #4a341f36,0 3px 12px #08171e4d;font-size:15px;letter-spacing:.05em;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#heroHud #hLetterQuick svg{height:19px;width:19px;stroke-width:1.8}
+#heroHud #hLetterQuick:hover{background:#ffe0ab}
+#heroHud #hLetterQuick:active{background:#ebbc78}
+#heroHud #hLetterQuick:focus-visible{outline:2px solid #fff3cd;outline-offset:3px}
+#heroHud #hNav{z-index:4}
+@media(max-height:430px) and (max-width:740px){#heroHud #hInfo{max-width:calc(100vw - 252px);left:calc(50% - 38px)}}
+@media(min-width:540px) and (max-height:420px){
+ #streetLetter{width:min(610px,94vw);padding:12px 16px}
+ #letterForm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 12px}
+ #letterForm>*{grid-column:1/-1;min-width:0}
+ #streetLetter #letterHead,#letterWhere,#letterHint,#letterActions,#letterAttachment,#letterStatus{margin:0}
+ #letterForm #letterPaper{grid-column:1}
+ #letterForm #letterPaper:has(+#letterAttachment[hidden]){grid-column:1/-1}
+ #letterForm #letterAttachment{grid-column:2}
+ #streetLetter #letterChoose{gap:8px;padding:7px 9px}
+ #streetLetter #letterRemove{padding:0 9px;font-size:13px}
+ #letterThumb{width:46px;height:42px}
+ #letterFileDetails{font-size:11px}
+ #letterHint{line-height:1.45}
+ #letterActions button{min-height:43px}
+}
 </style><style>
 #loadingStreet{padding:24px;line-height:1.6}
 #loadingStreet progress{height:6px;appearance:none;-webkit-appearance:none;background:#5d706f;border-radius:4px;overflow:hidden}
@@ -375,6 +416,7 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
   <button id="hMap" title="查看地图 · M" aria-label="查看地图"><canvas id="hRadar" width="256" height="256"></canvas></button>
  </div>
  <div id="hNav">
+  <button type="button" id="hLetterQuick" aria-haspopup="dialog" aria-controls="streetLetter" title="给北街留言"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h11M19 12v5a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2"/><path d="m10 11 8.6-8.6a1.5 1.5 0 0 1 2.1 0l.9.9a1.5 1.5 0 0 1 0 2.1L13 14l-4 1zM17.5 3.5l3 3"/></svg>留言</button>
   <button id="hMenu" title="菜单" aria-label="菜单" aria-controls="hItems" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
  </div>
  <div id="hItems" hidden>
@@ -422,7 +464,7 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
 <p>走近路人或车子，<span class="touchOnly">点提示</span><span class="desktopOnly">按 E </span>就能互动。<span class="desktopOnly">骑车时按空格刹车，按 E 下车。</span>沿楼梯可以走到楼上。</p>
 <small>街景参考腾讯地图 SOSO 街景及历史影像，场景含推测。人物与故事为虚构，对话只保存在这台设备上。</small></dialog>
 <dialog id="streetLetter" aria-labelledby="letterTitle">
-  <form id="letterForm" autocomplete="off">
+  <form id="letterForm" enctype="multipart/form-data" autocomplete="off">
     <div id="letterHead">
       <h2 id="letterTitle">给北街留言</h2>
       <button type="button" id="letterClose" aria-label="关闭留言">×</button>
@@ -433,8 +475,18 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
       <button type="button" id="letterHere" hidden>改为此处</button>
     </div>
     <div id="letterPaper">
-      <textarea id="letterMessage" aria-label="留言内容" rows="4" maxlength="500" placeholder="你记得这里以前是什么样？哪家店、哪条巷子，或者游戏里遇到的问题，都可以写下来。"></textarea>
+      <textarea id="letterMessage" aria-label="留言内容" rows="3" maxlength="500" placeholder="你记得这里以前是什么样？"></textarea>
       <span id="letterCount">0 / 500</span>
+    </div>
+    <div id="letterAttachment" hidden>
+      <input name="_honey" type="text" autocomplete="off" tabindex="-1" hidden>
+      <input id="letterPhoto" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" aria-label="选择一张老照片" hidden>
+      <button type="button" id="letterChoose" aria-label="添加老照片（选填）">
+        <span id="letterIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2v-9M2 17l5-5 5 5 3-3 6 6M19 2v6m-3-3h6"/><circle cx="10.5" cy="8.5" r="1.5"/></svg></span>
+        <img id="letterThumb" alt="待发送的照片" hidden>
+        <span id="letterFileInfo"><span id="letterFileTitle">添加老照片</span><span id="letterOptional">选填</span><small id="letterFileDetails">一张就好，也可以只写留言</small></span>
+      </button>
+      <button type="button" id="letterRemove" aria-label="移除照片" hidden>移除</button>
     </div>
     <p id="letterHint"></p>
     <div id="letterActions">
@@ -450,7 +502,7 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
   'use strict';
   var doc=document, id=function(k){return doc.getElementById(k)};
   var shell=id('loadingStreet'),tip=id('streetTip'),bar=id('streetProgress'),help=id('wxError'),advice=id('wxAdvice'),retry=id('retryBoot');
-  var cfg={"engine":"walk-cdfc8b48f0.js","packs":[{"file":"lane-660e1c69e8.bin","bytes":861183},{"file":"lane-75daf2ab10.bin","bytes":845405},{"file":"lane-6ade39e9bf.bin","bytes":845346},{"file":"lane-637d98993e.bin","bytes":845606}]}, local=location.protocol==='file:', ua=navigator.userAgent||'';
+  var cfg={"engine":"walk-398d053ef8.js","packs":[{"file":"lane-660e1c69e8.bin","bytes":861183},{"file":"lane-75daf2ab10.bin","bytes":845405},{"file":"lane-6ade39e9bf.bin","bytes":845346},{"file":"lane-637d98993e.bin","bytes":845606}]}, local=location.protocol==='file:', ua=navigator.userAgent||'';
   var phone=window.streetLight=/iPhone|iPad|iPod|Android|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua))||(window.matchMedia&&matchMedia('(pointer:coarse),(max-width:650px),(max-height:470px)').matches);
   var wx=/MicroMessenger/i.test(ua), apple=/iPhone|iPad|iPod|Macintosh/.test(ua);
   var parts=window.streetParts={}, last=Date.now(),finished=false,failed=false,mark=0,requests=[], readyEngine=false, loaded=[],packSize=0, active=0,retries=0;

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>北街往事</title><meta name="game-version" content="0.3.1"><meta name="theme-color" content="#13242a"><meta name="description" content="从昭明台走到小北门，在襄阳北街逛逛。">
+<title>北街往事</title><meta name="game-version" content="0.4.0"><meta name="theme-color" content="#13242a"><meta name="description" content="从昭明台走到小北门，在襄阳北街逛逛。">
 <style>
 :root{font:14px "PingFang SC","Microsoft Yahei",sans-serif;color:#ecece7;background:#121d22;--line:#fff2;--sand:#ffda94;--ink:#132127}*{box-sizing:border-box}
 body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;white-space:nowrap;border:none;border-radius:6px;background:#ffffff0c;padding:9px 13px}button:hover,select:hover{background:#ffffff20}
@@ -409,7 +409,67 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
 #streetProgress:not([hidden]) + #streetTip{display:none}
 #wxError{max-width:min(85vw,330px);font-size:14px;line-height:1.75;color:#c2d3ce}
 #retryBoot{margin:17px auto 0;padding:9px 24px;min-height:44px;color:#14282d;background:#f7dca5;border:0;border-radius:24px}
-</style><style>#note small a{display:inline!important;color:#f3d09a}#note #gameVersion{margin-top:6px;font-variant-numeric:tabular-nums}@media(max-height:460px){#note{padding:11px 18px}#note p{margin:6px 0;line-height:1.6}#note small{padding-top:6px;line-height:1.55}#note small a{white-space:nowrap}}</style></head>
+</style><style>#note small a{display:inline!important;color:#f3d09a}#note #gameVersion{margin-top:6px;font-variant-numeric:tabular-nums}@media(max-height:460px){#note{padding:11px 18px}#note p{margin:6px 0;line-height:1.6}#note small{padding-top:6px;line-height:1.55}#note small a{white-space:nowrap}}</style><style>
+body:not(.jetOn) #heroHud :is(#jReset,#jAudio,#jLaunch,#jHover,#jLook,#jRead,#jHelp,#jTarget){display:none!important}
+body.jetOn #heroHud :is(#hMenu,#hView,#hInfo,#hHint,#hUse){display:none!important}
+body.jetOn #heroHud #hMap{width:clamp(63px,8vw,92px)}
+#heroHud #hMap{touch-action:manipulation;-webkit-touch-callout:none}
+#heroHud #jReset,#heroHud #jAudio{background:#15232be0;height:41px;padding:0 14px;font-size:13px;gap:7px}
+#heroHud #jAudio{padding:0;width:41px}
+#heroHud #jReset:hover,#heroHud #jAudio:hover{background:#223941}
+#heroHud #jLaunch{width:88px;height:88px;background:linear-gradient(#d35b32,#a63b23);border:1.5px solid #ffe9c9;box-shadow:inset 0 0 0 4px #471a1245,0 3px 18px #180b0950;touch-action:none;flex-direction:column;gap:1px;color:#fff9e6;font-weight:600;font-size:13px;letter-spacing:.1em}
+#heroHud #jLaunch svg{width:30px;height:30px;stroke-width:1.45}
+#heroHud #jLaunch.on{background:#ffcf8c;color:#472416;box-shadow:0 0 20px #ff903a90,inset 0 0 0 3px #e89758}
+body.jetOn #heroHud #hRun{width:65px;height:65px;font-size:11px}body.jetOn #heroHud #hRun svg{height:24px}
+#heroHud #jRead{position:absolute;left:50%;top:max(var(--hg),env(safe-area-inset-top));transform:translateX(-50%);color:#fff8e9;border-radius:10px;border:1px solid #fff5df47;box-shadow:0 3px 9px #14222a26;background:#142127d9;display:flex;align-items:center;justify-content:center;gap:13px;padding:8px 15px;line-height:1.1;font:13px system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#jHeight{font-size:19px;line-height:1;font-weight:610;letter-spacing:.04em}
+#jRead i{width:1px;background:#fff4;display:block;height:15px}
+#jRead #jPower{display:flex;align-items:center;gap:3px}
+#jPower b{width:4px;height:13px;display:block;background:#fffbdf38;border-radius:1px;transform:skew(-9deg)}
+#jPower b.hot{background:#ffad66}
+#jHelp{position:absolute;bottom:calc(var(--hg) + 4px);left:50%;transform:translateX(-50%);color:#fff8ec;padding:9px 16px;background:#17252ade;border:1px solid #fcf4e739;border-radius:24px;font:13px/1.4 system-ui;white-space:nowrap;transition:opacity .45s}
+#jHelp kbd{margin:0 4px}#jHelp span{color:#ffe0aa;margin-right:12px}#jHelp.quiet{opacity:0}
+@media(pointer:coarse),(max-width:790px){
+ #heroHud #jLaunch{width:76px;height:76px;font-size:12px}
+ body.jetOn #heroHud #hRun{width:52px;height:52px}body.jetOn #heroHud #hRun svg{height:17px}
+ body.jetOn #heroHud #hCenter,#heroHud #jReset kbd{display:none}
+ #heroHud #jRead{gap:8px;padding:7px 10px;font-size:11px}
+ #jHeight{font-size:15px}
+ #jHelp{top:calc(var(--hg) + 56px);bottom:auto;font-size:12px;padding:6px 10px}
+}
+@media(max-width:565px){#heroHud #jReset{height:36px;width:36px;padding:0;font-size:0;gap:0}#heroHud #jAudio{height:36px;width:36px}#jPower b{width:3px;height:10px}#heroHud #jRead{left:48%}}
+@media(max-height:460px){#jHelp{top:auto;bottom:12px}}
+#heroHud #jHover{position:absolute;right:8px;bottom:101px;width:70px;height:56px;border-radius:16px;font-size:12px;background:#17252ae0;gap:3px;color:#fff4dc;display:flex;align-items:center;justify-content:center}
+#heroHud #jHover svg{width:19px;height:19px}
+#heroHud #jHover:disabled{display:none}
+#heroHud #jHover.on{background:#ffce87;color:#272017}
+#heroHud #jStreet{position:absolute;right:0;bottom:101px;height:44px;padding:0 14px;background:#17252ae0;color:#fff4dc;white-space:nowrap}
+#heroHud #jStreet[hidden]{display:none}
+@media(pointer:coarse),(max-width:790px){#heroHud #jStreet{bottom:85px}#jStreet kbd{display:none}}
+@media(pointer:coarse),(max-width:790px){#heroHud #jHover{right:4px;bottom:84px;height:46px}}
+@media(max-width:920px) and (pointer:fine){#jHelp{top:78px;bottom:auto}}
+body.jetOn #roomBar,body.jetOn #door,body.jetOn #climb{display:none!important}
+#heroHud #jLook{position:absolute;right:88px;bottom:101px;width:70px;height:56px;border-radius:16px;font-size:12px;gap:4px;color:#fff4dc;background:#17252ae0}
+#heroHud #jLook:disabled{display:none}
+#heroHud #jLook.on{color:#272017;background:#ffce87}
+#jTarget{position:absolute;top:50%;left:50%;pointer-events:none}
+#jTarget i{position:absolute;display:block;width:12px;height:12px;box-sizing:border-box;border:2px solid #fff8cb;border-radius:50%;box-shadow:0 0 0 1px #28302d,0 1px 4px #0009;background:#db5627;transform:translate(-50%,-50%)}
+#jTarget span{position:absolute;top:15px;left:0;transform:translateX(-50%);font:12px system-ui;font-variant-numeric:tabular-nums;background:#18252bd9;white-space:nowrap;padding:5px 10px;border-radius:7px;color:#fff5da}
+@media(pointer:coarse),(max-width:790px){#heroHud #jLook{right:81px;bottom:84px;height:46px}}
+@media(max-width:385px){#heroHud #jRead{gap:5px;padding:7px 8px}#jPower b{width:2px;height:10px}}
+#jetCode{box-sizing:border-box;width:min(320px,88vw);padding:22px;background:#162a31;color:#fff2d5;border:1px solid #ffe3a963;border-radius:18px;box-shadow:0 12px 60px #0d1e2460}
+#jetCode:not([open]),body.jetOn #heroHud #hLetterQuick{display:none!important}
+#jetCode::backdrop{background:#09171e70}
+#jetCode form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#jetCode label,#jetCode input,#jetCode output{grid-column:1/-1}
+#jetCode label{font-size:16px;letter-spacing:.14em}
+#jetCode input{font:600 20px monospace;text-transform:uppercase;letter-spacing:.18em;padding:12px;min-width:0;color:#fff;border:1px solid #ffdfa0ab;border-radius:8px;background:#0f2026}
+#jetCode output{font-size:13px;color:#ffd597}
+#jetCode output:empty{display:none}
+#jetCode button{border:1px solid #ffe7b648;border-radius:10px;height:42px;background:transparent;color:inherit;font-size:15px}
+#jetCode button[type=submit]{color:#14272a;background:#ffdfa0;font-weight:600}
+</style>
+</head>
 <body><div id="loadingStreet" role="status"><strong>北街往事</strong><progress id="streetProgress" value="0" max="100"></progress><small id="streetTip">正在连接…</small><div id="wxError" hidden><div id="wxAdvice"></div><button id="retryBoot">重试</button></div></div>
 <main><section id="model" class="pane"><canvas id="street" tabindex="-1"></canvas><div id="loadingZone" hidden>载入中…</div>
 <div id="heroHud" hidden>
@@ -464,7 +524,7 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
 <p class="desktopOnly">WASD 行走，鼠标转向，Shift 跑步。M 看地图，Q 回正。</p>
 <p>走近路人或车子，<span class="touchOnly">点提示</span><span class="desktopOnly">按 E </span>就能互动。<span class="desktopOnly">骑车时按空格刹车，按 E 下车。</span>沿楼梯可以走到楼上。</p>
 <small>街景参考腾讯地图 SOSO 街景及历史影像，场景含推测。人物与故事为虚构，对话只保存在这台设备上。</small>
-<small>主角、周航与陈可的原始模型与动作由 <a href="https://www.meshy.ai/" target="_blank" rel="noopener noreferrer">Meshy</a> 生成，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 使用。游戏调整了贴图、比例、骨骼和动作。</small><small id="gameVersion">版本 v0.3.1</small></dialog>
+<small>主角、周航与陈可的原始模型与动作由 <a href="https://www.meshy.ai/" target="_blank" rel="noopener noreferrer">Meshy</a> 生成，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 使用。游戏调整了贴图、比例、骨骼和动作。</small><small id="gameVersion">版本 v0.4.0</small></dialog>
 <dialog id="streetLetter" aria-labelledby="letterTitle">
   <form id="letterForm" enctype="multipart/form-data" autocomplete="off">
     <div id="letterHead">
@@ -504,7 +564,7 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
   'use strict';
   var doc=document, id=function(k){return doc.getElementById(k)};
   var shell=id('loadingStreet'),tip=id('streetTip'),bar=id('streetProgress'),help=id('wxError'),advice=id('wxAdvice'),retry=id('retryBoot');
-  var cfg={"engine":"walk-d0f01bd72f.js","packs":[{"file":"lane-660e1c69e8.bin","bytes":861183},{"file":"lane-75daf2ab10.bin","bytes":845405},{"file":"lane-6ade39e9bf.bin","bytes":845346},{"file":"lane-637d98993e.bin","bytes":845606},{"file":"actor-a736bf9e8056.bin","bytes":1727360,"actor":"teenGlb"},{"file":"actor-26b10dfe95cb.bin","bytes":2064175,"actor":"gateGlb"},{"file":"actor-16479eb1a22b.bin","bytes":2055070,"actor":"chenGlb"}],"actors":["actor-c879cb57b8.js","actor-6c8bfc3a08.js","actor-2bfa44435d.js"]}, local=location.protocol==='file:', ua=navigator.userAgent||'';
+  var cfg={"engine":"walk-eb6547b82e.js","packs":[{"file":"lane-660e1c69e8.bin","bytes":861183},{"file":"lane-75daf2ab10.bin","bytes":845405},{"file":"lane-6ade39e9bf.bin","bytes":845346},{"file":"lane-637d98993e.bin","bytes":845606},{"file":"actor-a736bf9e8056.bin","bytes":1727360,"actor":"teenGlb"},{"file":"actor-26b10dfe95cb.bin","bytes":2064175,"actor":"gateGlb"},{"file":"actor-16479eb1a22b.bin","bytes":2055070,"actor":"chenGlb"}],"actors":["actor-c879cb57b8.js","actor-6c8bfc3a08.js","actor-2bfa44435d.js"]}, local=location.protocol==='file:', ua=navigator.userAgent||'';
   var phone=window.streetLight=/iPhone|iPad|iPod|Android|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua))||(window.matchMedia&&matchMedia('(pointer:coarse),(max-width:650px),(max-height:470px)').matches);
   var wx=/MicroMessenger/i.test(ua), apple=/iPhone|iPad|iPod|Macintosh/.test(ua);
   var parts=window.streetParts={}, last=Date.now(),finished=false,failed=false,mark=0,requests=[], readyEngine=false, loaded=[],packSize=0, active=0,retries=0;

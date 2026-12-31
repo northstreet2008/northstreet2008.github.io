@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
+<!-- Terrain based on Mapzen Terrain Tiles (Terrarium)
+https://registry.opendata.aws/terrain-tiles/
+United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>北街往事</title><meta name="game-version" content="0.4.0"><meta name="theme-color" content="#13242a"><meta name="description" content="从昭明台走到小北门，在襄阳北街逛逛。">
+<title>北街往事</title><meta name="game-version" content="0.5.0"><meta name="theme-color" content="#13242a"><meta name="description" content="从昭明台走到小北门，在襄阳北街逛逛。">
 <style>
 :root{font:14px "PingFang SC","Microsoft Yahei",sans-serif;color:#ecece7;background:#121d22;--line:#fff2;--sand:#ffda94;--ink:#132127}*{box-sizing:border-box}
 body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;white-space:nowrap;border:none;border-radius:6px;background:#ffffff0c;padding:9px 13px}button:hover,select:hover{background:#ffffff20}
@@ -190,15 +194,15 @@ body.tp #roomBar{right:50%;transform:translateX(50%);bottom:max(100px,12vh);widt
  body.tp #roomBar{bottom:55px;max-width:45vw}
 }
 /* 三十三中放学后 */
-body.talking #heroHud,body.talking #roomBar,body.riding #roomBar,body.riding #hTips{display:none!important}
-#hUse,#hHint{position:absolute;transform:translate(-50%,-100%);display:flex;gap:5px;align-items:center;white-space:nowrap}
-#hUse:after,#hHint:after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:6px solid transparent;border-top-color:#ffe4ad}
-#heroHud #hTalkBtn,#heroHud #hNext,#hHint{border-radius:24px;background:#ffe4ad;color:#19282a;padding:7px 14px 7px 9px;box-shadow:0 2px 12px #131c2655;font-weight:650}
-#hUse kbd,#talkChoices kbd,#talkExit kbd{font:600 13px/22px system-ui;min-width:22px;border-radius:6px;text-align:center;padding:0;background:#f3edda1c;color:#f8dfa3;letter-spacing:0}
-#hUse kbd,#talkChoices .isCursor kbd{color:#fff1ce;background:#1d3439}
+body.riding #roomBar,body.riding #hTips{display:none!important}
+#hUse{position:absolute;transform:translate(-50%,-100%);display:flex;gap:5px;align-items:center;white-space:nowrap}
+#hUse:after:after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:6px solid transparent;border-top-color:#ffe4ad}
+#heroHud #hActionBtn,#heroHud #hNext{border-radius:24px;background:#ffe4ad;color:#19282a;padding:7px 14px 7px 9px;box-shadow:0 2px 12px #131c2655;font-weight:650}
+#hUse kbd{font:600 13px/22px system-ui;min-width:22px;border-radius:6px;text-align:center;padding:0;background:#f3edda1c;color:#f8dfa3;letter-spacing:0}
+#hUse kbd{color:#fff1ce;background:#1d3439}
 #heroHud #hNext{padding:0;width:36px;height:36px;font-size:18px}
-#hHint{gap:4px;padding:10px 12px}#hHint i{width:5px;height:5px;border-radius:8px;background:#203137}
-#heroHud #hTalkBtn:hover,#heroHud #hNext:hover{background:#fff4d8}
+
+#heroHud #hActionBtn:hover,#heroHud #hNext:hover{background:#fff4d8}
 #hSpeed,#hMoto{position:absolute;display:none;gap:9px;align-items:center}
 body.riding #hMoto,body.riding #hSpeed{display:flex}
 #hSpeed{right:var(--hs);bottom:calc(var(--hg) + 157px);background:var(--glass);font:13px system-ui;padding:5px 13px;border-radius:9px;color:#fcf1d3}
@@ -208,37 +212,12 @@ body.riding #hMoto,body.riding #hSpeed{display:flex}
 #hMoto #hBrake{background:#673a31ee}#hMoto #hBrake.active{background:#c75437}
 #hMoto #leaveRide{background:#ffe4ad;color:#12272d}
 #hMoto #leaveRide kbd{background:#12272d;color:#ffe9b3}
-#talk{position:fixed;inset:auto 0 max(4dvh,env(safe-area-inset-bottom)) 0;margin:0 auto;width:min(760px,91vw);max-width:none;max-height:58dvh;padding:23px 28px 25px;box-sizing:border-box;border:1px solid #c5b99978;box-shadow:0 14px 65px #080e1152;border-radius:16px;background:linear-gradient(112deg,#142931f7,#102229f5);backdrop-filter:blur(13px);color:#fff9e8}
-#talk::backdrop{background:linear-gradient(#1017210c 37%,#09151877)}
-.talkTop{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3;color:#b3c5c7}
-#talkName{font-weight:650;font-size:23px;color:#ffdc98;letter-spacing:1px}
-#talkRole{color:#d3e6e5}#talkVisits{border-left:1px solid #f6ecd350;padding-left:12px;font-size:13px}
-#talk #talkExit{display:flex;align-items:center;gap:8px;margin-left:auto;border:none;background:transparent;padding:3px;color:#d9e3e4;font-size:14px;white-space:nowrap}
-#talkExit kbd{padding:0 6px;font-size:12px;color:#d0deda}
-#talk #talkExit:hover{color:#ffdf9d}#talkExit:focus:not(:focus-visible){outline:none}
-#talkLine{font-size:clamp(17px,2.1vw,20px);margin:12px 0 18px;line-height:1.65;letter-spacing:.4px;text-wrap:pretty}
-#talkChoices{display:flex;gap:10px;flex-wrap:wrap}
-#talkChoices button{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-width:148px;flex:1 0 auto;border:1px solid #b4cecf38;font:15px/1.4 system-ui;color:#fff9e9;background:#ffffff0b;border-radius:9px;padding:11px 14px;white-space:normal;text-align:left}
-#talkChoices button.isCursor,#talkChoices button:hover{background:#ffe2a3;color:#14242a}
-#talkChoices button:hover kbd{background:#203236;color:#ffefde}
-#talkHint{font-size:13px;color:#a8e5cf;margin-top:12px;line-height:1.4}#talkHint:before{content:"✓";margin-right:8px}
-#friends{width:min(500px,90vw);border-radius:15px;padding:25px}#closeBook{float:right}
-#meetNote{font-size:14px;color:#c9d6d9}
-#meetList details{padding:12px 0;border-top:1px solid #ced2b62b}#meetList summary{display:flex;align-items:center;gap:11px;cursor:pointer}#meetList summary b{color:#ffe19d;font-size:17px}#meetList summary span{color:#daecea;font-size:14px}
-#meetList small{margin-left:auto}#meetList summary:after{content:'＋'}#meetList details[open] summary:after{content:'−'}
-#meetList p{font:15px/1.65 system-ui}#meetList p.mine{color:#ffdb97}
 @media(max-width:680px),(max-height:515px){
- #talk{width:94vw;bottom:calc(env(safe-area-inset-bottom) + 12px);padding:16px;max-height:57dvh}
- #talkName{font-size:19px}#talkVisits,#talkExit kbd{display:none}
- .talkTop,#talk #talkExit{font-size:13px;gap:8px}#talkLine{margin:9px 0 13px;font-size:16px}
- #talkChoices{gap:6px}#talkChoices button{padding:9px 10px;min-width:120px;font-size:14px}
  #hMoto{bottom:calc(var(--hg) + 80px)}#hSpeed{bottom:calc(var(--hg) + 138px)}
  #hMoto button{height:44px;padding:0 13px}#hSpeed b{font-size:17px}
  body.riding #hInfo{max-width:92vw}body.riding #hHow{white-space:normal}
 }
-@media(max-width:540px){#talkChoices button{flex-basis:100%}#heroHud #hHow{white-space:normal}#hUse{margin-top:12px}}
-@media(max-height:460px){#talk{padding:10px 17px}#talkLine{font-size:15px;margin:5px 0 9px}#talkChoices button{font-size:13px;padding:5px 8px}}
-#talkLine:focus{outline:none}#talk #talkExit:focus-visible{outline-color:#edcb86}
+@media(max-width:540px){#heroHud #hHow{white-space:normal}#hUse{margin-top:12px}}
 #heroHud #hBell{width:48px;padding:0}#hBell svg{width:23px}#heroHud #hBell.sounding{background:#edcb86;color:#14242a}
 @media(max-width:520px){#heroHud #hBell{width:41px;height:41px}#heroHud #hMoto button{padding:0 9px}#heroHud #hMoto #hBell{padding:0}#hSpeed{bottom:calc(var(--hg) + 131px)}}
 </style><!--
@@ -282,10 +261,10 @@ body.fullmap #atlas{min-height:44px;min-width:56px;border-radius:24px;padding:0 
 #sat{cursor:default}
 #street:focus{outline:none}
 #heroHud #hMap{cursor:pointer}
-#heroHud #hJournal+button{margin-top:1px}
+
 #roomBar button{border-radius:22px;border:1px solid #fff3d36b;color:#fff5da;box-shadow:0 2px 9px #10242944;font-size:14px;min-height:44px;padding:8px 18px}
 #hItems kbd,.touchOnly{display:none}
-#heroHud #hTalkBtn,#heroHud #hNext,#hMoto #leaveRide,#heroHud #hBell,#heroHud #hBrake{min-height:44px;min-width:44px}
+#heroHud #hActionBtn,#heroHud #hNext,#hMoto #leaveRide,#heroHud #hBell,#heroHud #hBrake{min-height:44px;min-width:44px}
 #heroHud #hHow:empty{display:none}
 #hInfo{pointer-events:none}
 #hHow{max-width:88vw;text-wrap:balance;white-space:normal}
@@ -298,15 +277,15 @@ body.fullmap #atlas{min-height:44px;min-width:56px;border-radius:24px;padding:0 
 #hMoto #leaveRide kbd{display:none}
 #hMoto{bottom:calc(max(var(--hg),env(safe-area-inset-bottom)) + 84px)}
 #heroHud #hMap,#heroHud #hMenu,#hPad,#hRun,#hCenter,#hMoto button{-webkit-tap-highlight-color:transparent}
-#talkChoices button,#talkExit,#exit,#closeBook,#tableUI button{min-height:42px}
+#exit,#tableUI button{min-height:42px}
 #note{max-width:min(92vw,390px);border-radius:17px;padding:19px 22px;color:#f5f0e5}
 #note small{color:#abc3c1;font-size:12px;display:block;border-top:1px solid #ffffff20;padding-top:10px}
 #note p{font-size:15px;line-height:1.9;margin:13px 0}
 #note #exit{background:none;font-size:20px;padding:0;width:42px}
 body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
 @media (pointer:coarse),(max-width:600px){
- .touchOnly{display:inline}.desktopOnly,#hUse kbd,#talkChoices kbd,#talkExit kbd,#tableUI span{display:none!important}
- #heroHud #hTalkBtn{padding:8px 14px}
+ .touchOnly{display:inline}.desktopOnly,#hUse kbd,#tableUI span{display:none!important}
+ #heroHud #hActionBtn{padding:8px 14px}
  #heroHud #hMap{width:62px}
  #heroHud #hPad{width:108px}
  #heroHud #hRun{width:63px;height:63px}
@@ -411,7 +390,7 @@ body.tp #roomBar{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 112px)}
 #retryBoot{margin:17px auto 0;padding:9px 24px;min-height:44px;color:#14282d;background:#f7dca5;border:0;border-radius:24px}
 </style><style>#note small a{display:inline!important;color:#f3d09a}#note #gameVersion{margin-top:6px;font-variant-numeric:tabular-nums}@media(max-height:460px){#note{padding:11px 18px}#note p{margin:6px 0;line-height:1.6}#note small{padding-top:6px;line-height:1.55}#note small a{white-space:nowrap}}</style><style>
 body:not(.jetOn) #heroHud :is(#jReset,#jAudio,#jLaunch,#jHover,#jLook,#jRead,#jHelp,#jTarget){display:none!important}
-body.jetOn #heroHud :is(#hMenu,#hView,#hInfo,#hHint,#hUse){display:none!important}
+body.jetOn #heroHud :is(#hMenu,#hView,#hInfo,#hUse){display:none!important}
 body.jetOn #heroHud #hMap{width:clamp(63px,8vw,92px)}
 #heroHud #hMap{touch-action:manipulation;-webkit-touch-callout:none}
 #heroHud #jReset,#heroHud #jAudio{background:#15232be0;height:41px;padding:0 14px;font-size:13px;gap:7px}
@@ -481,7 +460,7 @@ body.jetOn #roomBar,body.jetOn #door,body.jetOn #climb{display:none!important}
   <button id="hMenu" title="菜单" aria-label="菜单" aria-controls="hItems" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
  </div>
  <div id="hItems" hidden>
-  <button id="hJournal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v18"/><circle cx="13" cy="9" r="2.3"/><path d="M9.7 15q.3-2.7 3.3-2.7t3.3 2.7"/></svg>遇见的人</button>
+  
   <button id="hFeedback"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>给北街留言</button>
   <button id="hHelp"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.8 2.8 0 1 1 4 2.6c-.9.45-1.2.9-1.2 2M12 17h.01"/></svg>怎么玩</button>
  </div>
@@ -490,10 +469,10 @@ body.jetOn #roomBar,body.jetOn #door,body.jetOn #climb{display:none!important}
   <span id="hKnob"></span>
  </button>
   <div id="hUse" hidden>
-  <button id="hTalkBtn"><kbd>E</kbd><span id="hUseText"></span></button>
+  <button id="hActionBtn"><kbd>E</kbd><span id="hUseText"></span></button>
   <button id="hNext" title="切换互动对象 · Tab" aria-label="切换互动对象" hidden>⇄</button>
  </div>
- <div id="hHint" hidden><i></i><i></i><i></i></div>
+ 
  <div id="hSpeed"><small id="hSpeedName"></small><b id="hSpeedVal">0</b> km/h</div>
  <div id="hMoto"><button id="hBell" aria-label="按车铃" title="响铃 · B"><svg viewBox="0 0 24 24"><path d="M5 16c2-3 1-5 2-9 2-5 8-5 10 0 1 4 0 6 2 9l1 1H4l1-1M10 20q2 3 4 0M12 2v2"/></svg></button><button id="hBrake">刹车</button><button id="leaveRide">下车 <kbd>E</kbd></button></div>
  <div id="hInfo">
@@ -512,19 +491,13 @@ body.jetOn #roomBar,body.jetOn #door,body.jetOn #climb{display:none!important}
 </section></main>
 <footer><div class="bar"><button id="atlas">返回</button></div>
 <div id="route"><canvas id="sat" aria-label="北街地图，箭头指示当前位置和方向"></canvas></div></footer>
-<dialog id="talk" aria-labelledby="talkName" aria-describedby="talkLine">
- <div class="talkTop"><span id="talkName"></span><span id="talkRole"></span><span id="talkVisits"></span>
- <button id="talkExit" aria-label="结束对话" title="结束对话 · Esc">先走了 <kbd>Esc</kbd></button></div>
- <div id="talkLine" tabindex="-1" aria-live="polite"></div>
- <div id="talkChoices"></div><div id="talkHint" hidden></div>
-</dialog>
-<dialog id="friends" aria-labelledby="meetTitle"><button id="closeBook">关闭</button><h2 id="meetTitle">遇见的人</h2><p id="meetNote"></p><section id="meetList"></section></dialog>
+
 <dialog id="note"><button id="exit" aria-label="关闭">×</button><h2>北街往事</h2>
 <p class="touchOnly">左手拖摇杆，右手滑动转向。按住跑步键加速，点左上角看地图。</p>
 <p class="desktopOnly">WASD 行走，鼠标转向，Shift 跑步。M 看地图，Q 回正。</p>
-<p>走近路人或车子，<span class="touchOnly">点提示</span><span class="desktopOnly">按 E </span>就能互动。<span class="desktopOnly">骑车时按空格刹车，按 E 下车。</span>沿楼梯可以走到楼上。</p>
-<small>街景参考腾讯地图 SOSO 街景及历史影像，场景含推测。人物与故事为虚构，对话只保存在这台设备上。</small>
-<small>主角、周航与陈可的原始模型与动作由 <a href="https://www.meshy.ai/" target="_blank" rel="noopener noreferrer">Meshy</a> 生成，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 使用。游戏调整了贴图、比例、骨骼和动作。</small><small id="gameVersion">版本 v0.4.0</small></dialog>
+<p>走近车子或店门，<span class="touchOnly">点提示</span><span class="desktopOnly">按 E </span>就能骑车或进店。<span class="desktopOnly">骑车时按空格刹车，按 E 下车。</span>沿楼梯可以走到楼上。</p>
+<small>街景参考腾讯地图 SOSO 街景及历史影像，场景含推测。行人为虚构人物。</small>
+<small>主角的原始模型与动作由 <a href="https://www.meshy.ai/" target="_blank" rel="noopener noreferrer">Meshy</a> 生成，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 使用。游戏调整了贴图、比例、骨骼和动作。</small><small id="gameVersion">版本 v0.5.0</small></dialog>
 <dialog id="streetLetter" aria-labelledby="letterTitle">
   <form id="letterForm" enctype="multipart/form-data" autocomplete="off">
     <div id="letterHead">
@@ -564,19 +537,26 @@ body.jetOn #roomBar,body.jetOn #door,body.jetOn #climb{display:none!important}
   'use strict';
   var doc=document, id=function(k){return doc.getElementById(k)};
   var shell=id('loadingStreet'),tip=id('streetTip'),bar=id('streetProgress'),help=id('wxError'),advice=id('wxAdvice'),retry=id('retryBoot');
-  var cfg={"engine":"walk-eb6547b82e.js","packs":[{"file":"lane-660e1c69e8.bin","bytes":861183},{"file":"lane-75daf2ab10.bin","bytes":845405},{"file":"lane-6ade39e9bf.bin","bytes":845346},{"file":"lane-637d98993e.bin","bytes":845606},{"file":"actor-a736bf9e8056.bin","bytes":1727360,"actor":"teenGlb"},{"file":"actor-26b10dfe95cb.bin","bytes":2064175,"actor":"gateGlb"},{"file":"actor-16479eb1a22b.bin","bytes":2055070,"actor":"chenGlb"}],"actors":["actor-c879cb57b8.js","actor-6c8bfc3a08.js","actor-2bfa44435d.js"]}, local=location.protocol==='file:', ua=navigator.userAgent||'';
+  var cfg={"engine":"walk-c8da5e8488.js","packs":[{"file":"lane-5fdab783ff83666e.bin","bytes":289036},{"file":"lane-9abdc7b4182d1d8a.bin","bytes":356235},{"file":"lane-8c182248533a59e8.bin","bytes":307761},{"file":"actor-0bb420b256026123.js","bytes":1840672,"actor":"teenGlb","body":[145,1840524]},{"file":"actor-5a7dae5d38ad5e43.bin","actor":"teenGlb","bytes":282283}],"actors":["actor-0bb420b256026123.js","actor-121ad16c977fede9.js"],"reserve":["../环境材质/夏日天空.jpg","L02","L06","城楼/墙夹巷北.jpg","城楼/墙夹巷南.jpg","城楼/墙新街北.jpg","城楼/墙西巷北.jpg","城楼/墙西巷南.jpg","城楼/墙邮局侧.jpg","城楼/新街住宅.jpg","城楼/新街北楼.jpg","城楼/晨光北邻.jpg","城楼/晨光南邻.jpg","素材/24041006131209094637000.jpg","素材/24041006131214132651100.jpg","素材/24041006131214132701000.jpg"],"frontKeys":["../环境材质/旧灰泥.jpg","../环境材质/街边石.jpg","../环境材质/青灰砖.jpg","../院内材质/青瓦垄.jpg","牌面/E074.jpg","牌面/E075.jpg","牌面/E076-led.jpg","牌面/E076.jpg","牌面/E077.jpg","牌面/E078-f.jpg","牌面/E078.jpg","牌面/E079-menu.jpg","牌面/E079.jpg","牌面/E080-20100601.jpg","牌面/E080-a.jpg","牌面/E080-b.jpg","牌面/E080-l.jpg","牌面/E080-r.jpg","牌面/E080.jpg","牌面/E082-l.jpg","牌面/E082-r.jpg","牌面/E082-s.jpg","牌面/E082.jpg","牌面/L023-ad.jpg","牌面/L023-l.jpg","牌面/L023-logo.jpg","牌面/L023-p.jpg","牌面/L023-r.jpg","牌面/L023.jpg","牌面/W099.jpg","牌面/W100.jpg","牌面/W101-b.jpg","牌面/W101.jpg","牌面/W102.jpg","牌面/W103.jpg","牌面/W104-ad.jpg","牌面/W104.jpg","牌面/W105-ad.jpg","牌面/W105.jpg","牌面/lane10South.jpg","牌面/lane13W.jpg","牌面/lane14W.jpg","牌面/lane15E.jpg","牌面/lane15E2.jpg","牌面/lane16E.jpg","牌面/lane16E2.jpg","牌面/lane17E1.jpg","牌面/lane17E2.jpg","牌面/lane17W.jpg","牌面/lane21E.jpg","牌面/lane24E.jpg","牌面/lane3E.jpg","牌面/lane5E.jpg","牌面/lane8E.jpg","牌面/中段匾额.jpg"],"nearKeys":["../环境材质/旧灰泥.jpg","../环境材质/街边石.jpg","../环境材质/青灰砖.jpg","../院内材质/青瓦垄.jpg","E01","E02","E04","E05","E06","L01","W02","W03","W04","W05","牌面/E074.jpg","牌面/E075.jpg","牌面/E076-led.jpg","牌面/E076.jpg","牌面/E077.jpg","牌面/E078-f.jpg","牌面/E078.jpg","牌面/E079-menu.jpg","牌面/E079.jpg","牌面/E080-20100601.jpg","牌面/E080-a.jpg","牌面/E080-b.jpg","牌面/E080-l.jpg","牌面/E080-r.jpg","牌面/E080.jpg","牌面/E082-l.jpg","牌面/E082-r.jpg","牌面/E082-s.jpg","牌面/E082.jpg","牌面/L023-ad.jpg","牌面/L023-l.jpg","牌面/L023-logo.jpg","牌面/L023-p.jpg","牌面/L023-r.jpg","牌面/L023.jpg","牌面/W099.jpg","牌面/W100.jpg","牌面/W101-b.jpg","牌面/W101.jpg","牌面/W102.jpg","牌面/W103.jpg","牌面/W104-ad.jpg","牌面/W104.jpg","牌面/W105-ad.jpg","牌面/W105.jpg","牌面/lane10South.jpg","牌面/lane13W.jpg","牌面/lane14W.jpg","牌面/lane15E.jpg","牌面/lane15E2.jpg","牌面/lane16E.jpg","牌面/lane16E2.jpg","牌面/lane17E1.jpg","牌面/lane17E2.jpg","牌面/lane17W.jpg","牌面/lane21E.jpg","牌面/lane24E.jpg","牌面/lane3E.jpg","牌面/lane5E.jpg","牌面/lane8E.jpg","牌面/中段匾额.jpg"],"blocks":["block-4174f7d746a991bd.js","block-acf0f74dc3d894db.js","block-a0f38d672282d3ef.js"],"prints":{"L02":"tile-da7e97bbb629be97.js","L04":"tile-9c9185b8600fe4ef.js","L03":"tile-53d3c272201198da.js","L00":"tile-92a46a731e7b5a88.js","L05":"tile-6dd4c97a54f1de59.js","L06":"tile-064046f303fecf3e.js","牌面/新街与许指挥巷牌匾.jpg":"tile-0cbd6f359b95610e.js","E10":"tile-019f389e5147e6a0.js","E07":"tile-641fb9c35a564575.js","E09":"tile-945a79c57d89ea65.js","E13":"tile-509159102550450c.js","E15":"tile-533ef472ee38db07.js","E03":"tile-fda904f7be80ffb3.js","E00":"tile-7a04283ee4ff5a9c.js","E08":"tile-23c9aa86584273ee.js","E16":"tile-eee667fa09c7f945.js","E12":"tile-aabb49a95a692cf3.js","E14":"tile-874be30507b20c87.js","W13":"tile-30600bef28f23279.js","W00":"tile-b2e339a1ef38954f.js","城楼/新街北楼.jpg":"tile-26255789e0a1c96c.js","W10":"tile-f295516e3ec031cc.js","E11":"tile-58d35b3ff6bb31e1.js","W06":"tile-0735bfcc07bd3d70.js","W12":"tile-13f68e9ba8fb43e2.js","牌面/中段字面.jpg":"tile-f90a13d7dc68eaff.js","W16":"tile-e9d524c493b6f517.js","W01":"tile-62fd8f3b9b25c828.js","W09":"tile-8596508d70425eab.js","W07":"tile-ac61e838c5621e0b.js","W11":"tile-4422533166fbcbac.js","城楼/新街住宅.jpg":"tile-7affb9c62576c1f4.js","W08":"tile-36b3d07aaac30ac7.js","W14":"tile-5bb7c18d8c4783eb.js","W15":"tile-e7e5722c1f8736f1.js","素材/24041006131214132701000.jpg":"tile-82ea9d86a989138e.js","城楼/墙新街北.jpg":"tile-82b3f3e914589c0e.js","素材/24041006131209094637000.jpg":"tile-f303c97109569246.js","素材/24041006131214132651100.jpg":"tile-5b0f5c05573215ac.js","../环境材质/夏日天空.jpg":"tile-aa70a25466cc64cf.js","城楼/墙邮局侧.jpg":"tile-e06ed516e26702ae.js","城楼/晨光南邻.jpg":"tile-0aa4119f0575b46a.js","城楼/晨光北邻.jpg":"tile-b9370abaeaf991f9.js","城楼/墙西巷北.jpg":"tile-6cafcbdca80b7155.js","城楼/墙西巷南.jpg":"tile-ff9c264980f39c51.js","牌面/鞋贵.jpg":"tile-69f2d856ebcae8c7.js","牌面/街口金字.jpg":"tile-7987aec4ca331d61.js","城楼/墙夹巷北.jpg":"tile-e1f96aecf90b4644.js","牌面/街口外贸.jpg":"tile-89c128aae2a4985d.js","城楼/墙夹巷南.jpg":"tile-8184c252e7d03101.js"},"mobilePrints":{"L02":{"file":"tile-6cc3d0dc2bedaa0a.bin","bytes":126476},"牌面/新街与许指挥巷牌匾.jpg":{"file":"tile-d6874335a2c57ece.bin","bytes":90036},"L06":{"file":"tile-a9c92471c6af64f1.bin","bytes":53449},"E07":{"file":"tile-1c3e4041113c0447.bin","bytes":40669},"城楼/新街北楼.jpg":{"file":"tile-5cda40f4844fdd0f.bin","bytes":36225},"E08":{"file":"tile-a1e9e6defdc18510.bin","bytes":31459},"E14":{"file":"tile-d46a360f1eaca20f.bin","bytes":30435},"E11":{"file":"tile-15a5599a76be4431.bin","bytes":28623},"W10":{"file":"tile-5c50f75e9067bc08.bin","bytes":27007},"W12":{"file":"tile-2b074efa7395467d.bin","bytes":24657},"W16":{"file":"tile-f9dfa17a56125862.bin","bytes":22557},"W09":{"file":"tile-d132cf1855b4624a.bin","bytes":20687},"W01":{"file":"tile-df89255de6bdf11c.bin","bytes":18281},"城楼/墙夹巷北.jpg":{"file":"tile-f5c9611f26d3489e.bin","bytes":5878},"L00":{"file":"tile-509b526e3b6ba2f8.bin","bytes":94019},"L05":{"file":"tile-58cb9f59bbf6a400.bin","bytes":87641},"E10":{"file":"tile-cc96c0a4effdb39c.bin","bytes":40451},"E09":{"file":"tile-02f42cf57f1d5266.bin","bytes":35473},"E13":{"file":"tile-88a6e4b851a9c8e2.bin","bytes":34431},"E12":{"file":"tile-467594f366c74511.bin","bytes":31369},"E00":{"file":"tile-d5a3d7abe6777486.bin","bytes":29607},"W00":{"file":"tile-b828704c89ef38eb.bin","bytes":26367},"W06":{"file":"tile-f52aad645d77a0ce.bin","bytes":21301},"W11":{"file":"tile-39968a2f7a3a5123.bin","bytes":20477},"W14":{"file":"tile-a0b44c01071b0eb4.bin","bytes":18669},"城楼/晨光南邻.jpg":{"file":"tile-cbc9c016df3c04a4.bin","bytes":16283},"城楼/晨光北邻.jpg":{"file":"tile-1287b45c9b855e56.bin","bytes":15059},"城楼/墙夹巷南.jpg":{"file":"tile-95a6a273b1f48a71.bin","bytes":3934},"牌面/街口外贸.jpg":{"file":"tile-b5abb55a326bce28.bin","bytes":3818},"牌面/街口金字.jpg":{"file":"tile-e9099baa9e5d3f9a.bin","bytes":3326},"../环境材质/夏日天空.jpg":{"file":"tile-b4aed60dc1940e2c.bin","bytes":2217},"素材/24041006131214132701000.jpg":{"file":"tile-8c60f12eac374fa4.bin","bytes":1863},"素材/24041006131209094637000.jpg":{"file":"tile-18e0ad55bb52167b.bin","bytes":1597},"素材/24041006131214132651100.jpg":{"file":"tile-4ff92286db5c27bd.bin","bytes":1309},"L04":{"file":"tile-a53c047d2b654166.bin","bytes":109470},"L03":{"file":"tile-5ba50f1e4956edc7.bin","bytes":103276},"牌面/中段字面.jpg":{"file":"tile-90f5d32b7aea0b1f.bin","bytes":55659},"E15":{"file":"tile-bd06c163266165b2.bin","bytes":34471},"E16":{"file":"tile-f1acfe60a38f1482.bin","bytes":31707},"E03":{"file":"tile-fbb4ef26010f8445.bin","bytes":29937},"城楼/新街住宅.jpg":{"file":"tile-ac6a0718a351e2e1.bin","bytes":29431},"W13":{"file":"tile-f154400f592538fa.bin","bytes":26571},"W07":{"file":"tile-fe6520d24966522a.bin","bytes":20559},"城楼/墙新街北.jpg":{"file":"tile-2e8eca18402f4f49.bin","bytes":19827},"W08":{"file":"tile-df492ccde51ef396.bin","bytes":18367},"W15":{"file":"tile-726caa2cce669377.bin","bytes":16071},"城楼/墙邮局侧.jpg":{"file":"tile-18ab360d96354fd8.bin","bytes":14373},"城楼/墙西巷北.jpg":{"file":"tile-09f552dc8a96ec97.bin","bytes":14029},"城楼/墙西巷南.jpg":{"file":"tile-cf1c07e9af046bd1.bin","bytes":10245},"牌面/鞋贵.jpg":{"file":"tile-9b3853f327c69e5b.bin","bytes":3932}},"town":"town-58870a77950ad9e2.js","yard":"yard-a762796effe77e4a.js","scriptBytes":{"walk-c8da5e8488.js":6685640,"town-58870a77950ad9e2.js":2586467,"yard-a762796effe77e4a.js":2068410,"block-4174f7d746a991bd.js":1829485,"block-acf0f74dc3d894db.js":1553575,"block-a0f38d672282d3ef.js":4747021,"actor-0bb420b256026123.js":1840672,"actor-121ad16c977fede9.js":1501796}}, local=location.protocol==='file:', ua=navigator.userAgent||'';
   var phone=window.streetLight=/iPhone|iPad|iPod|Android|Mobile/i.test(ua)||(navigator.maxTouchPoints>1&&/Macintosh/.test(ua))||(window.matchMedia&&matchMedia('(pointer:coarse),(max-width:650px),(max-height:470px)').matches);
   var wx=/MicroMessenger/i.test(ua), apple=/iPhone|iPad|iPod|Macintosh/.test(ua);
   var parts=window.streetParts={}, last=Date.now(),finished=false,failed=false,mark=0,requests=[], readyEngine=false, loaded=[],packSize=0, active=0,retries=0;
-  window.streetActors={};
+  window.streetActors={};window.streetBodies={};
   function update(n,msg){
     if(failed||finished)return;
-    if(n>mark){last=Date.now();mark=n;bar.value=n;help.hidden=true}
+    if(n>mark){last=Date.now();mark=n;help.hidden=true}
+    var shown=mark;
+    if(mark>=77){
+      shown=mark-Math.ceil(56*(1-assetFraction));
+      var stage=retries?'正在重新连接…':mark>=96&&assetFraction<1?'正在下载街景和人物…':phaseText;
+      msg=stage+'　'+shown+'%'
+    }
+    if(bar.value!==shown)bar.value=shown
     if(tip.textContent!==msg)tip.textContent=msg;
   }
   function paint(n,msg){
-    update(n,msg+'　'+n+'%');
-    return new Promise(function(done){setTimeout(done,32)});
+    phaseText=msg;update(n,msg);
+    return window.scheduler&&window.scheduler.yield?window.scheduler.yield():new Promise(function(done){setTimeout(done,0)});
   }
   function networkHint(){
     return wx?'点微信右上角「···」，选择在浏览器中打开。'+(apple?'也可以复制链接到 Safari。':''):'可以切换网络后重试。';
@@ -584,10 +564,11 @@ body.jetOn #roomBar,body.jetOn #door,body.jetOn #climb{display:none!important}
   function fail(msg){
     if(failed)return;
     failed=true;
+    if(boot&&boot.stopGatePaint)boot.stopGatePaint();
     if(!shell.isConnected)doc.body.appendChild(shell);
     shell.hidden=false;bar.hidden=true;tip.textContent=msg;
     help.hidden=false;advice.textContent=networkHint();
-    requests.forEach(function(x){try{x.abort()}catch(e){}});
+    requests.slice().forEach(function(x){try{x.abort()}catch(e){}});
     clearInterval(watch)
   }
   retry.onclick=function(){location.reload()};
@@ -611,37 +592,91 @@ body.jetOn #roomBar,body.jetOn #door,body.jetOn #climb{display:none!important}
   if(!gl){fail('当前浏览器无法启动 3D 画面');return}
   boot.context=gl;
   if(typeof Promise!=='function'||typeof Uint8Array!=='function'){fail('请使用较新的浏览器');return}
+  // 入口的 16 份进度对应引擎，56 份对应资源。建模与下载并行时，尚未收到的份额仍留空。
+  var engineFraction=0,assetFraction=0,phaseText='';
   function notify(){
-    var bytes=loaded.reduce(function(a,b){return a+b},0), f=packSize?Math.min(1,bytes/packSize):0;
-    var n=Math.floor(3+(readyEngine?16:0)+56*f);
-    var msg=retries?'正在重新连接…':f>=1&&!readyEngine?'正在载入游戏…':'正在下载街景　'+Math.max(n,mark)+'%';
+    var bytes=loaded.reduce(function(a,b){return a+b},0);
+    assetFraction=packSize?Math.min(1,bytes/packSize):0;
+    if(mark>=77){update(mark,phaseText);return}
+    var n=Math.floor(3+16*(readyEngine?1:engineFraction)+56*assetFraction);
+    var msg=retries?'正在重新连接…':assetFraction>=1&&!readyEngine?'正在载入游戏…':'正在下载街景　'+Math.max(n,mark)+'%';
     update(n,msg)
   }
-  function script(file,attempt){
+  function script(file,attempt,slot,nativeOnly){
     return new Promise(function(resolve,reject){
-      var tag=doc.createElement('script'),closed=false,timer=setTimeout(complete.bind(null,false),attempt?28000:20000);
+      var tag=doc.createElement('script'),closed=false,x=null,objectURL=null;
+      var limit=attempt?28000:20000,timer=setTimeout(timeout,limit);
+      var src=file+(attempt&&!local?'?retry=1':''),size=cfg.scriptBytes[file];
+      function timeout(){
+        if(closed)return;
+        var left=limit-(Date.now()-last);
+        if(!finished&&!failed&&left>0){timer=setTimeout(timeout,left);return}
+        complete(false)
+      }
+      function detach(){
+        if(!x)return;
+        var at=requests.indexOf(x);if(at>=0)requests.splice(at,1);
+        x.onload=x.onerror=x.onabort=x.onprogress=null;
+        if(x.readyState!==4)x.abort();
+        x=null
+      }
       function complete(ok){
         if(closed)return;closed=true;clearTimeout(timer);
+        detach();
         tag.onload=null;tag.onerror=null;tag.remove();
-        if(ok){resolve();return}
-        if(!failed&&!attempt){retries++;notify();script(file,1).then(function(){retries--;resolve()},reject)}
-        else reject(new Error('script'))
+        if(objectURL)URL.revokeObjectURL(objectURL);
+        if(ok){last=Date.now();resolve();return}
+        if(failed||attempt){reject(new Error('script'));return}
+        retries++;notify();
+        script(file,1,slot,nativeOnly||!!objectURL).then(function(){retries--;notify();resolve()},reject)
       }
-      tag.src=file+(attempt&&!local?'?retry=1':'');tag.async=true;
-      tag.onload=function(){complete(true)};tag.onerror=function(){complete(false)};
-      doc.head.appendChild(tag)
+      function attach(url){
+        tag.async=true;
+        tag.onload=function(){complete(true)};tag.onerror=function(){complete(false)};
+        tag.src=url;doc.head.appendChild(tag)
+      }
+      // 直接打开目录和后续小图集沿用原生 script。启动大包要能区分仍在传输与真正断线。
+      if(local||nativeOnly||!size||!window.XMLHttpRequest||!window.URL||!URL.createObjectURL){
+        attach(src);return
+      }
+      try{
+        x=new XMLHttpRequest();requests.push(x);
+        x.open('GET',src,true);x.responseType='blob';
+        x.onprogress=function(e){
+          last=Date.now();
+          var f=Math.min(1,e.loaded/(e.lengthComputable&&e.total?e.total:size));
+          if(file===cfg.engine)engineFraction=Math.max(engineFraction,f);
+          else if(slot!=null)loaded[slot]=Math.max(loaded[slot]||0,f*(phone&&!local?size:1));
+          notify()
+        };
+        x.onerror=x.onabort=function(){complete(false)};
+        x.onload=function(){
+          var data=x.response;
+          if(x.status!==200||!data||data.size!==size){complete(false);return}
+          last=Date.now();detach();
+          try{
+            objectURL=URL.createObjectURL(data.slice(0,data.size,'text/javascript'));
+            attach(objectURL)
+          }catch(e){attach(src)}
+        };
+        x.send()
+      }catch(e){detach();attach(src)}
     })
   }
+
   function unpack(pack,buf){
     if(!buf||buf.byteLength!==pack.bytes)throw Error('size');
+    if(pack.body){
+      window.streetBodies[pack.actor]=new TextDecoder().decode(new Uint8Array(buf,pack.body[0],pack.body[1]));
+      return
+    }
     if(pack.actor){window.streetActors[pack.actor]=new Uint8Array(buf);return}
     var data=new DataView(buf),p=4,header=data.getUint32(0,true);
     var raw=new Uint8Array(buf,p,header);
     var rows=JSON.parse(new TextDecoder().decode(raw));p+=header;
     for(var i=0;i<rows.length;i++){
       var key=rows[i][0],size=rows[i][1],slice=new Uint8Array(buf,p,size);p+=size;
-      if(key==='校门/水文.glb')boot.gate=slice;
-      else parts[key]=URL.createObjectURL(new Blob([slice],{type:'image/webp'}))
+      parts[key]=URL.createObjectURL(new Blob([slice],{type:'image/webp'}))
     }
     if(p!==buf.byteLength)throw Error('pack')
   }
@@ -653,32 +688,119 @@ body.jetOn #roomBar,body.jetOn #door,body.jetOn #climb{display:none!important}
         if(closed)return;closed=true;clearTimeout(timer);
         var at=requests.indexOf(x);if(at>=0)requests.splice(at,1);
         x.onload=x.onerror=x.onprogress=x.ontimeout=x.onabort=null;
-        if(ok)try{unpack(pack,x.response);loaded[i]=pack.bytes;notify();resolve();return}catch(e){}
+        if(ok)try{unpack(pack,x.response);if(i>=0){loaded[i]=pack.bytes;notify()}resolve();return}catch(e){}
         if(!failed&&!attempt){retries++;notify();loadPack(pack,i,1).then(function(){retries--;notify();resolve()},reject)}
         else reject(new Error('pack'))
       }
       x.open('GET',pack.file+(attempt?'?retry=1':''),true);x.responseType='arraybuffer';
-      x.onprogress=function(e){last=Date.now();arm();loaded[i]=Math.max(loaded[i],Math.min(pack.bytes,e.loaded));notify()};
+      x.onprogress=function(e){last=Date.now();arm();if(i<0)return;loaded[i]=Math.max(loaded[i],Math.min(pack.bytes,e.loaded));notify()};
       x.onload=function(){stop(x.status===200)};x.onerror=x.ontimeout=x.onabort=function(){stop(false)};
       arm();x.send()
     })
   }
-  function next(){
-    if(failed||active>=cfg.packs.length)return Promise.resolve();
-    var index=active++;return loadPack(cfg.packs[index],index,0).then(next)
+  function supplyTown(start,slot){
+    var weight=phone&&!local?cfg.scriptBytes[cfg.town]:1;
+    var yardWeight=phone&&!local?cfg.scriptBytes[cfg.yard]:1;
+    packSize+=weight+yardWeight;
+    boot.town=Promise.resolve().then(function(){
+      if(failed)throw Error('boot');
+      return script(cfg.town,0,slot)
+    }).then(function(){
+      if(!window.streetTerrain)throw Error('town');
+      loaded[slot]=weight;notify()
+    });
+    boot.yard=Promise.all([boot.town,start]).then(function(){
+      if(failed)throw Error('boot');
+      return script(cfg.yard,0,slot+1)
+    }).then(function(){
+      if(!window.streetArch)throw Error('yard');
+      loaded[slot+1]=yardWeight;notify()
+    });
+    boot.yard.catch(function(){fail('街面下载失败，请重试')});
+    return boot.yard
   }
+  var pages=boot.prints=phone?(local?{}:cfg.mobilePrints):cfg.prints;
+  boot.reserve=new Set(cfg.reserve);
+  boot.print=function(name){
+    if(parts[name])return Promise.resolve(parts[name]);
+    var item=pages[name];
+    return (phone?loadPack(item,-1,0):script(item,0)).then(function(){
+      if(!parts[name])throw Error('missing texture');
+      return parts[name]
+    })
+  };
   function materials(){
+    var scene,actors;
     if(phone&&!local){
       cfg.packs.forEach(function(p){packSize+=p.bytes;loaded.push(0)});
-      return Promise.all([next(),next()])
+      function materialsFirst(){
+        var i=0;
+        function next(){
+          while(i<cfg.packs.length&&cfg.packs[i].actor)i++;
+          if(failed||i>=cfg.packs.length)return Promise.resolve();
+          var k=i++;return loadPack(cfg.packs[k],k,0).then(next)
+        }
+        return Promise.all([next(),next()])
+      }
+      scene=engine.then(materialsFirst);
+      supplyTown(scene,cfg.packs.length);
+      actors=boot.yard.then(function(){
+        if(failed)return;
+        return Promise.all(cfg.packs.map(function(p,i){if(p.actor)return loadPack(p,i,0)}))
+      })
+    }else{
+      var files=phone?['mobile.js']:cfg.blocks;
+      packSize=files.length+cfg.actors.length;
+      function read(file,i){return script(file,0,i).then(function(){loaded[i]=1;notify()})}
+      scene=engine.then(function(){return read(files[0],0)});
+      var supplied=supplyTown(scene,files.length+cfg.actors.length);
+      if(!phone){
+        boot.nearKeys=cfg.nearKeys;
+        boot.frontKeys=cfg.frontKeys;
+        // 电脑端最大的门面图集与院落包并行，避免最后只剩它在传输。
+        boot.near=scene.then(function(){return read(files[files.length-1],files.length-1)});
+        boot.front=supplied.then(function(){return read(files[1],1)})
+        Promise.all([boot.front,boot.near]).catch(function(){fail('街景下载失败，请重试')})
+      }
+      actors=supplied.then(function(){
+        if(failed)return;
+        return Promise.all(cfg.actors.map(function(file,i){return read(file,files.length+i)}))
+      })
     }
-    var files=(phone?['mobile.js']:['block-1.js','block-2.js','block-3.js']).concat(cfg.actors);
-    packSize=files.length;
-    return Promise.all(files.map(function(name,i){return script(name,0).then(function(){loaded[i]=1;notify()})}))
+    boot.actors=actors;
+    actors.catch(function(){fail('街景下载失败，请重试')});
+    return scene
   }
+  // 只利用下载时间，完整校门不等待这条线程。失败或进度赶不上即按原公式绘制。
+  function earlyPaint(){
+    if(!window.Worker||!window.OffscreenCanvas)return;
+    var url,worker;
+    function stop(){
+      if(worker)worker.terminate();
+      if(url)URL.revokeObjectURL(url);
+      worker=url=boot.gatePictures=boot.gateBoards=boot.stopGatePaint=null
+    }
+    try{
+      var src="\nconst early=true,T={RepeatWrapping:1};\nconst canvas=(w,h)=>new OffscreenCanvas(w,h).getContext('2d',{willReadFrequently:true});\nconst surface=g=>({map:{image:g.canvas},userData:{}});\n  let seed=120913;\n  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);\n  function grain(g,amount,dust=0){\n    const {width:w,height:h}=g.canvas;\n    const image=g.getImageData(0,0,w,h),p=image.data;\n    let state=seed|0;\n    const threshold=dust*4294967296;\n    for(let i=0;i<p.length;i+=4){\n      state=(Math.imul(state,1664525)+1013904223)|0;\n      let k=((state>>>0)/4294967296-.5)*amount;\n      state=(Math.imul(state,1664525)+1013904223)|0;\n      if((state>>>0)<threshold){\n        state=(Math.imul(state,1664525)+1013904223)|0;\n        k+=((state>>>0)/4294967296-.71)*111;\n      }\n      p[i]+=k;p[i+1]+=k;p[i+2]+=k;\n    }\n    seed=state>>>0;\n    g.putImageData(image,0,0)\n  }\n  function stonework(w,h,continuous=false){\n    const g=canvas(w,h);\n    g.fillStyle='#c6c9cd';g.fillRect(0,0,w,h);\n    for(let i=0;i<w*h/640;i++){\n      const x=w*rand(),y=h*rand(),r=7+rand()*56;\n      let c=g.createRadialGradient(x,y,0,x,y,r);\n      c.addColorStop(0,i%4?'#50575812':'#f7fbff38');c.addColorStop(1,'#89877f00');\n      g.fillStyle=c;g.fillRect(x-r,y-r,r*2,r*2)\n    }\n    for(let i=0;i<w/3;i++){\n      let l=h*(.06+rand()**3*.55),c=g.createLinearGradient(0,0,0,l);\n      c.addColorStop(0,'#34393f1f');c.addColorStop(1,'#46443100');\n      g.fillStyle=c;g.fillRect(rand()*w,0,rand()*7,l);\n    }\n    if(continuous)return g;\n    let shade=g.createLinearGradient(0,0,0,h);\n    shade.addColorStop(0,'#10151e63');shade.addColorStop(.12,'#29231800');\n    shade.addColorStop(.88,'#302d2800');shade.addColorStop(1,'#2028343a');\n    g.fillStyle=shade;g.fillRect(0,0,w,h);\n    return g;\n  }\n  function inscription(str,vertical){\n    const w=vertical?168:1672,h=vertical?1440:237,g=stonework(w,h,vertical);\n    if(!vertical){\n      const depth=g.createLinearGradient(0,0,0,h);depth.addColorStop(0,'#101827de');depth.addColorStop(.47,early?'#1823306e':'#18233042');depth.addColorStop(.81,'#46536b00');\n      g.fillStyle=depth;g.fillRect(0,0,w,h);\n    }\n    g.font=(vertical?'115':'194')+'px \"Kaiti SC\",\"STKaiti\",\"KaiTi\",\"Songti SC\",serif';\n    g.textAlign='center';g.textBaseline='middle';\n    [...str].forEach((letter,j)=>{\n      const x=vertical?w*.51:w*(.087+(j+.5)*.826/str.length),y=vertical?h*(.051+(j+.5)*.752/str.length):h*.552;\n      g.save();g.translate(x,y);g.rotate((rand()-.5)*.065);\n      if(!vertical)g.transform([1.09,1.19,1.24,1.19,1.18,1.12][j],-.061,-.114,.906,0,0);\n      else g.transform(1.012,-.032,-.019,.994,0,0);\n      for(const [c,dy]of [['#f2f2f0',4],[early?'#463a30':'#400e0b',-2],[early?'#786f57':'#922e2d',0]]){g.fillStyle=g.strokeStyle=c;g.lineWidth=vertical?1.41:2.74;g.strokeText(letter,0,dy);g.fillText(letter,0,dy)}\n      g.restore();\n    });\n    for(let j=0;j<4000;j++){g.fillStyle=j%3?'#d1cdc233':'#514b424b';g.fillRect(w*rand(),h*rand(),1.5+rand()*2,1.3)}\n    grain(g,30,.04);return surface(g)\n  }\n  function bonded(w,h,palette,coat=-1){\n    const cw=tiny?512:1024,ch=tiny?384:768,g=canvas(cw,ch),nx=Math.round(w/.28),ny=Math.round(h/.09),dx=cw/nx,dy=ch/ny;\n    g.fillStyle=palette===2?'#c7c7bd':palette===1?'#999388':'#a69683';g.fillRect(0,0,cw,ch);\n    for(let j=0;j<ny;j++)for(let i=-1;i<=nx;i++){\n      const q=palette===2?35:palette===1?129:121;\n      const v=Math.floor(q+Math.cos(.51*j+i)*4+rand()*30-15),a=i*dx+(j%2?dx*.5:0),b=j*dy;\n      g.fillStyle=palette===2?'rgb('+v+','+(v+1)+','+(v+6)+')':'rgb('+(v+8)+','+(v+1)+','+(v-7)+')';\n      g.fillRect(a+.25,b+.31,dx-.6,dy-.8);\n      g.fillStyle='#221e213f';g.fillRect(a+.25,b+.27,dx-.58,.7);\n    }\n    if(coat>0){\n      g.fillStyle=palette?'#879197a0':'#8898a3a7';g.fillRect(0,ch*(1-coat/h),cw,ch*coat/h);\n      g.fillStyle='#9358558e';g.fillRect(0,ch*(1-.34/h),cw,ch*.34/h)\n    }\n    for(let j=0;j<110;j++){\n      const x=cw*rand(),y=ch*rand(),rad=18+rand()*81,c=g.createRadialGradient(x,y,3,x,y,rad);\n      c.addColorStop(0,j%2?'#fff1c523':'#241f1a28');c.addColorStop(1,'#13070100');g.fillStyle=c;g.fillRect(x-rad,y-rad,2*rad,2*rad)\n    }\n    const s=g.createLinearGradient(0,0,0,ch);s.addColorStop(0,'#211d1a64');s.addColorStop(.22,'#13100a00');s.addColorStop(.8,'#13100a00');s.addColorStop(1,'#28252878');g.fillStyle=s;g.fillRect(0,0,cw,ch);\n    grain(g,23,.018);const mat=surface(g);\n    mat.map.wrapS=mat.map.wrapT=T.RepeatWrapping;mat.userData.span=[w,h];return mat\n  }\nconst lists=[[[0,818620530,\"中三十三陽襄\",false],[0,850595777,\"漢水繞郭浪卷書聲\",true],[0,2355125093,\"麗日行天春催桃李\",true],[1,2575481063,9.939999999999998,6.886,0,2.72],[1,182704175,9.051000000000002,7.3,1,2.32],[1,907937351,1.04,5.12,2],[1,1333089097,4.22,2.61,2],[1,3176314879,2.056,3.67,1],[1,4109582036,4.779,9.35,1],[1,2475234463,3.74,7.53,1],[1,2918336000,3.74,2.96,1,2.96],[1,1239206055,3.84,0.148,1],[1,2674806513,4.11,7.16,1],[1,1648865734,7.948,4.46,1],[1,1542082293,2.6,3.22,0],[1,122816982,6.0660000000000025,4.46,0],[1,2917291418,2.6,3.22,0],[1,3677881759,0.46,4.34,1],[1,108028846,0.46,4.34,0]],[[0,818620530,\"中三十三陽襄\",false],[0,850595777,\"漢水繞郭浪卷書聲\",true],[0,2355125093,\"麗日行天春催桃李\",true],[1,2575481063,9.939999999999998,6.886,0,2.72],[1,3520342220,9.051000000000002,7.3,1,2.32],[1,2927511572,1.04,5.12,2],[1,3575164111,4.22,2.61,2],[1,2756767893,2.056,3.67,1],[1,2506990139,4.779,9.35,1],[1,1274888465,3.74,7.53,1],[1,25898594,3.74,2.96,1,2.96],[1,2214080018,3.84,0.148,1],[1,196497935,4.11,7.16,1],[1,1738890664,7.948,4.46,1],[1,823193389,2.6,3.22,0],[1,2682709939,6.0660000000000025,4.46,0],[1,340580305,2.6,3.22,0],[1,3490115303,0.46,4.34,1],[1,1200127679,0.46,4.34,0]]];\nfor(const [kind,first,...args]of lists[tiny?1:0]){\n  seed=first;\n  const mat=kind?bonded(...args):inscription(...args);\n  const c=mat.map.image,g=c.getContext('2d'),pixels=g.getImageData(0,0,c.width,c.height);\n  const gate=JSON.stringify([kind,first,...args]);\n  postMessage({gate,pixels,after:seed},[pixels.data.buffer])\n}\n// 图页编号只影响工作顺序。字体、底色、阴影、尺寸与颗粒共用原始绘制代码。\nfunction gateBoards(){return [63,3,4,8,11,16]}\nfunction sideBoards(){return [7,15,64]}\nfunction printRow(c,w,h,text,bg,fg,type,rand){\n const {PI,min}=Math,TAU=PI*2;\n     c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg;c.strokeStyle=fg;c.lineWidth=2;\n     if(!type||type===3)c.strokeRect(8,8,w-16,h-16);\n     c.textAlign='center';c.textBaseline='middle';\n     let m=Array.from(text),size=min(112,w/(m.length+.24),type===3?54:112);\n     c.font=(type===1?'700 ':'bold ')+size+'px '+(type===2?'\"Kaiti SC\",\"Songti SC\",serif':'\"PingFang SC\",\"Microsoft YaHei\",sans-serif');\n     c.shadowColor='#24140455';c.shadowOffsetX=2;c.shadowOffsetY=3;\n     const pad=type===2?.05:.064;\n     if(type===4){\n       // 公寓牌宽高比小，与普通横额单独烘，保留白底和印在中间的花边。\n       const [group,name]=text.split('|');\n       c.shadowColor='transparent';c.fillStyle='#8e3029';c.strokeStyle='#cc945f';\n       c.translate(255,200);c.beginPath();\n       c.moveTo(0,-184);\n       for(let k of [1,-1]){\n         c.bezierCurveTo(45*k,-177*k,76*k,-126*k,157*k,-117*k);\n         c.bezierCurveTo(262*k,-87*k,262*k,78*k,157*k,116*k);\n         c.bezierCurveTo(74*k,123*k,45*k,176*k,0,184*k)\n       }\n       c.closePath();c.fill();c.scale(.942,.937);c.lineWidth=1.86;c.stroke();\n       c.fillStyle=fg;\n       c.font='bold 38px \"Kaiti SC\",\"Songti SC\",serif'; c.fillText(group,0,-46,345);\n       c.font='bold 55px \"Kaiti SC\",\"Songti SC\",serif'; c.fillText(name,0,23,377);\n       c.beginPath();c.moveTo(-33,-117);c.lineTo(0,-124);c.lineTo(33,-117);\n       c.lineTo(0,-110);c.closePath();c.stroke();c.setTransform(1,0,0,1,0,0)\n     }else if(type===-6||type===-7){\n       // 西端两块横牌。瓦楞底上有整字的浅色立体字，分店名在主字下缘。\n       c.save();c.shadowColor='transparent';\n       const market=type===-6;\n       c.fillStyle=market?'#ce7169':'#e2e0ca';c.globalAlpha=.22;\n       for(let x=0;x<w;x+=6)c.fillRect(x,1,1,h-2);\n       c.globalAlpha=1;\n       c.shadowColor=market?'#480d09':'#44698c6a';c.shadowOffsetX=1.7;c.shadowOffsetY=4.5;\n       c.fillStyle=fg;\n       const letter=(x,y,z,k,t)=>{\n         c.save();c.translate(x,y);c.scale(k,1);\n         c.font='bold '+z+'px \"PingFang SC\",\"Microsoft Yahei\",sans-serif';\n         c.fillText(t,0,0);c.restore()\n       };\n       if(market){\n         for(let i=0;i<4;i++)letter(89+129*i,83,114,.39,m[i]);\n         for(let i=0;i<4;i++)letter(576+41*i,108,60,.411,m[i+4])\n       }else{\n         for(let i=0;i<m.length;i++)letter((i+.78)*w/(m.length+.56),67,82,.591,m[i]);\n         c.shadowColor='transparent';c.fillStyle='#525b53';\n         c.fillRect(55,112,658,2);c.fillRect(83,125,284,4);c.fillRect(389,125,270,4)\n       }\n       c.restore()\n     }else if(type===-4||type===-5){\n       c.shadowColor='transparent';\n       const band=['#eca39e','#79b5ba','#f3d878','#abb872','#eea77b'];\n       for(let i=0;i<m.length;i++){\n         const x=(i+.5)*w/m.length;\n         if(type===-5){\n           c.fillStyle='#e9d88d';\n           c.beginPath();c.ellipse(x,77,45,61,0,0,TAU);c.fill();\n           c.fillStyle='#9d3732';\n           c.font='bold 68px \"PingFang SC\",sans-serif';c.fillText(m[i],x,80,61)\n         }else{\n           c.font='bold 100px \"Kaiti SC\",\"Songti SC\",serif';\n           c.fillStyle=band[i%band.length];c.fillText(m[i],x,62,119);\n           c.fillStyle='#ddd9c7';c.font='bold 30px Arial,sans-serif';\n           c.fillText(['liang','shi','you','er','yuan'][i],x,132,116)\n         }\n       }\n     }else if(type===-3){\n       c.save();c.translate(w*.5,h*.5);c.scale(4.316,1);c.fillText(text,0,0);c.restore()\n     }else if(type===-2){\n       // 檀溪路银行的横额和红色圆标同画在原有的招牌图集里。\n       c.save();c.shadowColor='transparent';c.strokeStyle='#a22229';c.lineWidth=12;\n       c.beginPath();c.arc(84,80,61,0,TAU);c.stroke();\n       for(let r=0;r<2;r++){\n         c.save();c.translate(84,80);c.rotate(PI*r);\n         c.beginPath();c.moveTo(-58,-6);c.lineTo(-24,-6);c.lineTo(-24,-31);c.lineTo(34,-31);c.stroke();c.restore()\n       }\n       c.font='bold 78px \"Kaiti SC\",\"STKaiti\",\"Songti SC\",serif';\n       m.forEach((t,j)=>c.fillText(t,219+j*98,59));\n       c.font='bold 26px Arial,sans-serif';c.fillText('INDUSTRIAL AND COMMERCIAL BANK OF CHINA',466,126,581);\n       c.restore()\n     }else for(let j=0;j<m.length;j++){\n       const x=w*(pad+(1-2*pad)*(j+.5)/m.length);\n       if(type===-1){c.save();c.translate(x,h*.5);c.rotate(-PI*.5);c.fillText(m[j],0,0);c.restore()}\n       else c.fillText(m[j],x,type===3?56:h*.526)\n     }\n     if(type===3){\n       c.shadowColor='transparent';\n       for(let j=0;j<3;j++){\n         c.fillStyle='#efe8d9';c.fillRect(29+243*j,114,222,354);\n         c.fillStyle=fg;c.fillRect(48+243*j,139,179,18);\n         c.fillStyle=['#305a60','#6b7771','#507386'][j];c.fillRect(46+243*j,168,187,101);\n         for(let k=0;k<13;k++)c.fillRect(46+243*j,288+k*12,123+rand()*60,4)\n       }\n     }\n\n}\nfunction grainRow(sheet,p){\n   for(let {u,v,a}of sheet){\n     for(let z=v;z<v+160;z++){\n       for(let j=(1600*z+u)*4,end=j+768*4;j<end;j+=4){\n         a=(Math.imul(1664525,a)+1013904223)|0;\n         const d=((a>>>8)/16777216-.5)*11;\n         p[j]+=d;p[j+1]+=d;p[j+2]+=d\n       }\n     }\n   }\n\n}\nfunction signCanvas(job){\n const surface=new OffscreenCanvas(1600,1920),g=surface.getContext('2d',{willReadFrequently:true});\n for(const {u,v,letter:[text,bg,fg,type]}of job){\n   const tile=new OffscreenCanvas(768,160);\n   printRow(tile.getContext('2d',{willReadFrequently:true}),768,160,text,bg,fg,type);\n   g.fillStyle=bg;g.fillRect(u-16,v-16,800,192);\n   g.drawImage(tile,u,v)\n }\n const im=g.getImageData(0,0,1600,1920);\n grainRow(job,im.data);\n return im\n}\nfunction bakeSign(id,job){\n try{\n   const pixels=signCanvas(job);\n   postMessage({board:id,pixels,n:job.length,first:job[0].a},[pixels.data.buffer])\n }catch(e){postMessage({board:id})}\n}\nfunction boardOrder(sheet){\n return sheet.map(({u,v,a,letter})=>({u,v,a,letter}))\n}\n\nfor(const [board,job]of [[\"招牌页63\",[{\"u\":16,\"v\":16,\"a\":4067968804,\"letter\":[\"小百货\",\"#99462e\",\"#ffebcf\",0]},{\"u\":816,\"v\":16,\"a\":2203821860,\"letter\":[\"钟表眼镜\",\"#315464\",\"#ffebcf\",0]},{\"u\":16,\"v\":208,\"a\":4129413784,\"letter\":[\"照相馆\",\"#7c392e\",\"#f3c368\",0]},{\"u\":816,\"v\":208,\"a\":847985304,\"letter\":[\"服饰\",\"#a43822\",\"#ffebcf\",0]},{\"u\":16,\"v\":400,\"a\":3203701400,\"letter\":[\"副食批发\",\"#9c6b32\",\"#ffebcf\",0]},{\"u\":816,\"v\":400,\"a\":1110141772,\"letter\":[\"文　具\",\"#a53424\",\"#f3c368\",0]},{\"u\":16,\"v\":592,\"a\":3749366604,\"letter\":[\"书　店\",\"#99462e\",\"#ffebcf\",0]},{\"u\":816,\"v\":592,\"a\":3435801420,\"letter\":[\"鲜花礼品\",\"#315464\",\"#ffebcf\",0]},{\"u\":16,\"v\":784,\"a\":4077833536,\"letter\":[\"箱包\",\"#7c392e\",\"#f3c368\",0]},{\"u\":816,\"v\":784,\"a\":4238617920,\"letter\":[\"面　馆\",\"#a43822\",\"#ffebcf\",0]},{\"u\":16,\"v\":976,\"a\":1446612288,\"letter\":[\"茶　叶\",\"#9c6b32\",\"#ffebcf\",0]}]],[\"招牌页3\",[{\"u\":16,\"v\":16,\"a\":24250192,\"letter\":[\"超 市\",\"#355e66\",\"#fff1bf\",0]},{\"u\":816,\"v\":16,\"a\":4161662227,\"letter\":[\"自行车修理\",\"#355e66\",\"#fff1bf\",0]},{\"u\":16,\"v\":208,\"a\":3471679479,\"letter\":[\"大众理发\",\"#355e66\",\"#fff1bf\",0]},{\"u\":816,\"v\":208,\"a\":475175358,\"letter\":[\"家电维修\",\"#a13520\",\"#ffefc9\",0]},{\"u\":16,\"v\":400,\"a\":3009705549,\"letter\":[\"文体用品\",\"#e1d8b9\",\"#a93a24\",0]},{\"u\":816,\"v\":400,\"a\":2883694545,\"letter\":[\"早点\",\"#a13520\",\"#ffefc9\",0]},{\"u\":16,\"v\":592,\"a\":2468424688,\"letter\":[\"书店\",\"#a13520\",\"#ffefc9\",0]},{\"u\":816,\"v\":592,\"a\":3845924388,\"letter\":[\"家常菜\",\"#a13520\",\"#ffefc9\",0]},{\"u\":16,\"v\":784,\"a\":4167223704,\"letter\":[\"书店\",\"#244775\",\"#e5e4c8\",0]},{\"u\":816,\"v\":784,\"a\":2127823519,\"letter\":[\"牛肉面\",\"#e1d8b9\",\"#a93a24\",0]},{\"u\":16,\"v\":976,\"a\":2305929414,\"letter\":[\"小百货\",\"#355e66\",\"#fff1bf\",0]},{\"u\":816,\"v\":976,\"a\":2598464534,\"letter\":[\"东辰画廊\",\"#eee7d3\",\"#52352c\",1]},{\"u\":16,\"v\":1168,\"a\":3144403990,\"letter\":[\"娱乐部\",\"#3c6787\",\"#d2e2e4\",1]},{\"u\":816,\"v\":1168,\"a\":2885037078,\"letter\":[\"小酒楼\",\"#d4af54\",\"#8f3034\",1]},{\"u\":16,\"v\":1360,\"a\":1820363798,\"letter\":[\"副 食\",\"#215956\",\"#efe6bf\",1]},{\"u\":816,\"v\":1360,\"a\":24871258,\"letter\":[\"欢　迎　光　临\",\"#3d2928\",\"#f46232\",0]},{\"u\":16,\"v\":1552,\"a\":1176262508,\"letter\":[\"家常菜\",\"#763831\",\"#ecc86e\",1]},{\"u\":816,\"v\":1552,\"a\":3747329900,\"letter\":[\"照 相\",\"#274654\",\"#f4e4c4\",1]},{\"u\":16,\"v\":1744,\"a\":3365607276,\"letter\":[\"小 卖 部\",\"#e7d4b1\",\"#993d32\",1]},{\"u\":816,\"v\":1744,\"a\":31094636,\"letter\":[\"美容美发\",\"#4d333e\",\"#ffe4af\",1]}]],[\"招牌页4\",[{\"u\":16,\"v\":16,\"a\":1321182254,\"letter\":[\"民 炉 菜\",\"#694034\",\"#f2d796\",1]},{\"u\":816,\"v\":16,\"a\":3636331566,\"letter\":[\"茶 叶\",\"#374c3f\",\"#e4c37d\",1]},{\"u\":16,\"v\":208,\"a\":851207214,\"letter\":[\"咏荷茶楼\",\"#412b34\",\"#e09196\",1]},{\"u\":816,\"v\":208,\"a\":32954288,\"letter\":[\"惠 源 快 餐\",\"#a73534\",\"#ffefc8\",1]},{\"u\":16,\"v\":400,\"a\":1786083885,\"letter\":[\"铁佛寺社区\",\"#803325\",\"#f3c77d\",0]},{\"u\":816,\"v\":400,\"a\":3967752541,\"letter\":[\"图文复印\",\"#a13520\",\"#ffefc9\",0]},{\"u\":16,\"v\":592,\"a\":4212188108,\"letter\":[\"五金水暖\",\"#266759\",\"#fff3b6\",0]},{\"u\":816,\"v\":592,\"a\":2989221407,\"letter\":[\"自行车修理\",\"#244775\",\"#e5e4c8\",0]},{\"u\":16,\"v\":784,\"a\":1428652995,\"letter\":[\"社区药房\",\"#355e66\",\"#fff1bf\",0]},{\"u\":816,\"v\":784,\"a\":1488767399,\"letter\":[\"包子铺\",\"#244775\",\"#e5e4c8\",0]},{\"u\":16,\"v\":976,\"a\":1345470126,\"letter\":[\"包子铺\",\"#e1d8b9\",\"#a93a24\",0]},{\"u\":816,\"v\":976,\"a\":2763011522,\"letter\":[\"家常菜\",\"#266759\",\"#fff3b6\",0]},{\"u\":16,\"v\":1168,\"a\":1754070186,\"letter\":[\"南益小鸭\",\"#b32619\",\"#ffefca\",0]},{\"u\":816,\"v\":1168,\"a\":940399786,\"letter\":[\"副食店\",\"#486430\",\"#ffefca\",0]},{\"u\":16,\"v\":1360,\"a\":2060512506,\"letter\":[\"口口香熟食城\",\"#b32619\",\"#ffefca\",1]},{\"u\":816,\"v\":1360,\"a\":254364922,\"letter\":[\"中国移动通信\",\"#1b4166\",\"#ffefca\",0]},{\"u\":16,\"v\":1552,\"a\":2269341104,\"letter\":[\"文具店\",\"#813c27\",\"#ffefca\",0]},{\"u\":816,\"v\":1552,\"a\":866174384,\"letter\":[\"修鞋 配钥匙\",\"#726c62\",\"#ffefca\",0]},{\"u\":16,\"v\":1744,\"a\":805184944,\"letter\":[\"小百货\",\"#806839\",\"#ffefca\",0]},{\"u\":816,\"v\":1744,\"a\":2086372784,\"letter\":[\"小卖部\",\"#b43129\",\"#ffefca\",0]}]],[\"招牌页8\",[{\"u\":16,\"v\":16,\"a\":3164858316,\"letter\":[\"图文复印\",\"#266759\",\"#fff3b6\",0]},{\"u\":816,\"v\":16,\"a\":2561956383,\"letter\":[\"烟酒副食\",\"#a13520\",\"#ffefc9\",0]},{\"u\":16,\"v\":208,\"a\":2036815762,\"letter\":[\"社区药房\",\"#244775\",\"#e5e4c8\",0]},{\"u\":816,\"v\":208,\"a\":1531841169,\"letter\":[\"社区药房\",\"#a13520\",\"#ffefc9\",0]},{\"u\":16,\"v\":400,\"a\":776296932,\"letter\":[\"牛肉面\",\"#244775\",\"#e5e4c8\",0]},{\"u\":816,\"v\":400,\"a\":2480114903,\"letter\":[\"早点\",\"#355e66\",\"#fff1bf\",0]},{\"u\":16,\"v\":592,\"a\":343929,\"letter\":[\"施 工 重 地\",\"#f1ead2\",\"#964a35\",0]},{\"u\":816,\"v\":592,\"a\":2672413124,\"letter\":[\"粮油商店\",\"#355e66\",\"#fff1bf\",0]},{\"u\":16,\"v\":784,\"a\":3725537591,\"letter\":[\"文体用品\",\"#266759\",\"#fff3b6\",0]},{\"u\":816,\"v\":784,\"a\":3335413246,\"letter\":[\"鲜果店\",\"#a13520\",\"#ffefc9\",0]},{\"u\":16,\"v\":976,\"a\":2735592845,\"letter\":[\"家常菜\",\"#355e66\",\"#fff1bf\",0]},{\"u\":816,\"v\":976,\"a\":3210961681,\"letter\":[\"家电维修\",\"#355e66\",\"#fff1bf\",0]},{\"u\":16,\"v\":1168,\"a\":3466265817,\"letter\":[\"粮油商店\",\"#266759\",\"#fff3b6\",0]},{\"u\":816,\"v\":1168,\"a\":3623069307,\"letter\":[\"小百货\",\"#e1d8b9\",\"#a93a24\",0]},{\"u\":16,\"v\":1360,\"a\":3694335922,\"letter\":[\"五金水暖\",\"#244775\",\"#e5e4c8\",0]},{\"u\":816,\"v\":1360,\"a\":33090497,\"letter\":[\"家常菜\",\"#933831\",\"#efdcab\",0]},{\"u\":16,\"v\":1552,\"a\":1496123291,\"letter\":[\"茶　楼\",\"#4b3027\",\"#eecc77\",0]},{\"u\":816,\"v\":1552,\"a\":3396387461,\"letter\":[\"家 常 菜 馆\",\"#4b3027\",\"#eecc77\",0]},{\"u\":16,\"v\":1744,\"a\":959685253,\"letter\":[\"酒　楼\",\"#72211c\",\"#fae59e\",0]},{\"u\":816,\"v\":1744,\"a\":1342971647,\"letter\":[\"早点\",\"#933831\",\"#efdcab\",0]}]],[\"招牌页11\",[{\"u\":16,\"v\":16,\"a\":2165512289,\"letter\":[\"文 具\",\"#e1d7b8\",\"#954728\",0]},{\"u\":816,\"v\":16,\"a\":480770145,\"letter\":[\"服 饰\",\"#4f685b\",\"#eadfb4\",0]},{\"u\":16,\"v\":208,\"a\":63593,\"letter\":[\"药 店\",\"#693524\",\"#f7dfab\",0]},{\"u\":816,\"v\":208,\"a\":1477564521,\"letter\":[\"商 行\",\"#e1d7b8\",\"#954728\",0]},{\"u\":16,\"v\":400,\"a\":1076017257,\"letter\":[\"副 食\",\"#4f685b\",\"#eadfb4\",0]},{\"u\":816,\"v\":400,\"a\":3090389097,\"letter\":[\"家常菜\",\"#994037\",\"#f4e3ae\",0]},{\"u\":16,\"v\":592,\"a\":3225712745,\"letter\":[\"照相馆\",\"#383b40\",\"#e2d6c8\",0]},{\"u\":816,\"v\":592,\"a\":1481988201,\"letter\":[\"小 吃\",\"#355c77\",\"#ebdcbf\",0]},{\"u\":16,\"v\":784,\"a\":2154182761,\"letter\":[\"茶　庄\",\"#693524\",\"#f7dfab\",0]},{\"u\":816,\"v\":784,\"a\":947329129,\"letter\":[\"食品店\",\"#e1d7b8\",\"#954728\",0]},{\"u\":16,\"v\":976,\"a\":336278511,\"letter\":[\"日 用 百 货    食 品 烟 酒\",\"#7b4336\",\"#d8c895\",0]},{\"u\":816,\"v\":976,\"a\":1203311599,\"letter\":[\"生 活 超 市\",\"#98362e\",\"#f6de99\",0]},{\"u\":16,\"v\":1168,\"a\":3089239837,\"letter\":[\"图文复印\",\"#244775\",\"#e5e4c8\",0]},{\"u\":816,\"v\":1168,\"a\":814804385,\"letter\":[\"牛肉面\",\"#355e66\",\"#fff1bf\",0]},{\"u\":16,\"v\":1360,\"a\":2513976244,\"letter\":[\"家常菜\",\"#e1d8b9\",\"#a93a24\",0]},{\"u\":816,\"v\":1360,\"a\":4245860925,\"letter\":[\"烟酒副食\",\"#266759\",\"#fff3b6\",0]},{\"u\":16,\"v\":1552,\"a\":803415325,\"letter\":[\"小百货\",\"#a13520\",\"#ffefc9\",0]},{\"u\":816,\"v\":1552,\"a\":97099392,\"letter\":[\"大众理发\",\"#244775\",\"#e5e4c8\",0]},{\"u\":16,\"v\":1744,\"a\":461957515,\"letter\":[\"书店\",\"#e1d8b9\",\"#a93a24\",0]},{\"u\":816,\"v\":1744,\"a\":4005965701,\"letter\":[\"家常菜\",\"#244775\",\"#e5e4c8\",0]}]],[\"招牌页16\",[{\"u\":16,\"v\":16,\"a\":41949557,\"letter\":[\"石花 批发部\",\"#9e3429\",\"#eee2c6\",0]},{\"u\":816,\"v\":16,\"a\":2408375151,\"letter\":[\"日杂店\",\"#9e3429\",\"#eee2c6\",0]},{\"u\":16,\"v\":208,\"a\":524773309,\"letter\":[\"婴儿游泳馆\",\"#9e3429\",\"#eee2c6\",0]},{\"u\":816,\"v\":208,\"a\":437143679,\"letter\":[\"粮油店\",\"#355e66\",\"#fff1bf\",0]},{\"u\":16,\"v\":400,\"a\":4029972180,\"letter\":[\"理 发\",\"#266759\",\"#fff3b6\",0]},{\"u\":816,\"v\":400,\"a\":874639437,\"letter\":[\"缝 纫\",\"#a13520\",\"#ffefc9\",0]},{\"u\":16,\"v\":592,\"a\":1044742187,\"letter\":[\"日 杂\",\"#a13520\",\"#ffefc9\",0]},{\"u\":816,\"v\":592,\"a\":3112312633,\"letter\":[\"烟酒副食\",\"#244775\",\"#e5e4c8\",0]},{\"u\":16,\"v\":784,\"a\":2576324323,\"letter\":[\"鲜果店\",\"#266759\",\"#fff3b6\",0]},{\"u\":816,\"v\":784,\"a\":2229718785,\"letter\":[\"早点\",\"#266759\",\"#fff3b6\",0]},{\"u\":16,\"v\":976,\"a\":2115656133,\"letter\":[\"自行车修理\",\"#a13520\",\"#ffefc9\",0]},{\"u\":816,\"v\":976,\"a\":1787939848,\"letter\":[\"粮油商店\",\"#e1d8b9\",\"#a93a24\",0]},{\"u\":16,\"v\":1168,\"a\":2189982652,\"letter\":[\"粮油商店\",\"#a13520\",\"#ffefc9\",0]},{\"u\":816,\"v\":1168,\"a\":2773935215,\"letter\":[\"牛肉面\",\"#a13520\",\"#ffefc9\",0]},{\"u\":16,\"v\":1360,\"a\":446542327,\"letter\":[\"图文复印\",\"#e1d8b9\",\"#a93a24\",0]},{\"u\":816,\"v\":1360,\"a\":2448323289,\"letter\":[\"大众理发\",\"#a13520\",\"#ffefc9\",0]},{\"u\":16,\"v\":1552,\"a\":2734003848,\"letter\":[\"大众理发\",\"#e1d8b9\",\"#a93a24\",0]},{\"u\":816,\"v\":1552,\"a\":3724391781,\"letter\":[\"烟酒副食\",\"#355e66\",\"#fff1bf\",0]},{\"u\":16,\"v\":1744,\"a\":393539338,\"letter\":[\"服\",\"#eee8dd\",\"#922222\",-3]},{\"u\":816,\"v\":1744,\"a\":600133386,\"letter\":[\"装\",\"#eee8dd\",\"#922222\",-3]}]]]){\n try{\n   const pixels=signCanvas(job);\n   postMessage({board,pixels,job,n:job.length,first:job[0].a},[pixels.data.buffer])\n }catch(e){/* 字体或离屏画布不可用时由主程序绘制。 */}\n}\nclose()\n";
+      url=URL.createObjectURL(new Blob(['const tiny=',String(!!phone),';',src],{type:'text/javascript'}));
+      worker=new Worker(url);
+      boot.gatePictures=new Map();boot.gateBoards=new Map();
+      boot.stopGatePaint=stop;
+      worker.onmessage=function(event){
+        var row=event.data;
+        if(row.board&&row.pixels&&boot.gateBoards)boot.gateBoards.set(row.board,row);
+        else if(row.gate&&boot.gatePictures)boot.gatePictures.set(row.gate,row)
+      };
+      worker.onerror=function(e){e.preventDefault();stop()};
+      worker.onmessageerror=stop
+    }catch(e){stop()}
+  }
+  earlyPaint();
   notify();
   var engine=script(cfg.engine,0).then(function(){readyEngine=true;notify()});
-  Promise.all([engine,materials()]).then(function(){
+  boot.base=materials();
+  boot.base.catch(function(){fail('街景下载失败，请重试')});
+  engine.then(function(){
     if(failed)return;
     if(!window.startNorthStreet){fail('游戏启动失败，请更新浏览器');return}
     return window.startNorthStreet(boot)
